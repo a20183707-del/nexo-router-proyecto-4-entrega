@@ -1,0 +1,6172 @@
+{
+  "experiment": "Enrutamiento concurrente con inferencia real en Ollama",
+  "startedAtUtc": "2026-11-25T02:02:11.010Z",
+  "completedAtUtc": "2026-11-25T02:02:45.284Z",
+  "caseCount": 6,
+  "catalog": [
+    {
+      "model": "smollm2:135m",
+      "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+      "sizeBytes": 270898672,
+      "format": "gguf",
+      "quantization": "F16"
+    },
+    {
+      "model": "qwen2.5:0.5b",
+      "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "sizeBytes": 397821319,
+      "format": "gguf",
+      "quantization": "Q4_K_M"
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "sizeBytes": 986061892,
+      "format": "gguf",
+      "quantization": "Q4_K_M"
+    }
+  ],
+  "fixtureSha256": "6f3aa9dab89b1d2ce86b5fd1b7bad26914097eea598e9c305a6e12df60e36da6",
+  "configuration": {
+    "provider": "Ollama CPU",
+    "version": "0.40.18",
+    "emissionPath": "Nexo HTTP → observador por loopback → Ollama real",
+    "strategyOrder": [
+      "adaptive",
+      "premium"
+    ],
+    "classifier": "rules",
+    "clientConcurrency": 3,
+    "groupOrder": [
+      "V3-S1",
+      "V3-G1",
+      "V3-R1",
+      "V3-S2",
+      "V3-G2",
+      "V3-R2"
+    ],
+    "samePrompts": true,
+    "replications": 1,
+    "seed": null,
+    "memoryLimitMiB": 3584,
+    "minimumFreeMiB": 768,
+    "peakSampledOllamaResidentMiB": 1879.22,
+    "peakSampledOllamaRssMiB": 1999.5,
+    "maxLoadedModels": 3,
+    "ollamaParallelRequestsPerModel": 3,
+    "contextSettingTokens": 1024,
+    "maxNewTokens": 1024,
+    "cloudDisabled": true,
+    "manifestDigests": {
+      "smollm2:135m": "sha256:9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+      "qwen2.5:0.5b": "sha256:a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "qwen2.5:1.5b": "sha256:65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+    }
+  },
+  "rates": {
+    "source": "infra/catalogo-vertex-global.json",
+    "priceSource": "https://cloud.google.com/model-garden/pricing?hl=es-419",
+    "priceCheckedOn": "2026-11-24",
+    "priceLocation": "global",
+    "unit": "USD por millón de tokens de texto. Inferencia estándar, entrada sin caché y contexto corto.",
+    "byTier": {
+      "economy": {
+        "id": "gemini-3.1-flash-lite",
+        "referenceModel": "Gemini 3.1 Flash-Lite",
+        "inputRate": 0.25,
+        "outputRate": 1.5,
+        "priceSource": "https://cloud.google.com/model-garden/pricing?hl=es-419",
+        "priceCheckedOn": "2026-11-24",
+        "priceLocation": "global"
+      },
+      "standard": {
+        "id": "gemini-3.5-flash",
+        "referenceModel": "Gemini 3.5 Flash",
+        "inputRate": 1.5,
+        "outputRate": 9,
+        "priceSource": "https://cloud.google.com/model-garden/pricing?hl=es-419",
+        "priceCheckedOn": "2026-11-24",
+        "priceLocation": "global"
+      },
+      "premium": {
+        "id": "gemini-3.1-pro-preview",
+        "referenceModel": "Gemini 3.1 Pro Preview",
+        "inputRate": 2,
+        "outputRate": 12,
+        "priceSource": "https://cloud.google.com/model-garden/pricing?hl=es-419",
+        "priceCheckedOn": "2026-11-24",
+        "priceLocation": "global"
+      }
+    }
+  },
+  "policies": [
+    {
+      "strategy": "adaptive",
+      "requests": 6,
+      "successes": 6,
+      "errors": 0,
+      "accuracyPct": 100,
+      "successfulAccuracyPct": 100,
+      "meanRougeLF1Pct": 17.70618526629563,
+      "meanLatencyMs": 4785.224499999999,
+      "wallMs": 15782.254,
+      "throughputRps": 0.3801738332179928,
+      "inputTokens": 389,
+      "outputTokens": 507,
+      "scenarioCostUsd": 0.004457000000000001,
+      "scenarioCostPer1kUsd": 0.7428333333333335,
+      "measuredCostUsd": null,
+      "byTier": {
+        "economy": {
+          "requests": 2,
+          "meanLatencyMs": 2296.3955,
+          "meanRougeLF1Pct": 0,
+          "inputTokens": 106,
+          "outputTokens": 147,
+          "scenarioCostUsd": 0.000247
+        },
+        "standard": {
+          "requests": 2,
+          "meanLatencyMs": 4407.041,
+          "meanRougeLF1Pct": 30.358265241986174,
+          "inputTokens": 128,
+          "outputTokens": 204,
+          "scenarioCostUsd": 0.0020280000000000003
+        },
+        "premium": {
+          "requests": 2,
+          "meanLatencyMs": 7652.237,
+          "meanRougeLF1Pct": 22.760290556900724,
+          "inputTokens": 155,
+          "outputTokens": 156,
+          "scenarioCostUsd": 0.002182
+        }
+      },
+      "batches": [
+        {
+          "batch": 1,
+          "caseIds": [
+            "V3-S1",
+            "V3-G1",
+            "V3-R1"
+          ],
+          "startMs": 64.985,
+          "endMs": 11427.13,
+          "wallMs": 11362.145,
+          "before": [],
+          "after": [
+            {
+              "model": "qwen2.5:1.5b",
+              "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+              "sizeBytes": 1141983149,
+              "sizeVramBytes": 0
+            },
+            {
+              "model": "qwen2.5:0.5b",
+              "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+              "sizeBytes": 471628511,
+              "sizeVramBytes": 0
+            },
+            {
+              "model": "smollm2:135m",
+              "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+              "sizeBytes": 356893325,
+              "sizeVramBytes": 0
+            }
+          ],
+          "peakHttp": 3,
+          "interleavings": []
+        },
+        {
+          "batch": 2,
+          "caseIds": [
+            "V3-S2",
+            "V3-G2",
+            "V3-R2"
+          ],
+          "startMs": 11443.308,
+          "endMs": 15841.536,
+          "wallMs": 4398.228,
+          "before": [
+            {
+              "model": "qwen2.5:1.5b",
+              "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+              "sizeBytes": 1141983149,
+              "sizeVramBytes": 0
+            },
+            {
+              "model": "qwen2.5:0.5b",
+              "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+              "sizeBytes": 471628511,
+              "sizeVramBytes": 0
+            },
+            {
+              "model": "smollm2:135m",
+              "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+              "sizeBytes": 356893325,
+              "sizeVramBytes": 0
+            }
+          ],
+          "after": [
+            {
+              "model": "qwen2.5:0.5b",
+              "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+              "sizeBytes": 471628511,
+              "sizeVramBytes": 0
+            },
+            {
+              "model": "qwen2.5:1.5b",
+              "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+              "sizeBytes": 1141983149,
+              "sizeVramBytes": 0
+            },
+            {
+              "model": "smollm2:135m",
+              "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+              "sizeBytes": 356893325,
+              "sizeVramBytes": 0
+            }
+          ],
+          "peakHttp": 3,
+          "interleavings": [
+            {
+              "firstCase": "V3-S2",
+              "secondCase": "V3-G2",
+              "firstModel": "smollm2:135m",
+              "secondModel": "qwen2.5:0.5b",
+              "fragmentA1Ms": 11808.184,
+              "fragmentBMs": 11935.051,
+              "fragmentA2Ms": 12091.26
+            },
+            {
+              "firstCase": "V3-G2",
+              "secondCase": "V3-S2",
+              "firstModel": "qwen2.5:0.5b",
+              "secondModel": "smollm2:135m",
+              "fragmentA1Ms": 12087.294,
+              "fragmentBMs": 12091.26,
+              "fragmentA2Ms": 12107.938
+            },
+            {
+              "firstCase": "V3-G2",
+              "secondCase": "V3-R2",
+              "firstModel": "qwen2.5:0.5b",
+              "secondModel": "qwen2.5:1.5b",
+              "fragmentA1Ms": 14392.365,
+              "fragmentBMs": 14401.118,
+              "fragmentA2Ms": 14408.39
+            },
+            {
+              "firstCase": "V3-R2",
+              "secondCase": "V3-G2",
+              "firstModel": "qwen2.5:1.5b",
+              "secondModel": "qwen2.5:0.5b",
+              "fragmentA1Ms": 14401.118,
+              "fragmentBMs": 14408.39,
+              "fragmentA2Ms": 14444.372
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "caseId": "V3-S1",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "reference": "8",
+          "prompt": "¿Cuántos bits tiene un octeto? Responde con un número.",
+          "strategy": "adaptive",
+          "startMs": 65.133,
+          "startedAtUtc": "2026-11-25T02:02:11.075Z",
+          "ok": true,
+          "endMs": 2233.732,
+          "endedAtUtc": "2026-11-25T02:02:13.243Z",
+          "latencyMs": 2168.599,
+          "selectedTier": "economy",
+          "modelId": "smollm2:135m",
+          "requestId": "f63ccfd8-1dd9-434c-aabd-782c4a638e16",
+          "answer": "The number of bits in a single octet is approximately 2^15, but that's just the most popular definition. Another common definition is that a single octet has 15 bits. However, I prefer a more common unit, which is often more convenient for human comprehension.\n\nThe number of bits in a single octet is approximately 2^15 or 1024.",
+          "inputTokens": 51,
+          "outputTokens": 85,
+          "partial": false,
+          "provider": "ollama",
+          "measuredCostUsd": null,
+          "scenarioCostUsd": 0.00014025,
+          "rougeLF1Pct": 0,
+          "checks": [
+            {
+              "name": "ocho bits",
+              "pass": false
+            }
+          ],
+          "serverLatencyMs": 2158.76,
+          "providerLatencyMs": 2094.89286,
+          "loadDurationMs": 1313.878548,
+          "evalDurationMs": 702.109,
+          "trace": {
+            "fragmentTimesMs": [
+              1521.357,
+              1532.413,
+              1537.757,
+              1547.259,
+              1557.182,
+              1566.572,
+              1576.439,
+              1584.14,
+              1592.114,
+              1599.901,
+              1607.431,
+              1615.621,
+              1625.597,
+              1634.18,
+              1641.607,
+              1649.864,
+              1659.789,
+              1666.88,
+              1675.128,
+              1682.323,
+              1690.714,
+              1698.397,
+              1707.273,
+              1719.538,
+              1724.767,
+              1733.204,
+              1741.143,
+              1749.507,
+              1757.763,
+              1765.268,
+              1773.041,
+              1782.437,
+              1789.53,
+              1796.772,
+              1804.478,
+              1812.588,
+              1820.447,
+              1829.46,
+              1837.708,
+              1851.419,
+              1861.295,
+              1870.092,
+              1877.593,
+              1885.285,
+              1892.74,
+              1902.776,
+              1910.724,
+              1919.265,
+              1927.938,
+              1935.673,
+              1943.262,
+              1950.649,
+              1958.537,
+              1967.593,
+              1973.753,
+              1981.008,
+              1988.244,
+              1995.966,
+              2004.201,
+              2011.696,
+              2019.218,
+              2028.626,
+              2036.383,
+              2043.928,
+              2051.477,
+              2059.77,
+              2073.443,
+              2083.269,
+              2091.684,
+              2099.372,
+              2111.79,
+              2116.759,
+              2124.872,
+              2133.393,
+              2141.589,
+              2149.429,
+              2157.933,
+              2165.859,
+              2173.748,
+              2180.965,
+              2188.929,
+              2196.06,
+              2204.049,
+              2212.316
+            ],
+            "modelId": "smollm2:135m",
+            "upstreamStartMs": 126.027,
+            "upstreamEndMs": 2228.831
+          }
+        },
+        {
+          "caseId": "V3-G1",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "reference": "La red de la biblioteca estará en mantenimiento el martes de 09:15 a 09:45.",
+          "prompt": "Redacta un aviso de una oración: la red de la biblioteca estará en mantenimiento el martes de 09:15 a 09:45.",
+          "strategy": "adaptive",
+          "startMs": 66.609,
+          "startedAtUtc": "2026-11-25T02:02:11.076Z",
+          "ok": true,
+          "endMs": 4483.944,
+          "endedAtUtc": "2026-11-25T02:02:15.493Z",
+          "latencyMs": 4417.335,
+          "selectedTier": "standard",
+          "modelId": "qwen2.5:0.5b",
+          "requestId": "5a75ccd9-85fb-4f4a-945f-3df59e4a5118",
+          "answer": "Aquí tienes el aviso de oración en la forma que deseas:\n\nLa biblioteca está en mantenimiento el martes de 09:15 a 09:45.\n\nEste aviso permite que se pueda anotar el tiempo durante el que se va a realizar el mantenimiento. La forma en que el tiempo es marcado se puede ajustar a tus preferencias o necesidades.",
+          "inputTokens": 68,
+          "outputTokens": 86,
+          "partial": false,
+          "provider": "ollama",
+          "measuredCostUsd": null,
+          "scenarioCostUsd": 0.000876,
+          "rougeLF1Pct": 35.13513513513514,
+          "checks": [
+            {
+              "name": "biblioteca",
+              "pass": true
+            },
+            {
+              "name": "martes",
+              "pass": true
+            },
+            {
+              "name": "hora inicial",
+              "pass": true
+            },
+            {
+              "name": "hora final",
+              "pass": true
+            }
+          ],
+          "serverLatencyMs": 4400.58,
+          "providerLatencyMs": 4303.704714,
+          "loadDurationMs": 2869.1625,
+          "evalDurationMs": 1198.073,
+          "trace": {
+            "fragmentTimesMs": [
+              3283.975,
+              3295.279,
+              3310.531,
+              3331.319,
+              3345.957,
+              3360.513,
+              3373.702,
+              3385.908,
+              3398.964,
+              3412.99,
+              3440.262,
+              3454.348,
+              3469.207,
+              3483.483,
+              3498.346,
+              3547.536,
+              3566.569,
+              3581.516,
+              3595.839,
+              3613.299,
+              3628.635,
+              3644.88,
+              3660.19,
+              3674.914,
+              3690.649,
+              3704.846,
+              3719.152,
+              3732.744,
+              3744.877,
+              3757.618,
+              3769.605,
+              3781.154,
+              3793.038,
+              3805.229,
+              3817.573,
+              3830.631,
+              3842.684,
+              3857.441,
+              3869.889,
+              3884.895,
+              3897.971,
+              3911.958,
+              3926.329,
+              3942.467,
+              3955.374,
+              3969.487,
+              3982.961,
+              3997.219,
+              4009.845,
+              4023.678,
+              4036.736,
+              4049.962,
+              4063.843,
+              4079.057,
+              4093.494,
+              4107.618,
+              4122.34,
+              4136.44,
+              4151.191,
+              4165.749,
+              4179.674,
+              4191.753,
+              4202.847,
+              4214.71,
+              4226.178,
+              4240.21,
+              4250.907,
+              4262.843,
+              4273.92,
+              4285.988,
+              4297.856,
+              4309.742,
+              4322.237,
+              4334.195,
+              4346.169,
+              4357.981,
+              4369.473,
+              4381.535,
+              4393.33,
+              4405.131,
+              4417.081,
+              4430.189,
+              4442.127,
+              4454.875,
+              4465.887
+            ],
+            "modelId": "qwen2.5:0.5b",
+            "upstreamStartMs": 173.813,
+            "upstreamEndMs": 4479.785
+          }
+        },
+        {
+          "caseId": "V3-R1",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "reference": "El enlace A cumple el límite de 80 ms con 45 ms, mientras que el enlace B lo supera con 130 ms.",
+          "prompt": "Compara dos enlaces para teleconsulta con un máximo de 80 ms: A tiene 45 ms y B, 130 ms. Justifica la elección en una sola oración.",
+          "strategy": "adaptive",
+          "startMs": 67.09,
+          "startedAtUtc": "2026-11-25T02:02:11.077Z",
+          "ok": true,
+          "endMs": 11426.329,
+          "endedAtUtc": "2026-11-25T02:02:22.436Z",
+          "latencyMs": 11359.239,
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "requestId": "2d44f8e2-4375-4d1b-ae4b-008a859162df",
+          "answer": "Ambos enlaces a su debido tiempo de respuesta ofrecen una latencia muy baja, con B (130 ms) superando a A (45 ms) en un factor de 3. Sin embargo, dado que el objetivo es reducir la latencia a 80 ms o menos, la elección entre A y B sería crucial. En este caso, dado que la latencia de B (130 ms) aún supera el límite, sería preferible optar por A (45 ms), ya que ofrece una mejor calidad del servicio y una mejor experiencia de usuario, al tiempo que cumple con el tiempo de respuesta requerido.",
+          "inputTokens": 72,
+          "outputTokens": 138,
+          "partial": false,
+          "provider": "ollama",
+          "measuredCostUsd": null,
+          "scenarioCostUsd": 0.0018,
+          "rougeLF1Pct": 16.94915254237288,
+          "checks": [
+            {
+              "name": "45 ms",
+              "pass": true
+            },
+            {
+              "name": "umbral 80 ms",
+              "pass": true
+            },
+            {
+              "name": "130 ms",
+              "pass": true
+            }
+          ],
+          "serverLatencyMs": 11341.47,
+          "providerLatencyMs": 11241.750134,
+          "loadDurationMs": 7213.329635,
+          "evalDurationMs": 3580.916,
+          "trace": {
+            "fragmentTimesMs": [
+              7837.01,
+              7857.14,
+              7876.853,
+              7896.861,
+              7922.516,
+              7950.193,
+              7972.58,
+              7994.708,
+              8015.869,
+              8037.126,
+              8057.363,
+              8080.678,
+              8100.78,
+              8123.628,
+              8155.925,
+              8171.903,
+              8195.312,
+              8219.189,
+              8244.046,
+              8268.396,
+              8292.406,
+              8315.542,
+              8339.985,
+              8361.35,
+              8381.241,
+              8401.56,
+              8421.59,
+              8441.365,
+              8460.843,
+              8480.576,
+              8501.912,
+              8522.242,
+              8546.004,
+              8563.593,
+              8585.998,
+              8610.322,
+              8634.093,
+              8658.843,
+              8682.714,
+              8783.798,
+              8796.133,
+              8818.972,
+              8845.584,
+              8864.857,
+              8884.823,
+              8909.496,
+              8937.571,
+              8960.268,
+              8987.964,
+              9009.283,
+              9032.347,
+              9059.603,
+              9089.835,
+              9114.41,
+              9138.347,
+              9163.23,
+              9187.117,
+              9208.746,
+              9231.356,
+              9252.784,
+              9273.206,
+              9296.564,
+              9316.002,
+              9336.269,
+              9356.394,
+              9377.65,
+              9398.423,
+              9420.148,
+              9439.735,
+              9464.526,
+              9488,
+              9511.357,
+              9531.777,
+              9556.922,
+              9578.862,
+              9604.278,
+              9632.245,
+              9650.849,
+              9672.031,
+              9700.3,
+              9727.761,
+              9755.696,
+              9780.32,
+              9810.629,
+              9844.033,
+              9873.34,
+              9924.89,
+              9964.747,
+              10002.857,
+              10037.544,
+              10073.343,
+              10107.705,
+              10142.203,
+              10176.747,
+              10209.664,
+              10242.456,
+              10275.694,
+              10308.714,
+              10362.476,
+              10387.633,
+              10433.594,
+              10458.789,
+              10484.481,
+              10510.576,
+              10531.196,
+              10562.352,
+              10588.137,
+              10615.738,
+              10641.719,
+              10667.501,
+              10692.447,
+              10715.642,
+              10739.309,
+              10762.779,
+              10797.47,
+              10863.54,
+              10889.42,
+              10916.722,
+              10946.423,
+              10971.349,
+              10998.027,
+              11024.891,
+              11052.992,
+              11078.875,
+              11103.857,
+              11130.414,
+              11156.116,
+              11178.853,
+              11200.686,
+              11223.033,
+              11245.701,
+              11268.651,
+              11290.733,
+              11315.537,
+              11338.55,
+              11364.41,
+              11390.543
+            ],
+            "modelId": "qwen2.5:1.5b",
+            "upstreamStartMs": 174.726,
+            "upstreamEndMs": 11420.694
+          }
+        },
+        {
+          "caseId": "V3-S2",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "reference": "Jueves",
+          "prompt": "¿Qué día de la semana sigue al miércoles? Responde con una palabra.",
+          "strategy": "adaptive",
+          "startMs": 11443.316,
+          "startedAtUtc": "2026-11-25T02:02:22.453Z",
+          "ok": true,
+          "endMs": 13867.508,
+          "endedAtUtc": "2026-11-25T02:02:24.877Z",
+          "latencyMs": 2424.192,
+          "selectedTier": "economy",
+          "modelId": "smollm2:135m",
+          "requestId": "3ce5f6b0-4420-42bd-8ad1-97d8a96d0a32",
+          "answer": "I'm sorry for any confusion, but as a language model, I don't have access to real-time data or translations. I suggest using a mobile app or text message to find the current time, but please remember that these are not exact times, and I'm providing responses as best I can.",
+          "inputTokens": 55,
+          "outputTokens": 62,
+          "partial": false,
+          "provider": "ollama",
+          "measuredCostUsd": null,
+          "scenarioCostUsd": 0.00010675,
+          "rougeLF1Pct": 0,
+          "checks": [
+            {
+              "name": "jueves",
+              "pass": false
+            }
+          ],
+          "serverLatencyMs": 2415.1,
+          "providerLatencyMs": 2374.381918,
+          "loadDurationMs": 1.71667,
+          "evalDurationMs": 2249.943,
+          "trace": {
+            "fragmentTimesMs": [
+              11605.138,
+              11621.997,
+              11655.927,
+              11667.9,
+              11808.184,
+              12091.26,
+              12107.675,
+              12129.596,
+              12146.02,
+              12162.35,
+              12191.618,
+              12207.174,
+              12223.553,
+              12243.589,
+              12259.966,
+              12287.934,
+              12303.631,
+              12323.906,
+              12339.424,
+              12363.543,
+              12391.264,
+              12407.365,
+              12427.737,
+              12444.054,
+              12461.472,
+              12490.204,
+              12506.388,
+              12523.593,
+              12543.593,
+              12555.753,
+              12583.571,
+              12607.646,
+              12639.768,
+              12663.3,
+              12706.3,
+              12728.412,
+              12762.764,
+              12825.117,
+              13125.6,
+              13203.752,
+              13248.289,
+              13281.519,
+              13299.283,
+              13327.717,
+              13380.779,
+              13405.13,
+              13428.434,
+              13454.195,
+              13596.023,
+              13614.517,
+              13639.639,
+              13651.981,
+              13692.119,
+              13699.891,
+              13716.192,
+              13743.491,
+              13754.093,
+              13782.93,
+              13799.746,
+              13823.589,
+              13837.823
+            ],
+            "modelId": "smollm2:135m",
+            "upstreamStartMs": 11479.155,
+            "upstreamEndMs": 13861.307
+          }
+        },
+        {
+          "caseId": "V3-G2",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "reference": "Confirmo la reunión del viernes a las 16:30 en la sala 2.",
+          "prompt": "Escribe un mensaje de una oración para confirmar la reunión del viernes a las 16:30 en la sala 2.",
+          "strategy": "adaptive",
+          "startMs": 11444.292,
+          "startedAtUtc": "2026-11-25T02:02:22.454Z",
+          "ok": true,
+          "endMs": 15841.039,
+          "endedAtUtc": "2026-11-25T02:02:26.851Z",
+          "latencyMs": 4396.747,
+          "selectedTier": "standard",
+          "modelId": "qwen2.5:0.5b",
+          "requestId": "83de757d-9c69-4ce2-959c-cb9e9800dd23",
+          "answer": "Aquí tienes un mensaje de confirmación que se podría usar para confirmar la reunión el viernes a las 16:30 en la sala 2:\n\n\"Estimado asistentes, querido equipo, gracias por asistir a la reunión en vivo el viernes a las 16:30. Tendremos la oportunidad de discutir y abordar temas que afectan a todos ustedes. Esperamos ver a todos en la sala 2 en ese momento. ¡Que la próxima sesión sea un éxito!\"",
+          "inputTokens": 60,
+          "outputTokens": 118,
+          "partial": false,
+          "provider": "ollama",
+          "measuredCostUsd": null,
+          "scenarioCostUsd": 0.001152,
+          "rougeLF1Pct": 25.581395348837212,
+          "checks": [
+            {
+              "name": "viernes",
+              "pass": true
+            },
+            {
+              "name": "hora 16:30",
+              "pass": true
+            },
+            {
+              "name": "sala 2",
+              "pass": true
+            }
+          ],
+          "serverLatencyMs": 4387.76,
+          "providerLatencyMs": 4357.931273,
+          "loadDurationMs": 7.26934,
+          "evalDurationMs": 3899.479,
+          "trace": {
+            "fragmentTimesMs": [
+              11935.051,
+              11983.18,
+              11999.835,
+              12023.829,
+              12048.106,
+              12087.294,
+              12107.938,
+              12131.74,
+              12156.036,
+              12191.918,
+              12216.455,
+              12240.53,
+              12264.343,
+              12301.531,
+              12332.188,
+              12363.658,
+              12400.776,
+              12427.672,
+              12456.146,
+              12491.995,
+              12515.851,
+              12539.914,
+              12563.981,
+              12603.309,
+              12640.537,
+              12687.056,
+              12716.561,
+              12752.198,
+              12803.704,
+              12840.232,
+              13055.005,
+              13487.341,
+              13584.661,
+              13611.779,
+              13632.09,
+              13655.994,
+              13716.315,
+              13748.888,
+              13791.894,
+              13817.414,
+              13992.691,
+              14016.836,
+              14043.519,
+              14064.003,
+              14108.97,
+              14136.671,
+              14179.521,
+              14201.53,
+              14220.286,
+              14235.408,
+              14250.184,
+              14265.56,
+              14292.003,
+              14307.593,
+              14321.449,
+              14336.018,
+              14351.483,
+              14364.878,
+              14392.365,
+              14408.39,
+              14425.378,
+              14444.454,
+              14464.134,
+              14505.312,
+              14527.181,
+              14548.013,
+              14580.332,
+              14598.63,
+              14616.562,
+              14636.455,
+              14654.951,
+              14684.097,
+              14702.14,
+              14719.82,
+              14747.261,
+              14779.756,
+              14809.335,
+              14845.163,
+              14895.4,
+              14919.782,
+              14979.418,
+              15155.499,
+              15163.319,
+              15187.616,
+              15206.723,
+              15240.167,
+              15279.198,
+              15303.993,
+              15320.752,
+              15336.655,
+              15356.035,
+              15390.224,
+              15404.334,
+              15418.291,
+              15435.35,
+              15446.279,
+              15460.719,
+              15487.516,
+              15500.124,
+              15523.361,
+              15536.569,
+              15549.796,
+              15562.131,
+              15575.495,
+              15597.7,
+              15613.166,
+              15629.568,
+              15663.577,
+              15680.8,
+              15697.765,
+              15715.034,
+              15732.285,
+              15749.12,
+              15766.629,
+              15783.364,
+              15800.049,
+              15813.626
+            ],
+            "modelId": "qwen2.5:0.5b",
+            "upstreamStartMs": 11475.564,
+            "upstreamEndMs": 15837.008
+          }
+        },
+        {
+          "caseId": "V3-R2",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "reference": "Q cuesta 30 soles frente a los 40 soles de P, así que permite ahorrar 10 soles.",
+          "prompt": "Analiza dos planes para 10 horas de uso: P cobra 4 soles por hora y Q, 30 soles fijos. ¿Cuál es más barato y por cuánto? Responde en una sola oración.",
+          "strategy": "adaptive",
+          "startMs": 11444.462,
+          "startedAtUtc": "2026-11-25T02:02:22.454Z",
+          "ok": true,
+          "endMs": 15389.697,
+          "endedAtUtc": "2026-11-25T02:02:26.399Z",
+          "latencyMs": 3945.235,
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "requestId": "d131eaff-81b3-4996-b530-210533a9ff98",
+          "answer": "El plan Q es más económico, cuesta 30 soles por semana.",
+          "inputTokens": 83,
+          "outputTokens": 18,
+          "partial": false,
+          "provider": "ollama",
+          "measuredCostUsd": null,
+          "scenarioCostUsd": 0.000382,
+          "rougeLF1Pct": 28.57142857142857,
+          "checks": [
+            {
+              "name": "costo P",
+              "pass": false
+            },
+            {
+              "name": "costo Q",
+              "pass": true
+            },
+            {
+              "name": "diferencia 10 soles",
+              "pass": false
+            }
+          ],
+          "serverLatencyMs": 3934.82,
+          "providerLatencyMs": 3873.002727,
+          "loadDurationMs": 2.344137,
+          "evalDurationMs": 945.843,
+          "trace": {
+            "fragmentTimesMs": [
+              14401.118,
+              14444.372,
+              14488.113,
+              14520.75,
+              14550.606,
+              14594.51,
+              14626.255,
+              14656.244,
+              14704.626,
+              14733.347,
+              14790.575,
+              14829.278,
+              14917.82,
+              15000.778,
+              15166.446,
+              15239.311,
+              15310.509
+            ],
+            "modelId": "qwen2.5:1.5b",
+            "upstreamStartMs": 11473.878,
+            "upstreamEndMs": 15356.719
+          }
+        }
+      ]
+    },
+    {
+      "strategy": "premium",
+      "requests": 6,
+      "successes": 6,
+      "errors": 0,
+      "accuracyPct": 33.333333333333336,
+      "successfulAccuracyPct": 33.333333333333336,
+      "meanRougeLF1Pct": 21.520344178503283,
+      "meanLatencyMs": 5419.659333333333,
+      "wallMs": 18349.425,
+      "throughputRps": 0.32698572298587014,
+      "inputTokens": 375,
+      "outputTokens": 640,
+      "scenarioCostUsd": 0.00843,
+      "scenarioCostPer1kUsd": 1.405,
+      "measuredCostUsd": null,
+      "byTier": {
+        "economy": {
+          "requests": 0,
+          "meanLatencyMs": null,
+          "meanRougeLF1Pct": null,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "scenarioCostUsd": 0
+        },
+        "standard": {
+          "requests": 0,
+          "meanLatencyMs": null,
+          "meanRougeLF1Pct": null,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "scenarioCostUsd": 0
+        },
+        "premium": {
+          "requests": 6,
+          "meanLatencyMs": 5419.659333333333,
+          "meanRougeLF1Pct": 21.520344178503283,
+          "inputTokens": 375,
+          "outputTokens": 640,
+          "scenarioCostUsd": 0.00843
+        }
+      },
+      "batches": [
+        {
+          "batch": 1,
+          "caseIds": [
+            "V3-S1",
+            "V3-G1",
+            "V3-R1"
+          ],
+          "startMs": 15925.377,
+          "endMs": 29464.265,
+          "wallMs": 13538.888,
+          "before": [],
+          "after": [
+            {
+              "model": "qwen2.5:1.5b",
+              "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+              "sizeBytes": 1141983149,
+              "sizeVramBytes": 0
+            }
+          ],
+          "peakHttp": 3,
+          "interleavings": []
+        },
+        {
+          "batch": 2,
+          "caseIds": [
+            "V3-S2",
+            "V3-G2",
+            "V3-R2"
+          ],
+          "startMs": 29469.471,
+          "endMs": 34269.735,
+          "wallMs": 4800.264,
+          "before": [
+            {
+              "model": "qwen2.5:1.5b",
+              "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+              "sizeBytes": 1141983149,
+              "sizeVramBytes": 0
+            }
+          ],
+          "after": [
+            {
+              "model": "qwen2.5:1.5b",
+              "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+              "sizeBytes": 1141983149,
+              "sizeVramBytes": 0
+            }
+          ],
+          "peakHttp": 3,
+          "interleavings": []
+        }
+      ],
+      "results": [
+        {
+          "caseId": "V3-S1",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "reference": "8",
+          "prompt": "¿Cuántos bits tiene un octeto? Responde con un número.",
+          "strategy": "premium",
+          "startMs": 15925.386,
+          "startedAtUtc": "2026-11-25T02:02:26.935Z",
+          "ok": true,
+          "endMs": 19073.942,
+          "endedAtUtc": "2026-11-25T02:02:30.083Z",
+          "latencyMs": 3148.556,
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "requestId": "c0f36b8e-80a0-4e20-b333-bb5a1dd6094e",
+          "answer": "Un octeto tiene 8 bits.",
+          "inputTokens": 45,
+          "outputTokens": 9,
+          "partial": false,
+          "provider": "ollama",
+          "measuredCostUsd": null,
+          "scenarioCostUsd": 0.000198,
+          "rougeLF1Pct": 33.33333333333333,
+          "checks": [
+            {
+              "name": "ocho bits",
+              "pass": true
+            }
+          ],
+          "serverLatencyMs": 3143.31,
+          "providerLatencyMs": 3123.771411,
+          "loadDurationMs": 1571.000997,
+          "evalDurationMs": 398.006,
+          "trace": {
+            "fragmentTimesMs": [
+              18670.24,
+              18718.373,
+              18764.1,
+              18811.271,
+              18856.573,
+              18903.8,
+              18961.194,
+              19020.846
+            ],
+            "modelId": "qwen2.5:1.5b",
+            "upstreamStartMs": 15943.801,
+            "upstreamEndMs": 19070.058
+          }
+        },
+        {
+          "caseId": "V3-G1",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "reference": "La red de la biblioteca estará en mantenimiento el martes de 09:15 a 09:45.",
+          "prompt": "Redacta un aviso de una oración: la red de la biblioteca estará en mantenimiento el martes de 09:15 a 09:45.",
+          "strategy": "premium",
+          "startMs": 15925.949,
+          "startedAtUtc": "2026-11-25T02:02:26.935Z",
+          "ok": true,
+          "endMs": 29463.761,
+          "endedAtUtc": "2026-11-25T02:02:40.473Z",
+          "latencyMs": 13537.812,
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "requestId": "02ac648e-4948-442c-b568-909867c07aee",
+          "answer": "**AVISO DE MANTENIMIENTO**\n\nLa red de la biblioteca estará en estado de mantenimiento el martes, día 20 de octubre, a partir de las 09:15 hasta las 09:45.\n\nEste período de tiempo se destina para la realización de los trabajos necesarios para el mantenimiento del sistema y el acondicionamiento del área de la red. Durante este tiempo, la comunicación y acceso a los servicios de la red de la biblioteca será interrumpido.\n\nTodos los usuarios de la red de la biblioteca se exponen a la posibilidad de perder acceso temporalmente. A esto se suma, también, la posibilidad de que se produzcan pequeños incumplimientos o desatenciones durante estos tiempos, por lo que la recomendación es la precaución total.\n\nPor favor, tenga en cuenta que el tiempo de la mala comunicación y la falta de acceso a los servicios de la red de la biblioteca se extenderá hasta las 10:00 horas, para poder completar los trabajos de mantenimiento. Durante este tiempo, solo podrán acceder al servicio de biblioteca aquellos usuarios que se encuentran fuera del área de la red o aquellos usuarios que acceden a través de medios alternativos.\n\nEn todo momento, la biblioteca se mantendrá a disposición para atender cualquier solicitud que pueda surgir durante el período de mantenimiento.\n\nPor favor, no dude en comunicarse si se presenta alguna dificultad o duda a través de los medios de contacto oficial de la biblioteca.\n\nAtentamente,\n[Nombre del personal]",
+          "inputTokens": 68,
+          "outputTokens": 350,
+          "partial": false,
+          "provider": "ollama",
+          "measuredCostUsd": null,
+          "scenarioCostUsd": 0.004336,
+          "rougeLF1Pct": 11.811023622047244,
+          "checks": [
+            {
+              "name": "biblioteca",
+              "pass": true
+            },
+            {
+              "name": "martes",
+              "pass": true
+            },
+            {
+              "name": "hora inicial",
+              "pass": true
+            },
+            {
+              "name": "hora final",
+              "pass": true
+            }
+          ],
+          "serverLatencyMs": 13531.41,
+          "providerLatencyMs": 13510.590759,
+          "loadDurationMs": 1572.3286,
+          "evalDurationMs": 10785.635,
+          "trace": {
+            "fragmentTimesMs": [
+              18669.721,
+              18718.316,
+              18764.036,
+              18811.216,
+              18856.536,
+              18903.758,
+              18961.153,
+              19020.763,
+              19068.927,
+              19111.482,
+              19154.645,
+              19201.692,
+              19300.258,
+              19350.634,
+              19387.698,
+              19425.27,
+              19463.536,
+              19501.013,
+              19537.269,
+              19576.269,
+              19616.169,
+              19657.179,
+              19697.611,
+              19738.331,
+              19780.486,
+              19824.435,
+              19864.342,
+              19901.573,
+              19941.406,
+              19980.801,
+              20028.047,
+              20066.224,
+              20107.103,
+              20159.338,
+              20201.322,
+              20243.563,
+              20281.551,
+              20320.282,
+              20359.16,
+              20397.172,
+              20432.145,
+              20468.876,
+              20505.412,
+              20541.397,
+              20583.055,
+              20619.57,
+              20655.277,
+              20690.321,
+              20725.831,
+              20762.022,
+              20798.283,
+              20834.042,
+              20873.117,
+              20914.667,
+              20952.223,
+              20990.084,
+              21025.818,
+              21061.138,
+              21105.496,
+              21149.431,
+              21189.024,
+              21227.225,
+              21265.565,
+              21302.242,
+              21399.655,
+              21444.179,
+              21481.437,
+              21516.499,
+              21551.93,
+              21591.418,
+              21626.575,
+              21663.218,
+              21698.005,
+              21734.262,
+              21772.09,
+              21808.109,
+              21844.929,
+              21884.168,
+              21929.603,
+              21973.26,
+              22012.056,
+              22046.659,
+              22094.252,
+              22138.234,
+              22182.322,
+              22235.135,
+              22276.266,
+              22316.103,
+              22359.621,
+              22398.598,
+              22440.16,
+              22484.982,
+              22521.939,
+              22558.526,
+              22596.657,
+              22637.792,
+              22677.647,
+              22714.792,
+              22754.562,
+              22794.707,
+              22840.628,
+              22879.648,
+              22931.94,
+              22991.822,
+              23043.063,
+              23114.731,
+              23199.638,
+              23227.477,
+              23316.313,
+              23364.274,
+              23530.196,
+              23612.325,
+              23667.412,
+              23714.796,
+              23749.411,
+              23787.72,
+              23812.625,
+              23843.844,
+              23870.889,
+              23898.091,
+              23925.582,
+              23951.336,
+              23976.853,
+              24002.747,
+              24027.923,
+              24055.495,
+              24086.609,
+              24110.146,
+              24136.839,
+              24165.253,
+              24188.578,
+              24211.377,
+              24239.804,
+              24258.873,
+              24282.678,
+              24305.63,
+              24331.817,
+              24376.73,
+              24403.514,
+              24429.767,
+              24457.255,
+              24484.512,
+              24511.915,
+              24540.968,
+              24569.519,
+              24599.105,
+              24624.528,
+              24647.981,
+              24671.188,
+              24694.093,
+              24717.584,
+              24740.119,
+              24766.576,
+              24791.661,
+              24820.218,
+              24852.433,
+              24875.834,
+              24900.031,
+              24922.464,
+              24944.91,
+              24967.206,
+              24988.389,
+              25009.539,
+              25030.463,
+              25051.597,
+              25072.94,
+              25098.357,
+              25122.862,
+              25149.341,
+              25178.586,
+              25204.956,
+              25227.312,
+              25249.926,
+              25272.314,
+              25295.608,
+              25321.97,
+              25356.688,
+              25382.395,
+              25407.097,
+              25432.501,
+              25458.169,
+              25492.23,
+              25522.676,
+              25548.354,
+              25573.471,
+              25599.261,
+              25627.119,
+              25657.963,
+              25682.884,
+              25714.445,
+              25738.877,
+              25763.246,
+              25787.856,
+              25812.408,
+              25837.411,
+              25863.939,
+              25888.275,
+              25913.171,
+              25939.202,
+              25963.205,
+              25988.03,
+              26012.402,
+              26036.878,
+              26061.232,
+              26087.32,
+              26112.55,
+              26137.551,
+              26162.204,
+              26190.191,
+              26217.699,
+              26243.272,
+              26268.624,
+              26295.216,
+              26321.265,
+              26345.545,
+              26371.804,
+              26395.493,
+              26418.021,
+              26439.808,
+              26461.851,
+              26483.63,
+              26505.015,
+              26527.221,
+              26551.976,
+              26573.87,
+              26597.33,
+              26619.188,
+              26641.715,
+              26664.359,
+              26687.319,
+              26709.392,
+              26731.179,
+              26752.641,
+              26774.803,
+              26800.668,
+              26822.776,
+              26844.571,
+              26866.797,
+              26890.375,
+              26913.42,
+              26937.264,
+              26959.22,
+              26980.415,
+              27001.948,
+              27025.152,
+              27046.469,
+              27068.667,
+              27094.263,
+              27118.624,
+              27141.533,
+              27162.375,
+              27184.674,
+              27206.521,
+              27228.212,
+              27248.662,
+              27269.894,
+              27291.243,
+              27312.761,
+              27335.587,
+              27356.381,
+              27378.47,
+              27399.973,
+              27421.449,
+              27444.204,
+              27464.991,
+              27487.041,
+              27509.309,
+              27530.652,
+              27555.48,
+              27588.692,
+              27609.625,
+              27631.43,
+              27652.647,
+              27673.528,
+              27696.187,
+              27717.349,
+              27739.223,
+              27760.261,
+              27782.425,
+              27804.455,
+              27826.638,
+              27848.52,
+              27871.512,
+              27893.644,
+              27915.733,
+              27938.173,
+              27960.384,
+              27980.518,
+              28002.636,
+              28025.703,
+              28047.598,
+              28069.156,
+              28094.463,
+              28118.716,
+              28143.058,
+              28166.392,
+              28187.57,
+              28208.617,
+              28229.909,
+              28251.315,
+              28272.295,
+              28294.237,
+              28316.014,
+              28338.238,
+              28359.528,
+              28380.538,
+              28401.881,
+              28423.524,
+              28447.674,
+              28469.344,
+              28491.397,
+              28512.733,
+              28534.787,
+              28555.594,
+              28576.589,
+              28599.27,
+              28620.906,
+              28643.193,
+              28674.092,
+              28693.197,
+              28715.605,
+              28738.657,
+              28760.298,
+              28782.094,
+              28804.499,
+              28827.272,
+              28849.554,
+              28871.829,
+              28894.401,
+              28923.236,
+              28945.483,
+              28967.697,
+              28988.873,
+              29013.167,
+              29039.626,
+              29088.574,
+              29114.361,
+              29142.218,
+              29167.675,
+              29194.101,
+              29220.45,
+              29246.808,
+              29272.88,
+              29299.227,
+              29323.255,
+              29348.101,
+              29369.864,
+              29392.604,
+              29431.501
+            ],
+            "modelId": "qwen2.5:1.5b",
+            "upstreamStartMs": 15944.723,
+            "upstreamEndMs": 29460.344
+          }
+        },
+        {
+          "caseId": "V3-R1",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "reference": "El enlace A cumple el límite de 80 ms con 45 ms, mientras que el enlace B lo supera con 130 ms.",
+          "prompt": "Compara dos enlaces para teleconsulta con un máximo de 80 ms: A tiene 45 ms y B, 130 ms. Justifica la elección en una sola oración.",
+          "strategy": "premium",
+          "startMs": 15926.221,
+          "startedAtUtc": "2026-11-25T02:02:26.936Z",
+          "ok": true,
+          "endMs": 22861.197,
+          "endedAtUtc": "2026-11-25T02:02:33.871Z",
+          "latencyMs": 6934.976,
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "requestId": "34d99f9f-ac26-4d4e-90ff-3ddb865bcde5",
+          "answer": "Comparado con el enlace B, el enlace A tiene un margen significativo de 45 ms más rápido, lo cual la hace la elección ideal para una teleconsulta de alta calidad. En esta comparación, el enlace A proporciona un desempeño de 45 ms, lo que es superior al 80 ms máximo permitido, mientras que el enlace B, con 130 ms, se encuentra fuera del límite establecido.",
+          "inputTokens": 72,
+          "outputTokens": 101,
+          "partial": false,
+          "provider": "ollama",
+          "measuredCostUsd": null,
+          "scenarioCostUsd": 0.001356,
+          "rougeLF1Pct": 34.48275862068966,
+          "checks": [
+            {
+              "name": "45 ms",
+              "pass": true
+            },
+            {
+              "name": "umbral 80 ms",
+              "pass": true
+            },
+            {
+              "name": "130 ms",
+              "pass": true
+            }
+          ],
+          "serverLatencyMs": 6918.99,
+          "providerLatencyMs": 6892.358481,
+          "loadDurationMs": 1571.088614,
+          "evalDurationMs": 4167.475999,
+          "trace": {
+            "fragmentTimesMs": [
+              18669.556,
+              18718.042,
+              18763.97,
+              18810.861,
+              18856.474,
+              18903.68,
+              18961.034,
+              19020.637,
+              19068.12,
+              19111.397,
+              19154.732,
+              19201.586,
+              19299.927,
+              19350.45,
+              19387.625,
+              19425.351,
+              19463.466,
+              19500.799,
+              19537.349,
+              19576.012,
+              19616.304,
+              19657.264,
+              19697.798,
+              19738.275,
+              19780.144,
+              19824.508,
+              19864.253,
+              19901.717,
+              19941.212,
+              19980.459,
+              20028.216,
+              20066.113,
+              20106.934,
+              20159.264,
+              20201.392,
+              20243.503,
+              20281.409,
+              20320.212,
+              20358.873,
+              20397.012,
+              20431.901,
+              20468.785,
+              20504.998,
+              20541.352,
+              20582.917,
+              20619.506,
+              20655.214,
+              20690.454,
+              20725.791,
+              20762.174,
+              20798.241,
+              20833.973,
+              20873.169,
+              20914.492,
+              20952.164,
+              20990.015,
+              21025.779,
+              21061.05,
+              21105.429,
+              21149.375,
+              21188.985,
+              21227.278,
+              21265.505,
+              21302.19,
+              21399.423,
+              21444.122,
+              21480.988,
+              21516.22,
+              21551.72,
+              21591.148,
+              21626.331,
+              21662.885,
+              21697.734,
+              21733.981,
+              21771.82,
+              21807.861,
+              21844.721,
+              21883.876,
+              21929.281,
+              21973.007,
+              22011.825,
+              22046.526,
+              22093.892,
+              22138.132,
+              22181.933,
+              22234.7,
+              22275.914,
+              22315.796,
+              22359.268,
+              22398.145,
+              22439.868,
+              22484.671,
+              22521.575,
+              22558.332,
+              22596.814,
+              22637.431,
+              22677.267,
+              22714.49,
+              22754.494,
+              22792.546
+            ],
+            "modelId": "qwen2.5:1.5b",
+            "upstreamStartMs": 15946.91,
+            "upstreamEndMs": 22848.136
+          }
+        },
+        {
+          "caseId": "V3-S2",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "reference": "Jueves",
+          "prompt": "¿Qué día de la semana sigue al miércoles? Responde con una palabra.",
+          "strategy": "premium",
+          "startMs": 29469.59,
+          "startedAtUtc": "2026-11-25T02:02:40.479Z",
+          "ok": true,
+          "endMs": 30460.117,
+          "endedAtUtc": "2026-11-25T02:02:41.470Z",
+          "latencyMs": 990.527,
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "requestId": "693ef338-7b8b-4ee8-b654-ce8d52bed604",
+          "answer": "Viernes",
+          "inputTokens": 47,
+          "outputTokens": 3,
+          "partial": false,
+          "provider": "ollama",
+          "measuredCostUsd": null,
+          "scenarioCostUsd": 0.00013,
+          "rougeLF1Pct": 0,
+          "checks": [
+            {
+              "name": "jueves",
+              "pass": false
+            }
+          ],
+          "serverLatencyMs": 984.01,
+          "providerLatencyMs": 950.940515,
+          "loadDurationMs": 1.294308,
+          "evalDurationMs": 98.26,
+          "trace": {
+            "fragmentTimesMs": [
+              30356.307,
+              30403.565
+            ],
+            "modelId": "qwen2.5:1.5b",
+            "upstreamStartMs": 29502.515,
+            "upstreamEndMs": 30457.045
+          }
+        },
+        {
+          "caseId": "V3-G2",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "reference": "Confirmo la reunión del viernes a las 16:30 en la sala 2.",
+          "prompt": "Escribe un mensaje de una oración para confirmar la reunión del viernes a las 16:30 en la sala 2.",
+          "strategy": "premium",
+          "startMs": 29470.522,
+          "startedAtUtc": "2026-11-25T02:02:40.480Z",
+          "ok": true,
+          "endMs": 34269.417,
+          "endedAtUtc": "2026-11-25T02:02:45.279Z",
+          "latencyMs": 4798.895,
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "requestId": "e642fc8f-1b44-46f0-ae0d-c35a55ff527d",
+          "answer": "Aquí tienes una posible oración para confirmar la reunión del viernes a las 16:30 en la sala 2:\n\n\"Querido/a [Nombre del interlocutor], confirmo que he programado una reunión para el viernes a las 16:30 en la sala 2. Me gustaría que pudiera asistir. Gracias por tu atención.\"\n\nEsta frase se dirige a una persona conocida o a una persona que ya se ha identificado. La fecha, hora y lugar se anuncian claramente.",
+          "inputTokens": 60,
+          "outputTokens": 121,
+          "partial": false,
+          "provider": "ollama",
+          "measuredCostUsd": null,
+          "scenarioCostUsd": 0.001572,
+          "rougeLF1Pct": 27.27272727272727,
+          "checks": [
+            {
+              "name": "viernes",
+              "pass": true
+            },
+            {
+              "name": "hora 16:30",
+              "pass": true
+            },
+            {
+              "name": "sala 2",
+              "pass": true
+            }
+          ],
+          "serverLatencyMs": 4794.31,
+          "providerLatencyMs": 4765.409619,
+          "loadDurationMs": 3.211091,
+          "evalDurationMs": 3905.448,
+          "trace": {
+            "fragmentTimesMs": [
+              30355.827,
+              30403.423,
+              30454.057,
+              30492.84,
+              30532.642,
+              30579.555,
+              30638.347,
+              30690.543,
+              30737.509,
+              30785.539,
+              30828.31,
+              30879.513,
+              30929.266,
+              30966.094,
+              31002.726,
+              31039.165,
+              31080.569,
+              31116.425,
+              31156.005,
+              31196.635,
+              31238.354,
+              31274.652,
+              31311.033,
+              31351.521,
+              31385.819,
+              31421.797,
+              31457.43,
+              31493.394,
+              31529.596,
+              31565.684,
+              31600.095,
+              31636.852,
+              31696.695,
+              31735.311,
+              31772.858,
+              31808.141,
+              31843.693,
+              31879.28,
+              31915.874,
+              31952.705,
+              31988.059,
+              32023.934,
+              32058.396,
+              32095.382,
+              32132.766,
+              32176.678,
+              32218.284,
+              32259.757,
+              32300.748,
+              32339.792,
+              32378.117,
+              32418.405,
+              32455.836,
+              32500.37,
+              32536.89,
+              32573.021,
+              32595.582,
+              32620.785,
+              32644.314,
+              32666.843,
+              32688.7,
+              32709.206,
+              32730.221,
+              32752.697,
+              32775.253,
+              32797.208,
+              32819.031,
+              32841.34,
+              32863.545,
+              32891.996,
+              32915.599,
+              32938.431,
+              32962.402,
+              32983.992,
+              33006.155,
+              33028.609,
+              33050.155,
+              33072.153,
+              33098.936,
+              33123.788,
+              33146.207,
+              33168.383,
+              33190.277,
+              33211.768,
+              33233.622,
+              33255.405,
+              33277.848,
+              33300.327,
+              33324.756,
+              33350.052,
+              33376.063,
+              33401.334,
+              33426.564,
+              33452.448,
+              33477.455,
+              33501.711,
+              33525.76,
+              33552.901,
+              33576.693,
+              33600.709,
+              33626.542,
+              33651.263,
+              33675.851,
+              33746.837,
+              33806.417,
+              33844.238,
+              33875.789,
+              33911.206,
+              33944.648,
+              33975.502,
+              34007.875,
+              34040.453,
+              34071.326,
+              34098.763,
+              34123.793,
+              34147.603,
+              34171.472,
+              34194.341,
+              34217.061,
+              34239.489
+            ],
+            "modelId": "qwen2.5:1.5b",
+            "upstreamStartMs": 29492.864,
+            "upstreamEndMs": 34264.744
+          }
+        },
+        {
+          "caseId": "V3-R2",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "reference": "Q cuesta 30 soles frente a los 40 soles de P, así que permite ahorrar 10 soles.",
+          "prompt": "Analiza dos planes para 10 horas de uso: P cobra 4 soles por hora y Q, 30 soles fijos. ¿Cuál es más barato y por cuánto? Responde en una sola oración.",
+          "strategy": "premium",
+          "startMs": 29470.661,
+          "startedAtUtc": "2026-11-25T02:02:40.480Z",
+          "ok": true,
+          "endMs": 32577.851,
+          "endedAtUtc": "2026-11-25T02:02:43.587Z",
+          "latencyMs": 3107.19,
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "requestId": "23522f88-45fe-4916-b95d-95d29c0012dd",
+          "answer": "Con el plan Q, cuyo costo es fijo de 30 soles, será más económico si se usa por al menos 30 horas. Si se usa menos de 30 horas, P (4 soles por hora) será más barato.",
+          "inputTokens": 83,
+          "outputTokens": 56,
+          "partial": false,
+          "provider": "ollama",
+          "measuredCostUsd": null,
+          "scenarioCostUsd": 0.000838,
+          "rougeLF1Pct": 22.22222222222222,
+          "checks": [
+            {
+              "name": "costo P",
+              "pass": false
+            },
+            {
+              "name": "costo Q",
+              "pass": true
+            },
+            {
+              "name": "diferencia 10 soles",
+              "pass": false
+            }
+          ],
+          "serverLatencyMs": 3100.7,
+          "providerLatencyMs": 3068.427033,
+          "loadDurationMs": 1.722619,
+          "evalDurationMs": 2217.86,
+          "trace": {
+            "fragmentTimesMs": [
+              30356.114,
+              30403.617,
+              30454.157,
+              30492.923,
+              30532.804,
+              30579.67,
+              30638.441,
+              30690.016,
+              30737.57,
+              30785.595,
+              30828.357,
+              30879.627,
+              30929.358,
+              30966.224,
+              31002.896,
+              31039.282,
+              31080.675,
+              31116.518,
+              31156.062,
+              31196.703,
+              31238.423,
+              31274.718,
+              31311.111,
+              31351.616,
+              31385.885,
+              31421.985,
+              31457.526,
+              31493.545,
+              31529.537,
+              31565.751,
+              31600.158,
+              31637.03,
+              31696.804,
+              31735.655,
+              31772.923,
+              31808.229,
+              31843.759,
+              31879.385,
+              31915.95,
+              31952.754,
+              31988.163,
+              32024.002,
+              32058.463,
+              32095.464,
+              32132.844,
+              32176.799,
+              32218.391,
+              32259.911,
+              32300.845,
+              32339.7,
+              32377.966,
+              32418.52,
+              32455.92,
+              32500.217,
+              32536.999
+            ],
+            "modelId": "qwen2.5:1.5b",
+            "upstreamStartMs": 29504.43,
+            "upstreamEndMs": 32575.141
+          }
+        }
+      ]
+    }
+  ],
+  "overlap": {
+    "crossModelInterleaving": true,
+    "maxResidentModels": 3,
+    "maxConcurrentHttp": 3,
+    "examples": [
+      {
+        "firstCase": "V3-S2",
+        "secondCase": "V3-G2",
+        "firstModel": "smollm2:135m",
+        "secondModel": "qwen2.5:0.5b",
+        "fragmentA1Ms": 11808.184,
+        "fragmentBMs": 11935.051,
+        "fragmentA2Ms": 12091.26,
+        "strategy": "adaptive",
+        "batch": 2
+      },
+      {
+        "firstCase": "V3-G2",
+        "secondCase": "V3-S2",
+        "firstModel": "qwen2.5:0.5b",
+        "secondModel": "smollm2:135m",
+        "fragmentA1Ms": 12087.294,
+        "fragmentBMs": 12091.26,
+        "fragmentA2Ms": 12107.938,
+        "strategy": "adaptive",
+        "batch": 2
+      },
+      {
+        "firstCase": "V3-G2",
+        "secondCase": "V3-R2",
+        "firstModel": "qwen2.5:0.5b",
+        "secondModel": "qwen2.5:1.5b",
+        "fragmentA1Ms": 14392.365,
+        "fragmentBMs": 14401.118,
+        "fragmentA2Ms": 14408.39,
+        "strategy": "adaptive",
+        "batch": 2
+      },
+      {
+        "firstCase": "V3-R2",
+        "secondCase": "V3-G2",
+        "firstModel": "qwen2.5:1.5b",
+        "secondModel": "qwen2.5:0.5b",
+        "fragmentA1Ms": 14401.118,
+        "fragmentBMs": 14408.39,
+        "fragmentA2Ms": 14444.372,
+        "strategy": "adaptive",
+        "batch": 2
+      }
+    ],
+    "interpretation": "Se registran tres emisiones de fragmentos con tiempos estrictamente ordenados A–B–A desde dos modelos distintos. También se muestreó residencia con /api/ps. Estas observaciones demuestran periodos intercalados de generación; no miden ocupación de núcleos ni simultaneidad de instrucciones."
+  },
+  "comparison": {
+    "scenarioSavingsUsd": 0.003972999999999999,
+    "scenarioSavingsPct": 47.12930011862395,
+    "measuredCostUsd": null,
+    "notes": "Simulación económica: se transfieren los conteos observados por Ollama a las tarifas estándar globales de Gemini en Vertex AI. Sus tokenizadores y salidas pueden diferir. No se invocó Vertex; estos importes no son una factura ni predicen el costo de una generación equivalente."
+  },
+  "validation": {
+    "allComplete": true,
+    "psFailures": 0,
+    "memoryStop": null,
+    "clock": "performance.now() monotónico común al cliente y al observador; UTC proyectado respecto del inicio.",
+    "quality": "ROUGE-L F1 léxico de la respuesta contra la referencia y controles literales predefinidos; no equivalen a una evaluación humana de exactitud semántica.",
+    "limitations": "Seis casos intencionales, un orden de políticas, una ejecución y muestreo sin semilla fija. Se vaciaron los modelos residentes al inicio de cada política. Persistió la caché del sistema de archivos; los siguientes lotes reutilizaron modelos según la política."
+  },
+  "psSamples": [
+    {
+      "atMs": 64.69,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 34.18,
+      "availableMiB": 7645.75
+    },
+    {
+      "atMs": 64.98,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 34.18,
+      "availableMiB": 7645.75
+    },
+    {
+      "atMs": 230.499,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 67.793,
+      "availableMiB": 7598.203
+    },
+    {
+      "atMs": 393.49,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 157.496,
+      "availableMiB": 7503.586
+    },
+    {
+      "atMs": 556.43,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 207.758,
+      "availableMiB": 7454.914
+    },
+    {
+      "atMs": 721.277,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 245.691,
+      "availableMiB": 7417.125
+    },
+    {
+      "atMs": 885.285,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 284.059,
+      "availableMiB": 7373.418
+    },
+    {
+      "atMs": 1050.196,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 329.691,
+      "availableMiB": 7331.395
+    },
+    {
+      "atMs": 1238.79,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 391.84,
+      "availableMiB": 7268.078
+    },
+    {
+      "atMs": 1401.787,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 399.266,
+      "availableMiB": 7259.781
+    },
+    {
+      "atMs": 1566.283,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 340.36,
+      "rssMiB": 433.672,
+      "availableMiB": 7255.461
+    },
+    {
+      "atMs": 1730.101,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 340.36,
+      "rssMiB": 460.133,
+      "availableMiB": 7218.289
+    },
+    {
+      "atMs": 1893.347,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 340.36,
+      "rssMiB": 527.887,
+      "availableMiB": 7168.684
+    },
+    {
+      "atMs": 2056.858,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 340.36,
+      "rssMiB": 662.152,
+      "availableMiB": 7021.352
+    },
+    {
+      "atMs": 2219.831,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 340.36,
+      "rssMiB": 685.902,
+      "availableMiB": 6998.199
+    },
+    {
+      "atMs": 2383.42,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 340.36,
+      "rssMiB": 693.953,
+      "availableMiB": 6995.305
+    },
+    {
+      "atMs": 2546.428,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 340.36,
+      "rssMiB": 769.852,
+      "availableMiB": 6894.445
+    },
+    {
+      "atMs": 2710.043,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 340.36,
+      "rssMiB": 803.547,
+      "availableMiB": 6853.301
+    },
+    {
+      "atMs": 2872.73,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 340.36,
+      "rssMiB": 885.059,
+      "availableMiB": 6751.832
+    },
+    {
+      "atMs": 3034.5,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 340.36,
+      "rssMiB": 885.059,
+      "availableMiB": 6780.16
+    },
+    {
+      "atMs": 3199.203,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 947.582,
+      "availableMiB": 6731.848
+    },
+    {
+      "atMs": 3362.294,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 948.535,
+      "availableMiB": 6724.949
+    },
+    {
+      "atMs": 3526.75,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1000.273,
+      "availableMiB": 6678.391
+    },
+    {
+      "atMs": 3692.508,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1056.969,
+      "availableMiB": 6608.52
+    },
+    {
+      "atMs": 3857.141,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1101.887,
+      "availableMiB": 6570.27
+    },
+    {
+      "atMs": 4021.902,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1145.617,
+      "availableMiB": 6527.031
+    },
+    {
+      "atMs": 4184.579,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1189.961,
+      "availableMiB": 6474.012
+    },
+    {
+      "atMs": 4347.738,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1234.305,
+      "availableMiB": 6430.918
+    },
+    {
+      "atMs": 4509.859,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1285.992,
+      "availableMiB": 6387.629
+    },
+    {
+      "atMs": 4672.269,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1329.078,
+      "availableMiB": 6348.902
+    },
+    {
+      "atMs": 4840.625,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1382.082,
+      "availableMiB": 6294.543
+    },
+    {
+      "atMs": 5005.868,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1437.066,
+      "availableMiB": 6240.316
+    },
+    {
+      "atMs": 5169.683,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1499.559,
+      "availableMiB": 6183.902
+    },
+    {
+      "atMs": 5335.634,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1540.352,
+      "availableMiB": 6145.43
+    },
+    {
+      "atMs": 5506.401,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1589.641,
+      "availableMiB": 6091.453
+    },
+    {
+      "atMs": 5674.154,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1638.887,
+      "availableMiB": 6050.199
+    },
+    {
+      "atMs": 5840.1,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1678.156,
+      "availableMiB": 6005.047
+    },
+    {
+      "atMs": 6007.766,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1724.355,
+      "availableMiB": 5960.523
+    },
+    {
+      "atMs": 6174.224,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1750.355,
+      "availableMiB": 5936.969
+    },
+    {
+      "atMs": 6339.139,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1770.355,
+      "availableMiB": 5913.426
+    },
+    {
+      "atMs": 6503.257,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1792.293,
+      "availableMiB": 5898.688
+    },
+    {
+      "atMs": 6669.883,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1803.035,
+      "availableMiB": 5888.602
+    },
+    {
+      "atMs": 6832.928,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1833.363,
+      "availableMiB": 5868.457
+    },
+    {
+      "atMs": 6996.191,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1885.734,
+      "availableMiB": 5840.301
+    },
+    {
+      "atMs": 7160.712,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1974.777,
+      "availableMiB": 5765.344
+    },
+    {
+      "atMs": 7323.947,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 790.14,
+      "rssMiB": 1975.91,
+      "availableMiB": 5765.016
+    },
+    {
+      "atMs": 7488.969,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1985.438,
+      "availableMiB": 5760.707
+    },
+    {
+      "atMs": 7652.156,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1985.438,
+      "availableMiB": 5760.707
+    },
+    {
+      "atMs": 7815.221,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1985.438,
+      "availableMiB": 5760.516
+    },
+    {
+      "atMs": 7978.45,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.176,
+      "availableMiB": 5762.16
+    },
+    {
+      "atMs": 8148.569,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.176,
+      "availableMiB": 5762.16
+    },
+    {
+      "atMs": 8314.611,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.176,
+      "availableMiB": 5762.16
+    },
+    {
+      "atMs": 8479.51,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.176,
+      "availableMiB": 5762.16
+    },
+    {
+      "atMs": 8642.332,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.176,
+      "availableMiB": 5763.152
+    },
+    {
+      "atMs": 8819.94,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.176,
+      "availableMiB": 5763.133
+    },
+    {
+      "atMs": 8982.95,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.176,
+      "availableMiB": 5763.879
+    },
+    {
+      "atMs": 9146.93,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.184,
+      "availableMiB": 5763.879
+    },
+    {
+      "atMs": 9311.871,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.188,
+      "availableMiB": 5763.879
+    },
+    {
+      "atMs": 9477.318,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.191,
+      "availableMiB": 5763.879
+    },
+    {
+      "atMs": 9641.242,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.199,
+      "availableMiB": 5761.297
+    },
+    {
+      "atMs": 9804.906,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.203,
+      "availableMiB": 5736.43
+    },
+    {
+      "atMs": 9977.405,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.203,
+      "availableMiB": 5728.023
+    },
+    {
+      "atMs": 10144.822,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.203,
+      "availableMiB": 5733.816
+    },
+    {
+      "atMs": 10310.802,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.203,
+      "availableMiB": 5733.816
+    },
+    {
+      "atMs": 10473.996,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.207,
+      "availableMiB": 5733.816
+    },
+    {
+      "atMs": 10639.457,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.207,
+      "availableMiB": 5733.816
+    },
+    {
+      "atMs": 10865.384,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.215,
+      "availableMiB": 5736.703
+    },
+    {
+      "atMs": 11030.44,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.223,
+      "availableMiB": 5735.711
+    },
+    {
+      "atMs": 11192.905,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.227,
+      "availableMiB": 5732.973
+    },
+    {
+      "atMs": 11356.17,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.234,
+      "availableMiB": 5738.781
+    },
+    {
+      "atMs": 11440.663,
+      "strategy": "adaptive",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.297,
+      "availableMiB": 5738.949
+    },
+    {
+      "atMs": 11443.305,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1987.297,
+      "availableMiB": 5738.949
+    },
+    {
+      "atMs": 11527.295,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.074,
+      "availableMiB": 5723.871
+    },
+    {
+      "atMs": 11695.758,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.293,
+      "availableMiB": 5727.504
+    },
+    {
+      "atMs": 11857.354,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.293,
+      "availableMiB": 5729.801
+    },
+    {
+      "atMs": 12020.244,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.297,
+      "availableMiB": 5729.738
+    },
+    {
+      "atMs": 12191.012,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.297,
+      "availableMiB": 5729.738
+    },
+    {
+      "atMs": 12360.044,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.297,
+      "availableMiB": 5729.738
+    },
+    {
+      "atMs": 12527.894,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.297,
+      "availableMiB": 5729.738
+    },
+    {
+      "atMs": 12696.715,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.301,
+      "availableMiB": 5729.738
+    },
+    {
+      "atMs": 13143.132,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.305,
+      "availableMiB": 5733.711
+    },
+    {
+      "atMs": 13308.859,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.309,
+      "availableMiB": 5733.711
+    },
+    {
+      "atMs": 13495.191,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.313,
+      "availableMiB": 5733.711
+    },
+    {
+      "atMs": 13663.961,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.32,
+      "availableMiB": 5733.711
+    },
+    {
+      "atMs": 13828.769,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.371,
+      "availableMiB": 5733.715
+    },
+    {
+      "atMs": 14000.378,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.402,
+      "availableMiB": 5737.953
+    },
+    {
+      "atMs": 14189.222,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.402,
+      "availableMiB": 5737.953
+    },
+    {
+      "atMs": 14356.223,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.41,
+      "availableMiB": 5737.953
+    },
+    {
+      "atMs": 14520.887,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.418,
+      "availableMiB": 5738.176
+    },
+    {
+      "atMs": 14691.355,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.422,
+      "availableMiB": 5738.313
+    },
+    {
+      "atMs": 14894.963,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.426,
+      "availableMiB": 5743.344
+    },
+    {
+      "atMs": 15187.939,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.43,
+      "availableMiB": 5743.344
+    },
+    {
+      "atMs": 15357.592,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.457,
+      "availableMiB": 5743.344
+    },
+    {
+      "atMs": 15524.24,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.461,
+      "availableMiB": 5743.344
+    },
+    {
+      "atMs": 15687.859,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.469,
+      "availableMiB": 5743.348
+    },
+    {
+      "atMs": 15844.06,
+      "strategy": "adaptive",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.5,
+      "availableMiB": 5746.688
+    },
+    {
+      "atMs": 15848.575,
+      "strategy": "premium",
+      "batch": null,
+      "models": [
+        {
+          "model": "qwen2.5:0.5b",
+          "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+          "sizeBytes": 471628511,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        },
+        {
+          "model": "smollm2:135m",
+          "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+          "sizeBytes": 356893325,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1879.22,
+      "rssMiB": 1999.5,
+      "availableMiB": 5746.688
+    },
+    {
+      "atMs": 15925.374,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 39.73,
+      "availableMiB": 7672.754
+    },
+    {
+      "atMs": 16011.199,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 55.629,
+      "availableMiB": 7673.766
+    },
+    {
+      "atMs": 16175.585,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 104.406,
+      "availableMiB": 7626.309
+    },
+    {
+      "atMs": 16349.241,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 105.344,
+      "availableMiB": 7625.703
+    },
+    {
+      "atMs": 16512.126,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 257.391,
+      "availableMiB": 7469.176
+    },
+    {
+      "atMs": 16675.347,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 377.277,
+      "availableMiB": 7350.945
+    },
+    {
+      "atMs": 16837.891,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 461.188,
+      "availableMiB": 7265.219
+    },
+    {
+      "atMs": 16999.619,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 655.398,
+      "availableMiB": 7076.508
+    },
+    {
+      "atMs": 17258.762,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 961.656,
+      "availableMiB": 6769.688
+    },
+    {
+      "atMs": 17425.356,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [],
+      "residentMiB": 0,
+      "rssMiB": 1127.422,
+      "availableMiB": 6604.477
+    },
+    {
+      "atMs": 17588.416,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1145.977,
+      "availableMiB": 6592.371
+    },
+    {
+      "atMs": 17751.115,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1145.977,
+      "availableMiB": 6592.371
+    },
+    {
+      "atMs": 17913.255,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1145.977,
+      "availableMiB": 6592.266
+    },
+    {
+      "atMs": 18075.564,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1145.977,
+      "availableMiB": 6592.137
+    },
+    {
+      "atMs": 18237.617,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1145.977,
+      "availableMiB": 6592.137
+    },
+    {
+      "atMs": 18399.893,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1146.184,
+      "availableMiB": 6592.137
+    },
+    {
+      "atMs": 18561.333,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1146.184,
+      "availableMiB": 6592.137
+    },
+    {
+      "atMs": 18723.651,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.23,
+      "availableMiB": 6584.566
+    },
+    {
+      "atMs": 18886.175,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.23,
+      "availableMiB": 6585.387
+    },
+    {
+      "atMs": 19067.006,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.23,
+      "availableMiB": 6585.555
+    },
+    {
+      "atMs": 19231.433,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.262,
+      "availableMiB": 6569.695
+    },
+    {
+      "atMs": 19401.574,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.262,
+      "availableMiB": 6585.633
+    },
+    {
+      "atMs": 19564.468,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.262,
+      "availableMiB": 6585.633
+    },
+    {
+      "atMs": 19727.771,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.262,
+      "availableMiB": 6585.633
+    },
+    {
+      "atMs": 19890.872,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.262,
+      "availableMiB": 6593.508
+    },
+    {
+      "atMs": 20054.104,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.262,
+      "availableMiB": 6594.016
+    },
+    {
+      "atMs": 20216.616,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.262,
+      "availableMiB": 6594.016
+    },
+    {
+      "atMs": 20378.868,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.262,
+      "availableMiB": 6594.016
+    },
+    {
+      "atMs": 20541.454,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.266,
+      "availableMiB": 6594.016
+    },
+    {
+      "atMs": 20703.75,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.27,
+      "availableMiB": 6594.016
+    },
+    {
+      "atMs": 20865.204,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.27,
+      "availableMiB": 6594.016
+    },
+    {
+      "atMs": 21027.147,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.277,
+      "availableMiB": 6594.023
+    },
+    {
+      "atMs": 21189.603,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.281,
+      "availableMiB": 6594.023
+    },
+    {
+      "atMs": 21403.301,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.289,
+      "availableMiB": 6594.023
+    },
+    {
+      "atMs": 21576.462,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.297,
+      "availableMiB": 6594.023
+    },
+    {
+      "atMs": 21738.48,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.305,
+      "availableMiB": 6594.023
+    },
+    {
+      "atMs": 21900.129,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.309,
+      "availableMiB": 6594.879
+    },
+    {
+      "atMs": 22062.864,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.313,
+      "availableMiB": 6594.879
+    },
+    {
+      "atMs": 22224.647,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.313,
+      "availableMiB": 6594.516
+    },
+    {
+      "atMs": 22387.621,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.313,
+      "availableMiB": 6594.516
+    },
+    {
+      "atMs": 22550.315,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.316,
+      "availableMiB": 6567.352
+    },
+    {
+      "atMs": 22713.18,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.32,
+      "availableMiB": 6528.148
+    },
+    {
+      "atMs": 22887.891,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.359,
+      "availableMiB": 6429.824
+    },
+    {
+      "atMs": 23056.598,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.359,
+      "availableMiB": 6325.473
+    },
+    {
+      "atMs": 23227.654,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.359,
+      "availableMiB": 6311.727
+    },
+    {
+      "atMs": 23389.471,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.363,
+      "availableMiB": 6287.973
+    },
+    {
+      "atMs": 23562.48,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.363,
+      "availableMiB": 6269.414
+    },
+    {
+      "atMs": 23740.811,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.363,
+      "availableMiB": 6257.477
+    },
+    {
+      "atMs": 23907.483,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.367,
+      "availableMiB": 6320.27
+    },
+    {
+      "atMs": 24071.357,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.371,
+      "availableMiB": 6336.617
+    },
+    {
+      "atMs": 24243.766,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.375,
+      "availableMiB": 6336.781
+    },
+    {
+      "atMs": 24407.915,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.379,
+      "availableMiB": 6352.273
+    },
+    {
+      "atMs": 24571.121,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.383,
+      "availableMiB": 6352.336
+    },
+    {
+      "atMs": 24735.779,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.387,
+      "availableMiB": 6352.336
+    },
+    {
+      "atMs": 24900.267,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.391,
+      "availableMiB": 6355.098
+    },
+    {
+      "atMs": 25063.374,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.395,
+      "availableMiB": 6355.215
+    },
+    {
+      "atMs": 25227.461,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.402,
+      "availableMiB": 6355.215
+    },
+    {
+      "atMs": 25390.169,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.41,
+      "availableMiB": 6356.445
+    },
+    {
+      "atMs": 25553.759,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.418,
+      "availableMiB": 6356.32
+    },
+    {
+      "atMs": 25717.46,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.426,
+      "availableMiB": 6356.32
+    },
+    {
+      "atMs": 25880.712,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.43,
+      "availableMiB": 6361.289
+    },
+    {
+      "atMs": 26052.393,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.438,
+      "availableMiB": 6362.434
+    },
+    {
+      "atMs": 26214.352,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.449,
+      "availableMiB": 6362.434
+    },
+    {
+      "atMs": 26376.927,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.457,
+      "availableMiB": 6362.434
+    },
+    {
+      "atMs": 26538.326,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.461,
+      "availableMiB": 6362.434
+    },
+    {
+      "atMs": 26700.431,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.465,
+      "availableMiB": 6362.434
+    },
+    {
+      "atMs": 26863.188,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.477,
+      "availableMiB": 6364.598
+    },
+    {
+      "atMs": 27025.987,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.488,
+      "availableMiB": 6374.988
+    },
+    {
+      "atMs": 27189.029,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.5,
+      "availableMiB": 6374.988
+    },
+    {
+      "atMs": 27352.846,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.516,
+      "availableMiB": 6374.988
+    },
+    {
+      "atMs": 27515.784,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.516,
+      "availableMiB": 6374.988
+    },
+    {
+      "atMs": 27678.591,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.516,
+      "availableMiB": 6374.988
+    },
+    {
+      "atMs": 27842.922,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.52,
+      "availableMiB": 6376.711
+    },
+    {
+      "atMs": 28004.659,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1151.961,
+      "availableMiB": 6390.375
+    },
+    {
+      "atMs": 28166.873,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1151.961,
+      "availableMiB": 6390.375
+    },
+    {
+      "atMs": 28328.904,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1151.961,
+      "availableMiB": 6390.727
+    },
+    {
+      "atMs": 28491.742,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1151.961,
+      "availableMiB": 6393.813
+    },
+    {
+      "atMs": 28674.269,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1151.961,
+      "availableMiB": 6393.813
+    },
+    {
+      "atMs": 28838.098,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1151.961,
+      "availableMiB": 6393.813
+    },
+    {
+      "atMs": 29002.305,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1151.969,
+      "availableMiB": 6406.492
+    },
+    {
+      "atMs": 29164.929,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1151.977,
+      "availableMiB": 6408.848
+    },
+    {
+      "atMs": 29326.569,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1151.977,
+      "availableMiB": 6408.848
+    },
+    {
+      "atMs": 29466.741,
+      "strategy": "premium",
+      "batch": 1,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.063,
+      "availableMiB": 6408.848
+    },
+    {
+      "atMs": 29469.466,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.063,
+      "availableMiB": 6408.848
+    },
+    {
+      "atMs": 29505.799,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1152.898,
+      "availableMiB": 6408.848
+    },
+    {
+      "atMs": 29669.435,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.969,
+      "availableMiB": 6393.27
+    },
+    {
+      "atMs": 29832.421,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.973,
+      "availableMiB": 6393.27
+    },
+    {
+      "atMs": 29995.259,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.973,
+      "availableMiB": 6405.914
+    },
+    {
+      "atMs": 30158.905,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.973,
+      "availableMiB": 6405.914
+    },
+    {
+      "atMs": 30322.315,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.973,
+      "availableMiB": 6405.914
+    },
+    {
+      "atMs": 30485.901,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.984,
+      "availableMiB": 6405.914
+    },
+    {
+      "atMs": 30647.848,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.984,
+      "availableMiB": 6398.121
+    },
+    {
+      "atMs": 30810.493,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.984,
+      "availableMiB": 6398.121
+    },
+    {
+      "atMs": 30973.781,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.984,
+      "availableMiB": 6410.063
+    },
+    {
+      "atMs": 31135.919,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.984,
+      "availableMiB": 6410.063
+    },
+    {
+      "atMs": 31298.106,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.984,
+      "availableMiB": 6410.063
+    },
+    {
+      "atMs": 31460.732,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.984,
+      "availableMiB": 6410.063
+    },
+    {
+      "atMs": 31622.919,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.984,
+      "availableMiB": 6410.063
+    },
+    {
+      "atMs": 31786.531,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.992,
+      "availableMiB": 6410
+    },
+    {
+      "atMs": 31951.487,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.992,
+      "availableMiB": 6426.125
+    },
+    {
+      "atMs": 32114.103,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.992,
+      "availableMiB": 6426.242
+    },
+    {
+      "atMs": 32278.164,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.992,
+      "availableMiB": 6426.242
+    },
+    {
+      "atMs": 32442.679,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1168.996,
+      "availableMiB": 6426.242
+    },
+    {
+      "atMs": 32606.55,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1169.008,
+      "availableMiB": 6426.242
+    },
+    {
+      "atMs": 32770.688,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1169.012,
+      "availableMiB": 6426.488
+    },
+    {
+      "atMs": 32938.7,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1169.02,
+      "availableMiB": 6441.855
+    },
+    {
+      "atMs": 33100.591,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1169.023,
+      "availableMiB": 6460.008
+    },
+    {
+      "atMs": 33263.704,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1169.027,
+      "availableMiB": 6460.008
+    },
+    {
+      "atMs": 33426.894,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1169.027,
+      "availableMiB": 6459.094
+    },
+    {
+      "atMs": 33590.498,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1169.031,
+      "availableMiB": 6463.766
+    },
+    {
+      "atMs": 33766.699,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1169.039,
+      "availableMiB": 6463.539
+    },
+    {
+      "atMs": 33945.752,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1169.043,
+      "availableMiB": 6472.816
+    },
+    {
+      "atMs": 34109.057,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1169.043,
+      "availableMiB": 6472.816
+    },
+    {
+      "atMs": 34273.106,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1169.078,
+      "availableMiB": 6473.039
+    },
+    {
+      "atMs": 34273.534,
+      "strategy": "premium",
+      "batch": 2,
+      "models": [
+        {
+          "model": "qwen2.5:1.5b",
+          "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+          "sizeBytes": 1141983149,
+          "sizeVramBytes": 0
+        }
+      ],
+      "residentMiB": 1089.08,
+      "rssMiB": 1169.078,
+      "availableMiB": 6473.039
+    }
+  ]
+}

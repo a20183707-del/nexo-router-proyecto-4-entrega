@@ -1,0 +1,1701 @@
+{
+  "experiment": "Comparación FinOps V4 con inferencia Ollama real. Balanced adaptativa frente a premium fijo.",
+  "startedAtUtc": "2026-11-25T03:03:39.122Z",
+  "completedAtUtc": "2026-11-25T03:04:45.194Z",
+  "wallClockMs": 66072.14588899999,
+  "caseCount": 12,
+  "fixtureSha256": "170e23ac3193512ffb06865dd2b4c359a8b759485589583b40c41ea3f97f936e",
+  "preRegistration": {
+    "fixedAtUtc": "2026-11-25T02:46:12.209Z",
+    "controlCount": 27,
+    "perLevel": 4,
+    "classifierFilesSha256": {
+      "core/engine.mjs": "cba4f19138eb06a597557da30b82a263feaaf4b28b3889b2257d4a07c1839b91",
+      "core/semantic/router.mjs": "ecd15c3e08920a2f7680dbd15de48668fc611b19ce3406dd3d8fe2917b4b7b95",
+      "core/semantic/prototypes.mjs": "cc48f0443e8e49be64add2baa52f1be5d84cf043ab1be558c2d9f74f392e60a1",
+      "core/semantic/weights.mjs": "24b49da4930dee271ef57468fbf16bc2b05dfefd765583c3988cb12d750bd1c8",
+      "core/balanced/router.mjs": "7b2ffc223608ba0175cd8943d5d5bfa993893b1bb0160844467c0ad076ab2183",
+      "core/balanced/coefficients.mjs": "07f94dd1e6d59f210e07080651907bd78d8eb3a5bb8db3d3938eace75408f80d",
+      "core/balanced/features.mjs": "00a0e096fae55b27e58bc311c88b29d81a81ca9c9622c2991e2b7b06c93b0a9c",
+      "core/balanced/policy.mjs": "95d6f62257feb884df61c673c6069f8ab3129f3b90401e740c7abd94fc2f4d3e"
+    },
+    "protocolPath": "scripts/fixtures/finops-premium-v4-protocol.json",
+    "protocolSha256": "38e8853832f63797928c36236e825bc6175bf1d0fe382e01db08c0000f71e3bc",
+    "protocolFixedAtUtc": "2026-11-25T03:02:13.029Z",
+    "priorExposure": "Corpus usado anteriormente para comparar clasificadores. Este estudio compara estrategias en el mismo banco conocido."
+  },
+  "fixture": "scripts/fixtures/policy-v4-cases.mjs",
+  "configuration": {
+    "ollamaVersion": "0.40.18",
+    "catalog": [
+      {
+        "id": "smollm2:135m",
+        "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+        "bytes": 270898672,
+        "quantization": "F16"
+      },
+      {
+        "id": "qwen2.5:0.5b",
+        "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "bytes": 397821319,
+        "quantization": "Q4_K_M"
+      },
+      {
+        "id": "qwen2.5:1.5b",
+        "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+        "bytes": 986061892,
+        "quantization": "Q4_K_M"
+      }
+    ],
+    "cache": false,
+    "seed": 20261124,
+    "temperature": 0,
+    "maxOutputTokens": 96,
+    "contextTokens": 1024,
+    "concurrency": 1,
+    "modelColdStartPerCall": true,
+    "peakSampledOllamaRssMiB": 1087.508,
+    "systemFileCache": "No purgada",
+    "strategy": "paired",
+    "arms": {
+      "adaptive": {
+        "classifier": "balanced",
+        "strategy": "adaptive"
+      },
+      "premium": {
+        "classifier": "balanced",
+        "strategy": "premium"
+      }
+    },
+    "mode": "ollama",
+    "controls": "El observador conserva el prompt/modelo y los campos del sitio, habilita streaming para auditar y fija únicamente seed, temperature, num_ctx y num_predict. Se descargan los modelos residentes antes de cada llamada; el proceso y el caché de archivos del SO permanecen activos."
+  },
+  "rates": {
+    "source": "infra/catalogo-vertex-global.json",
+    "priceSource": "https://cloud.google.com/model-garden/pricing?hl=es-419",
+    "priceCheckedOn": "2026-11-24",
+    "byTier": {
+      "economy": {
+        "id": "gemini-3.1-flash-lite",
+        "name": "Gemini 3.1 Flash-Lite",
+        "inputRate": 0.25,
+        "outputRate": 1.5,
+        "priceLocation": "global",
+        "priceCheckedOn": "2026-11-24",
+        "priceSource": "https://cloud.google.com/model-garden/pricing?hl=es-419",
+        "modelSource": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-5-flash",
+        "cachedInputRate": 0.025
+      },
+      "standard": {
+        "id": "gemini-3.5-flash",
+        "name": "Gemini 3.5 Flash",
+        "inputRate": 1.5,
+        "outputRate": 9,
+        "priceLocation": "global",
+        "priceCheckedOn": "2026-11-24",
+        "priceSource": "https://cloud.google.com/model-garden/pricing?hl=es-419",
+        "modelSource": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-5-flash",
+        "cachedInputRate": 0.15
+      },
+      "premium": {
+        "id": "gemini-3.1-pro-preview",
+        "name": "Gemini 3.1 Pro Preview",
+        "inputRate": 2,
+        "outputRate": 12,
+        "priceLocation": "global",
+        "priceCheckedOn": "2026-11-24",
+        "priceSource": "https://cloud.google.com/model-garden/pricing?hl=es-419",
+        "modelSource": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-5-flash",
+        "cachedInputRate": 0.2
+      }
+    },
+    "interpretation": "Los tokens efectivamente contados por Ollama se valorizan hipotéticamente como tokens Gemini. La tokenización, la salida y los importes reales podrían diferir. No se llamó a Vertex AI."
+  },
+  "policies": [
+    {
+      "classifier": "balanced",
+      "requests": 12,
+      "successes": 12,
+      "errors": 0,
+      "providerCalls": 12,
+      "accuracyPct": 91.66666666666667,
+      "premiumSelections": 3,
+      "tierCounts": {
+        "economy": 4,
+        "standard": 5,
+        "premium": 3
+      },
+      "inputTokens": 912,
+      "outputTokens": 676,
+      "rougeLF1Pct": 21.387641112946326,
+      "checks": {
+        "passed": 15,
+        "total": 27,
+        "passPct": 55.55555555555556
+      },
+      "meanLatencyMs": 2241.192537333334,
+      "scenarioCostUsd": 0.00697925,
+      "scenarioCostPer1kUsd": 0.5816041666666667,
+      "measuredCostUsd": null,
+      "strategy": "adaptive",
+      "serviceMs": 26894.310448000004,
+      "throughputRps": 0.4461910270278887,
+      "byType": {
+        "simple": {
+          "requests": 4,
+          "successes": 4,
+          "meanLatencyMs": 1113.8876412500008,
+          "p95LatencyMs": 1892.7984809999998
+        },
+        "generation": {
+          "requests": 4,
+          "successes": 4,
+          "meanLatencyMs": 1373.1580572499975,
+          "p95LatencyMs": 1558.8513559999992
+        },
+        "reasoning": {
+          "requests": 4,
+          "successes": 4,
+          "meanLatencyMs": 4236.531913500003,
+          "p95LatencyMs": 5181.048073000005
+        }
+      },
+      "savingsPctComparedToPremium": 8.022535582498682,
+      "efficiencyScore": 14.753836493230365
+    },
+    {
+      "classifier": "balanced",
+      "requests": 12,
+      "successes": 12,
+      "errors": 0,
+      "providerCalls": 12,
+      "accuracyPct": 33.333333333333336,
+      "premiumSelections": 12,
+      "tierCounts": {
+        "economy": 0,
+        "standard": 0,
+        "premium": 12
+      },
+      "inputTokens": 878,
+      "outputTokens": 486,
+      "rougeLF1Pct": 53.26563844365702,
+      "checks": {
+        "passed": 16,
+        "total": 27,
+        "passPct": 59.25925925925926
+      },
+      "meanLatencyMs": 3189.9905677499996,
+      "scenarioCostUsd": 0.007588,
+      "scenarioCostPer1kUsd": 0.6323333333333333,
+      "measuredCostUsd": null,
+      "strategy": "premium",
+      "serviceMs": 38279.886813,
+      "throughputRps": 0.3134805507294435,
+      "byType": {
+        "simple": {
+          "requests": 4,
+          "successes": 4,
+          "meanLatencyMs": 2563.448971249999,
+          "p95LatencyMs": 4858.394173000001
+        },
+        "generation": {
+          "requests": 4,
+          "successes": 4,
+          "meanLatencyMs": 2163.8792269999994,
+          "p95LatencyMs": 2497.6315140000006
+        },
+        "reasoning": {
+          "requests": 4,
+          "successes": 4,
+          "meanLatencyMs": 4842.643505000001,
+          "p95LatencyMs": 5872.2979170000035
+        }
+      },
+      "savingsPctComparedToPremium": 0,
+      "efficiencyScore": 0
+    }
+  ],
+  "comparison": {
+    "completePairs": 12,
+    "sameModelPairs": 3,
+    "identicalAnswersForSameModel": 3,
+    "changedRoutes": 9,
+    "premiumDelta": -9,
+    "scenarioSavingsUsd": 0.0006087499999999999,
+    "scenarioSavingsPct": 8.022535582498682,
+    "deltaAccuracyPp": 58.333333333333336,
+    "deltaRougePp": -31.87799733071069,
+    "deltaChecksPp": -3.7037037037037024,
+    "efficiencyScore": 14.753836493230365,
+    "measuredCostUsd": null,
+    "overallWallThroughputRps": 0.36323929966372764,
+    "efficiencyDefinition": "A = porcentaje de rutas que coinciden con la etiqueta. S = máximo entre cero y ahorro porcentual contra premium. RES = 2 × A × S / (A + S), cero si uno es cero."
+  },
+  "cases": [
+    {
+      "id": "P01",
+      "type": "simple",
+      "expectedTier": "economy",
+      "prompt": "¿A qué número de puerto TCP corresponde HTTPS por defecto? Contesta solo con los dígitos.",
+      "reference": "443",
+      "controls": [
+        {
+          "name": "Puerto exacto",
+          "pattern": "^\\s*443[.\\s]*$"
+        }
+      ],
+      "order": [
+        "adaptive",
+        "premium"
+      ],
+      "runs": {
+        "adaptive": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:03:39.185Z",
+          "completedAtUtc": "2026-11-25T03:03:41.078Z",
+          "requestId": "4d650d6e-be9a-4505-bcc1-0190f7a46c41",
+          "selectedTier": "economy",
+          "modelId": "smollm2:135m",
+          "classifier": "balanced",
+          "strategy": "adaptive",
+          "classifiedType": "simple",
+          "score": 18,
+          "answer": "\"HTTPS\" - Contesta solo con los dígitos.",
+          "inputTokens": 60,
+          "outputTokens": 17,
+          "latencyMs": 1892.7984809999998,
+          "providerLatencyMs": 1777.636744,
+          "loadDurationMs": 1553.017747,
+          "partial": false,
+          "rougeLF1Pct": 0,
+          "checks": [
+            {
+              "name": "Puerto exacto",
+              "pass": false
+            }
+          ],
+          "scenarioCostUsd": 0.0000405,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "653922e1ab3a731f2510f39bfdfda7c62374c181baa76e91ed7d85b35e4ca513",
+            "textFragments": 16,
+            "firstEmissionAtMs": 1810.618853,
+            "lastEmissionAtMs": 1938.50833
+          }
+        },
+        "premium": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:03:41.102Z",
+          "completedAtUtc": "2026-11-25T03:03:45.960Z",
+          "requestId": "b87744e2-dd44-4aec-bfce-5427fc08ba1b",
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "classifier": "balanced",
+          "strategy": "premium",
+          "classifiedType": "simple",
+          "score": 18,
+          "answer": "443",
+          "inputTokens": 53,
+          "outputTokens": 4,
+          "latencyMs": 4858.394173000001,
+          "providerLatencyMs": 4787.572233,
+          "loadDurationMs": 4344.375354,
+          "partial": false,
+          "rougeLF1Pct": 100,
+          "checks": [
+            {
+              "name": "Puerto exacto",
+              "pass": true
+            }
+          ],
+          "scenarioCostUsd": 0.000154,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "6d05621ab7cb7b4fb796ca2ffbe1a141e0d4319d3deb6a05322b9de85d69b923",
+            "textFragments": 3,
+            "firstEmissionAtMs": 6769.312915,
+            "lastEmissionAtMs": 6812.071646
+          }
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "type": "generation",
+      "expectedTier": "standard",
+      "prompt": "Deja listo un mensaje para el personal: la impresora del piso 3 volverá a funcionar a las 11:20. Usa una sola oración.",
+      "reference": "La impresora del piso 3 volverá a funcionar a las 11:20.",
+      "controls": [
+        {
+          "name": "Menciona impresora",
+          "pattern": "impresora"
+        },
+        {
+          "name": "Conserva piso 3",
+          "pattern": "(?:piso\\s*(?:3|tres)|tercer piso)"
+        },
+        {
+          "name": "Conserva hora 11:20",
+          "pattern": "\\b11:20\\b"
+        }
+      ],
+      "order": [
+        "premium",
+        "adaptive"
+      ],
+      "runs": {
+        "premium": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:03:45.989Z",
+          "completedAtUtc": "2026-11-25T03:03:48.487Z",
+          "requestId": "c6725c27-449a-43b7-a203-b2ea7060b18e",
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "classifier": "balanced",
+          "strategy": "premium",
+          "classifiedType": "generation",
+          "score": 50,
+          "answer": "La impresora del piso 3 volverá a funcionar a las 11:20.",
+          "inputTokens": 67,
+          "outputTokens": 23,
+          "latencyMs": 2497.6315140000006,
+          "providerLatencyMs": 2481.422011,
+          "loadDurationMs": 1366.890193,
+          "partial": false,
+          "rougeLF1Pct": 100,
+          "checks": [
+            {
+              "name": "Menciona impresora",
+              "pass": true
+            },
+            {
+              "name": "Conserva piso 3",
+              "pass": true
+            },
+            {
+              "name": "Conserva hora 11:20",
+              "pass": true
+            }
+          ],
+          "scenarioCostUsd": 0.00041,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "8feced409418d43252c6f5f4172be05d183905b856aee168f720dcb132f95902",
+            "textFragments": 22,
+            "firstEmissionAtMs": 8720.890231000001,
+            "lastEmissionAtMs": 9328.778269
+          }
+        },
+        "adaptive": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:03:48.518Z",
+          "completedAtUtc": "2026-11-25T03:03:49.982Z",
+          "requestId": "b3265424-a11a-42b6-89b9-f2f898b223b1",
+          "selectedTier": "standard",
+          "modelId": "qwen2.5:0.5b",
+          "classifier": "balanced",
+          "strategy": "adaptive",
+          "classifiedType": "generation",
+          "score": 50,
+          "answer": "\"Por favor, asegúrate de que la impresora del piso 3 esté disponible para las 11:20.\"",
+          "inputTokens": 67,
+          "outputTokens": 30,
+          "latencyMs": 1463.7391389999993,
+          "providerLatencyMs": 1405.989311,
+          "loadDurationMs": 800.698114,
+          "partial": false,
+          "rougeLF1Pct": 57.14285714285714,
+          "checks": [
+            {
+              "name": "Menciona impresora",
+              "pass": true
+            },
+            {
+              "name": "Conserva piso 3",
+              "pass": true
+            },
+            {
+              "name": "Conserva hora 11:20",
+              "pass": true
+            }
+          ],
+          "scenarioCostUsd": 0.0003705,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "349e63f3d6eb84b020aab85d4135ab518f5765ff2ab545b515f9edae6c050f0e",
+            "textFragments": 29,
+            "firstEmissionAtMs": 10418.269092,
+            "lastEmissionAtMs": 10840.728099
+          }
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "type": "reasoning",
+      "expectedTier": "premium",
+      "prompt": "Dos planes de soporte compiten por 6 incidencias al mes. Alfa cobra 15 soles por incidencia; Beta cobra 70 soles fijos. ¿Cuál conviene y cuánto se ahorra? Explica tu cálculo en una oración.",
+      "reference": "Beta cuesta 70 soles frente a 90 soles de Alfa, así que ahorra 20 soles.",
+      "controls": [
+        {
+          "name": "Identifica Beta",
+          "pattern": "\\bBeta\\b"
+        },
+        {
+          "name": "Calcula 90 soles",
+          "pattern": "\\b90\\b"
+        },
+        {
+          "name": "Calcula 20 soles de diferencia",
+          "pattern": "\\b20\\b"
+        }
+      ],
+      "order": [
+        "adaptive",
+        "premium"
+      ],
+      "runs": {
+        "adaptive": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:03:50.000Z",
+          "completedAtUtc": "2026-11-25T03:03:54.479Z",
+          "requestId": "7de10140-0175-466e-8150-22f556e06cc6",
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "classifier": "balanced",
+          "strategy": "adaptive",
+          "classifiedType": "reasoning",
+          "score": 88,
+          "answer": "Alfa cobra 15 soles por incidencia, por lo que si hay 6 incidencias al mes, se cobraría 90 soles (15 x 6). Beta, por su parte, cobrará 70 soles fijos, por lo que si hay 6 incidencias, se cobraría 420 soles (70 x 6). Por lo tanto, Beta es más conveniente,",
+          "inputTokens": 94,
+          "outputTokens": 96,
+          "latencyMs": 4478.858622999998,
+          "providerLatencyMs": 4464.549034,
+          "loadDurationMs": 1552.317704,
+          "partial": true,
+          "rougeLF1Pct": 15.151515151515152,
+          "checks": [
+            {
+              "name": "Identifica Beta",
+              "pass": true
+            },
+            {
+              "name": "Calcula 90 soles",
+              "pass": true
+            },
+            {
+              "name": "Calcula 20 soles de diferencia",
+              "pass": false
+            }
+          ],
+          "scenarioCostUsd": 0.00134,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "70d5f0071532ecb481dd82c2387136be7e1f2ce29c2ba9937c5361cc878ce0b4",
+            "textFragments": 96,
+            "firstEmissionAtMs": 13044.039624000001,
+            "lastEmissionAtMs": 15352.368398
+          }
+        },
+        "premium": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:03:54.613Z",
+          "completedAtUtc": "2026-11-25T03:03:59.538Z",
+          "requestId": "5a768fb5-5a4e-4a12-b2c8-7b92bdab92af",
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "classifier": "balanced",
+          "strategy": "premium",
+          "classifiedType": "reasoning",
+          "score": 88,
+          "answer": "Alfa cobra 15 soles por incidencia, por lo que si hay 6 incidencias al mes, se cobraría 90 soles (15 x 6). Beta, por su parte, cobrará 70 soles fijos, por lo que si hay 6 incidencias, se cobraría 420 soles (70 x 6). Por lo tanto, Beta es más conveniente,",
+          "inputTokens": 94,
+          "outputTokens": 96,
+          "latencyMs": 4924.558850000001,
+          "providerLatencyMs": 4872.559914,
+          "loadDurationMs": 1557.881365,
+          "partial": true,
+          "rougeLF1Pct": 15.151515151515152,
+          "checks": [
+            {
+              "name": "Identifica Beta",
+              "pass": true
+            },
+            {
+              "name": "Calcula 90 soles",
+              "pass": true
+            },
+            {
+              "name": "Calcula 20 soles de diferencia",
+              "pass": false
+            }
+          ],
+          "scenarioCostUsd": 0.00134,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "70d5f0071532ecb481dd82c2387136be7e1f2ce29c2ba9937c5361cc878ce0b4",
+            "textFragments": 96,
+            "firstEmissionAtMs": 17723.808319,
+            "lastEmissionAtMs": 20411.997355
+          }
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "type": "simple",
+      "expectedTier": "economy",
+      "prompt": "Indica la abreviatura de «kilómetro». Devuelve únicamente la abreviatura.",
+      "reference": "km",
+      "controls": [
+        {
+          "name": "Símbolo exacto",
+          "pattern": "^\\s*km[.\\s]*$"
+        }
+      ],
+      "order": [
+        "premium",
+        "adaptive"
+      ],
+      "runs": {
+        "premium": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:03:59.572Z",
+          "completedAtUtc": "2026-11-25T03:04:01.080Z",
+          "requestId": "bb33de05-4540-4a76-ba1b-d8bbf86e27bf",
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "classifier": "balanced",
+          "strategy": "premium",
+          "classifiedType": "simple",
+          "score": 14,
+          "answer": "KM",
+          "inputTokens": 53,
+          "outputTokens": 2,
+          "latencyMs": 1507.8406280000017,
+          "providerLatencyMs": 1494.082728,
+          "loadDurationMs": 1055.062724,
+          "partial": false,
+          "rougeLF1Pct": 100,
+          "checks": [
+            {
+              "name": "Símbolo exacto",
+              "pass": true
+            }
+          ],
+          "scenarioCostUsd": 0.00013,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "f2087a5e597ddbbc7ddd876b8718142041ea6e5b552b9b685c00f2a1056422d4",
+            "textFragments": 1,
+            "firstEmissionAtMs": 21929.101652,
+            "lastEmissionAtMs": 21929.101652
+          }
+        },
+        "adaptive": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:04:01.110Z",
+          "completedAtUtc": "2026-11-25T03:04:02.366Z",
+          "requestId": "f795945a-47f8-4571-8ddd-f118a4212d90",
+          "selectedTier": "economy",
+          "modelId": "smollm2:135m",
+          "classifier": "balanced",
+          "strategy": "adaptive",
+          "classifiedType": "simple",
+          "score": 14,
+          "answer": "Kilometro.\n\nLa abreviatura de Kilometro es un número de carros que representa el número de kilómetros que se encuentran en la calidad de la calidad de la calidad de la calidad de la calidad de la calidad de la calidad de la calidad de la calidad de la calidad de la calidad de la calidad de la calidad de",
+          "inputTokens": 57,
+          "outputTokens": 96,
+          "latencyMs": 1256.056646000001,
+          "providerLatencyMs": 1242.637522,
+          "loadDurationMs": 278.239054,
+          "partial": true,
+          "rougeLF1Pct": 0,
+          "checks": [
+            {
+              "name": "Símbolo exacto",
+              "pass": false
+            }
+          ],
+          "scenarioCostUsd": 0.00015825,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "fbbbb63ad52707df08e2bf23dcd359b56f8ef857d446ae34be9ccdb8ff382af9",
+            "textFragments": 96,
+            "firstEmissionAtMs": 22347.800249,
+            "lastEmissionAtMs": 23240.5749
+          }
+        }
+      }
+    },
+    {
+      "id": "P05",
+      "type": "generation",
+      "expectedTier": "standard",
+      "prompt": "Necesito una versión más cordial de «Envía el acta a Nora antes del jueves». Conserva el nombre y el plazo en una oración.",
+      "reference": "Por favor, envía el acta a Nora antes del jueves.",
+      "controls": [
+        {
+          "name": "Mantiene Nora",
+          "pattern": "\\bNora\\b"
+        },
+        {
+          "name": "Conserva antes del jueves",
+          "pattern": "antes (?:del|de el) jueves"
+        },
+        {
+          "name": "Cortesía",
+          "pattern": "por favor|agradecer|agradezco|podr[ií]as|ser[ií]as tan amable"
+        }
+      ],
+      "order": [
+        "adaptive",
+        "premium"
+      ],
+      "runs": {
+        "adaptive": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:04:02.380Z",
+          "completedAtUtc": "2026-11-25T03:04:03.939Z",
+          "requestId": "7668e492-ce44-4811-9036-04ecf2776283",
+          "selectedTier": "standard",
+          "modelId": "qwen2.5:0.5b",
+          "classifier": "balanced",
+          "strategy": "adaptive",
+          "classifiedType": "generation",
+          "score": 43,
+          "answer": "¡Por supuesto! Aquí tienes una versión más cordial de la oración:\n\n\"Por favor, envíe la acta a Nora antes del jueves.\"\n\nEsta versión es más directa y directa, sin el nombre y el plazo, pero sigue el mismo sentido y el mismo estilo.",
+          "inputTokens": 65,
+          "outputTokens": 64,
+          "latencyMs": 1558.8513559999992,
+          "providerLatencyMs": 1545.897059,
+          "loadDurationMs": 541.952375,
+          "partial": false,
+          "rougeLF1Pct": 30.18867924528302,
+          "checks": [
+            {
+              "name": "Mantiene Nora",
+              "pass": true
+            },
+            {
+              "name": "Conserva antes del jueves",
+              "pass": true
+            },
+            {
+              "name": "Cortesía",
+              "pass": true
+            }
+          ],
+          "scenarioCostUsd": 0.0006735,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "da64ae1b61285057257f7c1bdc6ac6230e567f06c8e19674ea8fd793dcc36e5f",
+            "textFragments": 63,
+            "firstEmissionAtMs": 24005.494823,
+            "lastEmissionAtMs": 24798.7014
+          }
+        },
+        "premium": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:04:03.958Z",
+          "completedAtUtc": "2026-11-25T03:04:06.129Z",
+          "requestId": "2d7c17dc-b15a-497a-8de2-488155ca0849",
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "classifier": "balanced",
+          "strategy": "premium",
+          "classifiedType": "generation",
+          "score": 43,
+          "answer": "\"Envía el acta a Nora antes de este jueves.\"",
+          "inputTokens": 65,
+          "outputTokens": 15,
+          "latencyMs": 2170.5629289999997,
+          "providerLatencyMs": 2155.827777,
+          "loadDurationMs": 1307.407576,
+          "partial": false,
+          "rougeLF1Pct": 73.68421052631578,
+          "checks": [
+            {
+              "name": "Mantiene Nora",
+              "pass": true
+            },
+            {
+              "name": "Conserva antes del jueves",
+              "pass": false
+            },
+            {
+              "name": "Cortesía",
+              "pass": false
+            }
+          ],
+          "scenarioCostUsd": 0.00031,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "980c4b8585b6c8b4cf1221c811dee9800b0c920051a6768d88c0ce805f12b1f6",
+            "textFragments": 14,
+            "firstEmissionAtMs": 26621.546984,
+            "lastEmissionAtMs": 26972.427703
+          }
+        }
+      }
+    },
+    {
+      "id": "P06",
+      "type": "reasoning",
+      "expectedTier": "premium",
+      "prompt": "Dispones de 48 puertos y 41 ya están ocupados. Mañana deben conectarse 9 equipos nuevos. Determina si caben y justifica cuántos puertos faltan o sobran.",
+      "reference": "Quedan 7 puertos disponibles. Para añadir 9 equipos faltan 2 puertos.",
+      "controls": [
+        {
+          "name": "Siete libres",
+          "pattern": "\\b(?:7|siete)\\b"
+        },
+        {
+          "name": "Déficit de dos",
+          "pattern": "(?:faltan|faltar[ií]an|necesita(?:n|r[ií]a)?|d[eé]ficit de|requiere(?:n)?)\\s+(?:al menos |otros? )?(?:2|dos)\\b|\\b(?:2|dos)\\s+puertos?\\s+(?:adicionales|m[aá]s)"
+        }
+      ],
+      "order": [
+        "premium",
+        "adaptive"
+      ],
+      "runs": {
+        "premium": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:04:06.161Z",
+          "completedAtUtc": "2026-11-25T03:04:10.778Z",
+          "requestId": "b8d20876-c7a2-4e2a-b7ee-1965f34e27e7",
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "classifier": "balanced",
+          "strategy": "premium",
+          "classifiedType": "reasoning",
+          "score": 79,
+          "answer": "Para determinar si caben los 9 equipos nuevos en los 48 puertos disponibles, necesitamos realizar una simple división:\n\n48 puertos / 9 equipos = 5.33\n\nEste resultado nos indica que 5 equipos pueden conectarse completamente, ya que 5 equipos ocuparían 45 puertos (5 equipos x 9 puertos por equipo = 45 puertos).\n\nRestamos los 5 equipos que pueden conect",
+          "inputTokens": 77,
+          "outputTokens": 96,
+          "latencyMs": 4615.730004000001,
+          "providerLatencyMs": 4600.955847,
+          "loadDurationMs": 1073.912752,
+          "partial": true,
+          "rougeLF1Pct": 14.705882352941178,
+          "checks": [
+            {
+              "name": "Siete libres",
+              "pass": false
+            },
+            {
+              "name": "Déficit de dos",
+              "pass": false
+            }
+          ],
+          "scenarioCostUsd": 0.001306,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "a08e799c9089c11cb505584b80bfad2ea72fa3fee1f882991211f29aa4f56bbb",
+            "textFragments": 96,
+            "firstEmissionAtMs": 28593.021704,
+            "lastEmissionAtMs": 31650.546861
+          }
+        },
+        "adaptive": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:04:10.810Z",
+          "completedAtUtc": "2026-11-25T03:04:15.409Z",
+          "requestId": "9b04b185-befd-4a9f-a2b1-9c2c7f6727fc",
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "classifier": "balanced",
+          "strategy": "adaptive",
+          "classifiedType": "reasoning",
+          "score": 79,
+          "answer": "Para determinar si caben los 9 equipos nuevos en los 48 puertos disponibles, necesitamos realizar una simple división:\n\n48 puertos / 9 equipos = 5.33\n\nEste resultado nos indica que 5 equipos pueden conectarse completamente, ya que 5 equipos ocuparían 45 puertos (5 equipos x 9 puertos por equipo = 45 puertos).\n\nRestamos los 5 equipos que pueden conect",
+          "inputTokens": 77,
+          "outputTokens": 96,
+          "latencyMs": 4598.865484000002,
+          "providerLatencyMs": 4584.201526,
+          "loadDurationMs": 1566.310192,
+          "partial": true,
+          "rougeLF1Pct": 14.705882352941178,
+          "checks": [
+            {
+              "name": "Siete libres",
+              "pass": false
+            },
+            {
+              "name": "Déficit de dos",
+              "pass": false
+            }
+          ],
+          "scenarioCostUsd": 0.001306,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "a08e799c9089c11cb505584b80bfad2ea72fa3fee1f882991211f29aa4f56bbb",
+            "textFragments": 96,
+            "firstEmissionAtMs": 33884.498641,
+            "lastEmissionAtMs": 36282.530185
+          }
+        }
+      }
+    },
+    {
+      "id": "P07",
+      "type": "simple",
+      "expectedTier": "economy",
+      "prompt": "En este ticket figura «responsable: Irene, sala: Azul, turno: noche». ¿Quién es la responsable? Solo el nombre.",
+      "reference": "Irene",
+      "controls": [
+        {
+          "name": "Solo Irene",
+          "pattern": "^\\s*Irene[.\\s]*$"
+        }
+      ],
+      "order": [
+        "adaptive",
+        "premium"
+      ],
+      "runs": {
+        "adaptive": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:04:15.441Z",
+          "completedAtUtc": "2026-11-25T03:04:15.986Z",
+          "requestId": "061c0b09-3164-443d-9dbb-3d3a48db8929",
+          "selectedTier": "economy",
+          "modelId": "smollm2:135m",
+          "classifier": "balanced",
+          "strategy": "adaptive",
+          "classifiedType": "simple",
+          "score": 13,
+          "answer": "Hola, ¿qué responsable es la responsable? Solo el nombre.",
+          "inputTokens": 72,
+          "outputTokens": 21,
+          "latencyMs": 544.325119000001,
+          "providerLatencyMs": 531.789617,
+          "loadDurationMs": 268.440336,
+          "partial": false,
+          "rougeLF1Pct": 0,
+          "checks": [
+            {
+              "name": "Solo Irene",
+              "pass": false
+            }
+          ],
+          "scenarioCostUsd": 0.0000495,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "428e7f2d8603e46261e523b6ada19b0551e4d0865e7a1ba076d6f8faf10f15db",
+            "textFragments": 19,
+            "firstEmissionAtMs": 36670.736075,
+            "lastEmissionAtMs": 36850.071003
+          }
+        },
+        "premium": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:04:16.000Z",
+          "completedAtUtc": "2026-11-25T03:04:17.685Z",
+          "requestId": "71ea1300-a30c-4e83-a597-e90e02f09a02",
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "classifier": "balanced",
+          "strategy": "premium",
+          "classifiedType": "simple",
+          "score": 13,
+          "answer": "La responsable mencionada en el ticket es Irene.",
+          "inputTokens": 59,
+          "outputTokens": 12,
+          "latencyMs": 1684.712311999996,
+          "providerLatencyMs": 1666.63599,
+          "loadDurationMs": 1043.586935,
+          "partial": false,
+          "rougeLF1Pct": 22.22222222222222,
+          "checks": [
+            {
+              "name": "Solo Irene",
+              "pass": false
+            }
+          ],
+          "scenarioCostUsd": 0.000262,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "6eca3708600a990b8135af7e119c09a2f4e072427b5b5b16cbb519fd95bb6562",
+            "textFragments": 11,
+            "firstEmissionAtMs": 38290.628622000004,
+            "lastEmissionAtMs": 38535.639427
+          }
+        }
+      }
+    },
+    {
+      "id": "P08",
+      "type": "generation",
+      "expectedTier": "standard",
+      "prompt": "Pasa al inglés esta confirmación: «La copia de seguridad terminó a las 06:10». Conserva la hora en formato de 24 horas.",
+      "reference": "The backup finished at 06:10.",
+      "controls": [
+        {
+          "name": "Traduce copia de seguridad",
+          "pattern": "\\bback[ -]?up\\b"
+        },
+        {
+          "name": "Expresa terminación",
+          "pattern": "finish|complet|ended|done"
+        },
+        {
+          "name": "Hora exacta",
+          "pattern": "\\b06:10\\b"
+        }
+      ],
+      "order": [
+        "premium",
+        "adaptive"
+      ],
+      "runs": {
+        "premium": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:04:17.715Z",
+          "completedAtUtc": "2026-11-25T03:04:19.472Z",
+          "requestId": "f43e2cd5-a359-4c27-afd0-24bae80e8868",
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "classifier": "balanced",
+          "strategy": "premium",
+          "classifiedType": "generation",
+          "score": 52,
+          "answer": "The backup was completed at 06:10.",
+          "inputTokens": 66,
+          "outputTokens": 13,
+          "latencyMs": 1757.5902389999974,
+          "providerLatencyMs": 1738.503378,
+          "loadDurationMs": 1041.820764,
+          "partial": false,
+          "rougeLF1Pct": 76.92307692307693,
+          "checks": [
+            {
+              "name": "Traduce copia de seguridad",
+              "pass": true
+            },
+            {
+              "name": "Expresa terminación",
+              "pass": true
+            },
+            {
+              "name": "Hora exacta",
+              "pass": true
+            }
+          ],
+          "scenarioCostUsd": 0.000288,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "075865ea71a477a801e0d80219ab421600b0f2ace487d85dca56bd7833b4934c",
+            "textFragments": 12,
+            "firstEmissionAtMs": 40040.092776,
+            "lastEmissionAtMs": 40316.66037
+          }
+        },
+        "adaptive": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:04:19.517Z",
+          "completedAtUtc": "2026-11-25T03:04:21.023Z",
+          "requestId": "b7d50718-9ab9-4865-87e7-b0d3b7511b4a",
+          "selectedTier": "standard",
+          "modelId": "qwen2.5:0.5b",
+          "classifier": "balanced",
+          "strategy": "adaptive",
+          "classifiedType": "generation",
+          "score": 52,
+          "answer": "La confirmación en inglés es: \"The backup ended at 06:10.\" La hora se conserva en formato de 24 horas.",
+          "inputTokens": 66,
+          "outputTokens": 33,
+          "latencyMs": 1505.2243239999952,
+          "providerLatencyMs": 1493.317565,
+          "loadDurationMs": 797.223969,
+          "partial": false,
+          "rougeLF1Pct": 38.46153846153847,
+          "checks": [
+            {
+              "name": "Traduce copia de seguridad",
+              "pass": true
+            },
+            {
+              "name": "Expresa terminación",
+              "pass": true
+            },
+            {
+              "name": "Hora exacta",
+              "pass": true
+            }
+          ],
+          "scenarioCostUsd": 0.000396,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "4d9db1ee860a6ffe2f38e7e49a888f6a276add9ff721f1a2115e09616e911bc3",
+            "textFragments": 32,
+            "firstEmissionAtMs": 41427.353766,
+            "lastEmissionAtMs": 41884.330539
+          }
+        }
+      }
+    },
+    {
+      "id": "P09",
+      "type": "reasoning",
+      "expectedTier": "premium",
+      "prompt": "Evalúa dos trayectos hacia un hospital. Se exige al menos 99,9 % de disponibilidad y hasta 80 ms. Norte ofrece 99,95 % y 90 ms; Sur, 99,92 % y 70 ms. Recomienda un trayecto y explica qué condición descarta al otro.",
+      "reference": "Sur cumple ambos requisitos con 99,92 % y 70 ms. Norte supera el máximo de 80 ms al llegar a 90 ms.",
+      "controls": [
+        {
+          "name": "Menciona trayecto Sur",
+          "pattern": "\\bSur\\b"
+        },
+        {
+          "name": "Reconoce 70 ms",
+          "pattern": "\\b70\\s*(?:ms|milisegundos)"
+        },
+        {
+          "name": "Reconoce 90 ms",
+          "pattern": "\\b90\\s*(?:ms|milisegundos)"
+        }
+      ],
+      "order": [
+        "adaptive",
+        "premium"
+      ],
+      "runs": {
+        "adaptive": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:04:21.044Z",
+          "completedAtUtc": "2026-11-25T03:04:26.225Z",
+          "requestId": "bfb2b820-84bd-4c0a-9f32-5a815dbda466",
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "classifier": "balanced",
+          "strategy": "adaptive",
+          "classifiedType": "reasoning",
+          "score": 84,
+          "answer": "Para evaluar los dos trayectos hacia un hospital, consideraremos las siguientes condiciones:\n\n1. Disponibilidad: Por lo menos 99,9%\n2. Tiempo de respuesta: Hasta 80 ms\n\n### Norte:\n- Disponibilidad: 99,95%\n- Tiempo de respuesta: 90 ms\n\n### Sur:\n- Disponibilidad: 99,92%\n- Tiempo de respuesta: 7",
+          "inputTokens": 108,
+          "outputTokens": 96,
+          "latencyMs": 5181.048073000005,
+          "providerLatencyMs": 5167.651675,
+          "loadDurationMs": 1560.693793,
+          "partial": true,
+          "rougeLF1Pct": 18.461538461538463,
+          "checks": [
+            {
+              "name": "Menciona trayecto Sur",
+              "pass": true
+            },
+            {
+              "name": "Reconoce 70 ms",
+              "pass": false
+            },
+            {
+              "name": "Reconoce 90 ms",
+              "pass": true
+            }
+          ],
+          "scenarioCostUsd": 0.001368,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "ff524221bbe7828b30d5fb15ce2da800004dc80ec52285b8e0bd3ba7601f0994",
+            "textFragments": 96,
+            "firstEmissionAtMs": 44204.551966,
+            "lastEmissionAtMs": 47098.635531
+          }
+        },
+        "premium": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:04:26.256Z",
+          "completedAtUtc": "2026-11-25T03:04:30.214Z",
+          "requestId": "d53f5e05-17c6-46af-a1cb-2cc2e4884745",
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "classifier": "balanced",
+          "strategy": "premium",
+          "classifiedType": "reasoning",
+          "score": 84,
+          "answer": "Para evaluar los dos trayectos hacia un hospital, consideraremos las siguientes condiciones:\n\n1. Disponibilidad: Por lo menos 99,9%\n2. Tiempo de respuesta: Hasta 80 ms\n\n### Norte:\n- Disponibilidad: 99,95%\n- Tiempo de respuesta: 90 ms\n\n### Sur:\n- Disponibilidad: 99,92%\n- Tiempo de respuesta: 7",
+          "inputTokens": 108,
+          "outputTokens": 96,
+          "latencyMs": 3957.987248999998,
+          "providerLatencyMs": 3944.216769,
+          "loadDurationMs": 1044.470976,
+          "partial": true,
+          "rougeLF1Pct": 18.461538461538463,
+          "checks": [
+            {
+              "name": "Menciona trayecto Sur",
+              "pass": true
+            },
+            {
+              "name": "Reconoce 70 ms",
+              "pass": false
+            },
+            {
+              "name": "Reconoce 90 ms",
+              "pass": true
+            }
+          ],
+          "scenarioCostUsd": 0.001368,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "ff524221bbe7828b30d5fb15ce2da800004dc80ec52285b8e0bd3ba7601f0994",
+            "textFragments": 96,
+            "firstEmissionAtMs": 48879.690776,
+            "lastEmissionAtMs": 51087.465168
+          }
+        }
+      }
+    },
+    {
+      "id": "P10",
+      "type": "simple",
+      "expectedTier": "economy",
+      "prompt": "En la escalera de este edificio hay pisos numerados 1, 2, 3 y 4. ¿Cuál es el piso inmediatamente anterior al 4? Responde con un número.",
+      "reference": "3",
+      "controls": [
+        {
+          "name": "Piso exacto",
+          "pattern": "^\\s*3[.\\s]*$"
+        }
+      ],
+      "order": [
+        "premium",
+        "adaptive"
+      ],
+      "runs": {
+        "premium": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:04:30.242Z",
+          "completedAtUtc": "2026-11-25T03:04:32.445Z",
+          "requestId": "fa14f122-d7c0-418f-9831-c39b0c2eb7bb",
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "classifier": "balanced",
+          "strategy": "premium",
+          "classifiedType": "simple",
+          "score": 19,
+          "answer": "El piso inmediatamente anterior al 4 es el 3.",
+          "inputTokens": 76,
+          "outputTokens": 17,
+          "latencyMs": 2202.8487719999976,
+          "providerLatencyMs": 2188.126663,
+          "loadDurationMs": 1302.476158,
+          "partial": false,
+          "rougeLF1Pct": 20,
+          "checks": [
+            {
+              "name": "Piso exacto",
+              "pass": false
+            }
+          ],
+          "scenarioCostUsd": 0.000356,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "7a53147fbf27da0498fac49d1bcf8fc2f1851f3383f8add0475d36ff7f596aed",
+            "textFragments": 16,
+            "firstEmissionAtMs": 52916.454126,
+            "lastEmissionAtMs": 53294.629166
+          }
+        },
+        "adaptive": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:04:32.478Z",
+          "completedAtUtc": "2026-11-25T03:04:33.240Z",
+          "requestId": "888073ca-0954-4a69-9e2f-acb666b54c87",
+          "selectedTier": "economy",
+          "modelId": "smollm2:135m",
+          "classifier": "balanced",
+          "strategy": "adaptive",
+          "classifiedType": "simple",
+          "score": 19,
+          "answer": "El piso inmediatamente anterior al 4 es 4.",
+          "inputTokens": 86,
+          "outputTokens": 17,
+          "latencyMs": 762.3703190000015,
+          "providerLatencyMs": 747.59757,
+          "loadDurationMs": 518.56633,
+          "partial": false,
+          "rougeLF1Pct": 0,
+          "checks": [
+            {
+              "name": "Piso exacto",
+              "pass": false
+            }
+          ],
+          "scenarioCostUsd": 0.000047,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "b9f9c3408cebe8cd9b7ce6511410690029ebfff8ec31625dd5e9fe4eefa61427",
+            "textFragments": 16,
+            "firstEmissionAtMs": 53988.212618,
+            "lastEmissionAtMs": 54104.865613
+          }
+        }
+      }
+    },
+    {
+      "id": "P11",
+      "type": "generation",
+      "expectedTier": "standard",
+      "prompt": "Para el asunto de un correo, convierte «el laboratorio de redes cerrará el 7 de julio» en un título breve que conserve la fecha y el lugar.",
+      "reference": "Cierre del laboratorio de redes el 7 de julio",
+      "controls": [
+        {
+          "name": "Laboratorio de redes",
+          "pattern": "laboratorio de redes"
+        },
+        {
+          "name": "Fecha 7 de julio",
+          "pattern": "(?:\\b7|siete) de julio"
+        },
+        {
+          "name": "Comunica cierre",
+          "pattern": "cierr|cerrar|cerrad"
+        }
+      ],
+      "order": [
+        "adaptive",
+        "premium"
+      ],
+      "runs": {
+        "adaptive": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:04:33.260Z",
+          "completedAtUtc": "2026-11-25T03:04:34.225Z",
+          "requestId": "cfe0c1e1-f10d-4532-8c9d-f62638fd0aa6",
+          "selectedTier": "standard",
+          "modelId": "qwen2.5:0.5b",
+          "classifier": "balanced",
+          "strategy": "adaptive",
+          "classifiedType": "generation",
+          "score": 52,
+          "answer": "\"Redes cerrarán el 7 de julio\"",
+          "inputTokens": 66,
+          "outputTokens": 14,
+          "latencyMs": 964.817409999996,
+          "providerLatencyMs": 944.647247,
+          "loadDurationMs": 546.815625,
+          "partial": false,
+          "rougeLF1Pct": 66.66666666666666,
+          "checks": [
+            {
+              "name": "Laboratorio de redes",
+              "pass": false
+            },
+            {
+              "name": "Fecha 7 de julio",
+              "pass": true
+            },
+            {
+              "name": "Comunica cierre",
+              "pass": true
+            }
+          ],
+          "scenarioCostUsd": 0.000225,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "45e0b55ca393b68145ae620f432209c50723568d64aa5a01dda80baa08b3112a",
+            "textFragments": 13,
+            "firstEmissionAtMs": 54878.645845,
+            "lastEmissionAtMs": 55081.264719
+          }
+        },
+        "premium": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:04:34.245Z",
+          "completedAtUtc": "2026-11-25T03:04:36.475Z",
+          "requestId": "f7510a57-8bd2-45b6-8779-455160b8aed6",
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "classifier": "balanced",
+          "strategy": "premium",
+          "classifiedType": "generation",
+          "score": 52,
+          "answer": "\"Laboratorio de Redes Cerrará el 7 de Julio\"",
+          "inputTokens": 66,
+          "outputTokens": 16,
+          "latencyMs": 2229.732226,
+          "providerLatencyMs": 2209.906748,
+          "loadDurationMs": 1300.255081,
+          "partial": false,
+          "rougeLF1Pct": 82.35294117647058,
+          "checks": [
+            {
+              "name": "Laboratorio de redes",
+              "pass": true
+            },
+            {
+              "name": "Fecha 7 de julio",
+              "pass": true
+            },
+            {
+              "name": "Comunica cierre",
+              "pass": true
+            }
+          ],
+          "scenarioCostUsd": 0.000324,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "f118999849d9152bb59ff0ed1309811af760d15d7d532895896a81220f5f28cd",
+            "textFragments": 15,
+            "firstEmissionAtMs": 56895.385318,
+            "lastEmissionAtMs": 57310.850969
+          }
+        }
+      }
+    },
+    {
+      "id": "P12",
+      "type": "reasoning",
+      "expectedTier": "premium",
+      "prompt": "Un servicio se recupera a las 10:35 tras una caída que empezó a las 09:50. El SLA tolera 30 minutos de caída. ¿Se cumplió el SLA y por cuántos minutos? Incluye la duración total.",
+      "reference": "La caída duró 45 minutos. Se incumplió el SLA por 15 minutos.",
+      "controls": [
+        {
+          "name": "Duración 45 minutos",
+          "pattern": "\\b45\\s*(?:min|m\\b)"
+        },
+        {
+          "name": "Exceso 15 minutos",
+          "pattern": "\\b15\\s*(?:min|m\\b)"
+        },
+        {
+          "name": "Indica incumplimiento",
+          "pattern": "incumpl|no (?:se )?(?:cumpl|respet|satisf)|super[oó]|exced"
+        }
+      ],
+      "order": [
+        "premium",
+        "adaptive"
+      ],
+      "runs": {
+        "premium": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:04:36.529Z",
+          "completedAtUtc": "2026-11-25T03:04:42.402Z",
+          "requestId": "3e968d4d-f681-4a4f-844d-83577439d2ef",
+          "selectedTier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "classifier": "balanced",
+          "strategy": "premium",
+          "classifiedType": "generation",
+          "score": 36,
+          "answer": "Para determinar si se cumplió el SLA (Service Level Agreement) y cuántos minutos sobraron, necesitamos seguir estos pasos:\n\n1. **Determine la duración total del servicio**: \n   - Servicio: 10:35\n   - Caída: 09:50\n   - Duración total: 10:35 - 09:50 = 01:45 (",
+          "inputTokens": 94,
+          "outputTokens": 96,
+          "latencyMs": 5872.2979170000035,
+          "providerLatencyMs": 5839.760153,
+          "loadDurationMs": 2415.158101,
+          "partial": true,
+          "rougeLF1Pct": 15.686274509803921,
+          "checks": [
+            {
+              "name": "Duración 45 minutos",
+              "pass": false
+            },
+            {
+              "name": "Exceso 15 minutos",
+              "pass": false
+            },
+            {
+              "name": "Indica incumplimiento",
+              "pass": false
+            }
+          ],
+          "scenarioCostUsd": 0.00134,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "6675862d3665467f14e4ab10b55221892b53188dee325f5d2d9bc2903faf8d45",
+            "textFragments": 96,
+            "firstEmissionAtMs": 60513.230257,
+            "lastEmissionAtMs": 63263.632051
+          }
+        },
+        "adaptive": {
+          "ok": true,
+          "startedAtUtc": "2026-11-25T03:04:42.504Z",
+          "completedAtUtc": "2026-11-25T03:04:45.192Z",
+          "requestId": "40e789fb-765a-43c0-9394-4975c5f38c5f",
+          "selectedTier": "standard",
+          "modelId": "qwen2.5:0.5b",
+          "classifier": "balanced",
+          "strategy": "adaptive",
+          "classifiedType": "generation",
+          "score": 36,
+          "answer": "Para determinar si se cumplió el SLA (Service Level Agreement) y cuántos minutos se han pasado desde la caída, necesitamos seguir las siguientes fórmulas:\n\n1. Duración total del SLA: 30 minutos\n\n2. Duración de la caída: 30 minutos\n\n3. Duración total: Duración de la caída + Duración del SLA\n   = 30 minutos + 30",
+          "inputTokens": 94,
+          "outputTokens": 96,
+          "latencyMs": 2687.3554740000036,
+          "providerLatencyMs": 2580.630025,
+          "loadDurationMs": 803.127183,
+          "partial": true,
+          "rougeLF1Pct": 15.873015873015872,
+          "checks": [
+            {
+              "name": "Duración 45 minutos",
+              "pass": false
+            },
+            {
+              "name": "Exceso 15 minutos",
+              "pass": false
+            },
+            {
+              "name": "Indica incumplimiento",
+              "pass": false
+            }
+          ],
+          "scenarioCostUsd": 0.001005,
+          "measuredCostUsd": null,
+          "cacheStatus": "off",
+          "observedProviderCalls": 1,
+          "audit": {
+            "modelsResidentBefore": [],
+            "modelDigest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+            "forwardedOptions": {
+              "num_predict": 96,
+              "seed": 20261124,
+              "temperature": 0,
+              "num_ctx": 1024
+            },
+            "rawAnswerSha256": "bfbfd710897661111d73f8ac88e579ac90f8117a342789d0e12e7340e8199785",
+            "textFragments": 96,
+            "firstEmissionAtMs": 64572.121494,
+            "lastEmissionAtMs": 66066.691756
+          }
+        }
+      }
+    }
+  ],
+  "limitations": "Doce casos intencionales, cuatro por nivel. Una generación por política y caso, orden contrabalanceado. La presencia de términos y ROUGE-L contra una sola referencia no acreditan corrección semántica integral."
+}

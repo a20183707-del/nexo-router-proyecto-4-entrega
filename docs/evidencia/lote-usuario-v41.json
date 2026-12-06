@@ -1,0 +1,388 @@
+{
+  "id": "c6ae325e-38b2-47da-a08c-a0632f07f8f4",
+  "mode": "ollama",
+  "provider": "ollama",
+  "plannedCalls": 6,
+  "budgetUsd": null,
+  "perRequestCapUsd": null,
+  "maximumTotalUsd": null,
+  "models": [
+    {
+      "tier": "economy",
+      "id": "smollm2:135m",
+      "name": "smollm2:135m",
+      "installed": true,
+      "digest": "9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907"
+    },
+    {
+      "tier": "standard",
+      "id": "qwen2.5:0.5b",
+      "name": "qwen2.5:0.5b",
+      "installed": true,
+      "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67"
+    },
+    {
+      "tier": "premium",
+      "id": "qwen2.5:1.5b",
+      "name": "qwen2.5:1.5b",
+      "installed": true,
+      "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+    }
+  ],
+  "scenarioCatalog": {
+    "economy": {
+      "id": "gemini-3.1-flash-lite",
+      "name": "Gemini 3.1 Flash-Lite",
+      "inputRate": 0.25,
+      "outputRate": 1.5,
+      "priceLocation": "global",
+      "priceCheckedOn": "2026-11-24",
+      "priceSource": "https://cloud.google.com/model-garden/pricing?hl=es-419",
+      "modelSource": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-5-flash",
+      "cachedInputRate": 0.025
+    },
+    "standard": {
+      "id": "gemini-3.5-flash",
+      "name": "Gemini 3.5 Flash",
+      "inputRate": 1.5,
+      "outputRate": 9,
+      "priceLocation": "global",
+      "priceCheckedOn": "2026-11-24",
+      "priceSource": "https://cloud.google.com/model-garden/pricing?hl=es-419",
+      "modelSource": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-5-flash",
+      "cachedInputRate": 0.15
+    },
+    "premium": {
+      "id": "gemini-3.1-pro-preview",
+      "name": "Gemini 3.1 Pro Preview",
+      "inputRate": 2,
+      "outputRate": 12,
+      "priceLocation": "global",
+      "priceCheckedOn": "2026-11-24",
+      "priceSource": "https://cloud.google.com/model-garden/pricing?hl=es-419",
+      "modelSource": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-5-flash",
+      "cachedInputRate": 0.2
+    }
+  },
+  "version": 1,
+  "status": "completed",
+  "startedAt": "2026-11-25T03:16:05.210Z",
+  "endedAt": "2026-11-25T03:16:44.983Z",
+  "dispatchedCalls": 6,
+  "reservedUsd": null,
+  "cases": [
+    {
+      "id": "L01",
+      "prompt": "¿Qué significa DNS en inglés? Devuelve solamente las tres palabras.",
+      "expectedTier": "economy",
+      "reference": "Domain Name System",
+      "order": [
+        "adaptive",
+        "premium"
+      ],
+      "runs": {
+        "adaptive": {
+          "strategy": "adaptive",
+          "status": "success",
+          "mode": "ollama",
+          "provider": "ollama",
+          "tier": "economy",
+          "modelId": "smollm2:135m",
+          "answer": "In English:\n\n\"DNS, or Domain Name System, is a way to give internet users their own unique addresses on the internet. It is a type of internet protocol that translates human-readable domain names like google.com into the numbers that computers can understand.\"",
+          "inputTokens": 54,
+          "outputTokens": 56,
+          "cachedInputTokens": null,
+          "tokenSource": "provider",
+          "costUsd": 0.0000975,
+          "costBasis": "ollama-scenario",
+          "billedUsd": null,
+          "latencyMs": 3273.1873760000003,
+          "requestId": "dc7c4e16-509d-40c3-b717-80522eeb7e96",
+          "routeCorrect": true,
+          "rougeLF1Pct": 12.76595744680851,
+          "error": null,
+          "dispatchStartedAt": "2026-11-25T03:16:05.210Z",
+          "completedAt": "2026-11-25T03:16:08.484Z",
+          "feeCapUsd": null,
+          "reservedUsd": null,
+          "checkedMaxUsd": null,
+          "providerCalls": 1,
+          "cacheStatus": "off",
+          "partial": false
+        },
+        "premium": {
+          "strategy": "premium",
+          "status": "success",
+          "mode": "ollama",
+          "provider": "ollama",
+          "tier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "answer": "DNS significa Dirección de Nombres Servicio.",
+          "inputTokens": 44,
+          "outputTokens": 11,
+          "cachedInputTokens": null,
+          "tokenSource": "provider",
+          "costUsd": 0.00022,
+          "costBasis": "ollama-scenario",
+          "billedUsd": null,
+          "latencyMs": 6089.583971,
+          "requestId": "7a55a2bb-b94f-44ec-9f70-31c20d73fc3b",
+          "routeCorrect": false,
+          "rougeLF1Pct": 0,
+          "error": null,
+          "dispatchStartedAt": "2026-11-25T03:16:08.484Z",
+          "completedAt": "2026-11-25T03:16:14.573Z",
+          "feeCapUsd": null,
+          "reservedUsd": null,
+          "checkedMaxUsd": null,
+          "providerCalls": 1,
+          "cacheStatus": "off",
+          "partial": false
+        }
+      }
+    },
+    {
+      "id": "L02",
+      "prompt": "Traduce al inglés esta frase del equipo de soporte: «El enlace ya está disponible». Devuelve una sola oración.",
+      "expectedTier": "standard",
+      "reference": "The link is available now.",
+      "order": [
+        "premium",
+        "adaptive"
+      ],
+      "runs": {
+        "adaptive": {
+          "strategy": "adaptive",
+          "status": "success",
+          "mode": "ollama",
+          "provider": "ollama",
+          "tier": "standard",
+          "modelId": "qwen2.5:0.5b",
+          "answer": "The link is already available.",
+          "inputTokens": 56,
+          "outputTokens": 7,
+          "cachedInputTokens": null,
+          "tokenSource": "provider",
+          "costUsd": 0.000147,
+          "costBasis": "ollama-scenario",
+          "billedUsd": null,
+          "latencyMs": 2868.4512269999996,
+          "requestId": "75933a6a-d063-4719-9adb-bda73bba3bbd",
+          "routeCorrect": true,
+          "rougeLF1Pct": 80,
+          "error": null,
+          "dispatchStartedAt": "2026-11-25T03:16:15.372Z",
+          "completedAt": "2026-11-25T03:16:18.240Z",
+          "feeCapUsd": null,
+          "reservedUsd": null,
+          "checkedMaxUsd": null,
+          "providerCalls": 1,
+          "cacheStatus": "off",
+          "partial": false
+        },
+        "premium": {
+          "strategy": "premium",
+          "status": "success",
+          "mode": "ollama",
+          "provider": "ollama",
+          "tier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "answer": "The connection is already available.",
+          "inputTokens": 56,
+          "outputTokens": 7,
+          "cachedInputTokens": null,
+          "tokenSource": "provider",
+          "costUsd": 0.000196,
+          "costBasis": "ollama-scenario",
+          "billedUsd": null,
+          "latencyMs": 798.529747999999,
+          "requestId": "ccfbff37-3594-4e30-a609-253714e135a9",
+          "routeCorrect": false,
+          "rougeLF1Pct": 60,
+          "error": null,
+          "dispatchStartedAt": "2026-11-25T03:16:14.573Z",
+          "completedAt": "2026-11-25T03:16:15.372Z",
+          "feeCapUsd": null,
+          "reservedUsd": null,
+          "checkedMaxUsd": null,
+          "providerCalls": 1,
+          "cacheStatus": "off",
+          "partial": false
+        }
+      }
+    },
+    {
+      "id": "L03",
+      "prompt": "Compara un enlace de 40 Mbps con otro de 80 Mbps para enviar 80 megabits. Calcula cuánto tarda cada uno y justifica cuál elegirías. Responde en dos oraciones.",
+      "expectedTier": "premium",
+      "reference": "A 40 Mbps tarda 2 segundos. A 80 Mbps tarda 1 segundo, por lo que elegiría ese enlace para terminar antes.",
+      "order": [
+        "adaptive",
+        "premium"
+      ],
+      "runs": {
+        "adaptive": {
+          "strategy": "adaptive",
+          "status": "success",
+          "mode": "ollama",
+          "provider": "ollama",
+          "tier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "answer": "Para comparar los tiempos de transferencia de datos en tu enlace de 40 Mbps y 80 Mbps para enviar 80 megabits, podemos seguir estos pasos:\n\n1. **Tiempo de transmisión en 40 Mbps:**\n   - 80 megabits / 40 Mbps = 2 segundos\n\n2. **Tiempo de transmisión en 80 Mbps:**\n   - 80 megabits / 80 Mbps = 1 segundo\n\nJustificando:\n\n- **40 Mbps:** Enviando 80 megabits a 40 Mbps hará que el tiempo de transmisión sea casi 2 segundos, lo que es más largo que en 80 Mbps.\n- **80 Mbps:** Por otro lado, enviar 80 megabits en 80 Mbps tomará solo 1 segundo, lo que es significativamente más rápido.\n\nComo resultado, elegirías el enlace de 80 Mbps para transmitir 80 megabits, ya que obtendrías un mayor rendimiento en términos de tiempo de transmisión.",
+          "inputTokens": 80,
+          "outputTokens": 240,
+          "cachedInputTokens": null,
+          "tokenSource": "provider",
+          "costUsd": 0.00304,
+          "costBasis": "ollama-scenario",
+          "billedUsd": null,
+          "latencyMs": 11296.431668000001,
+          "requestId": "eb47bed9-deaa-43e4-8757-661830890d58",
+          "routeCorrect": true,
+          "rougeLF1Pct": 17.93103448275862,
+          "error": null,
+          "dispatchStartedAt": "2026-11-25T03:16:18.240Z",
+          "completedAt": "2026-11-25T03:16:29.537Z",
+          "feeCapUsd": null,
+          "reservedUsd": null,
+          "checkedMaxUsd": null,
+          "providerCalls": 1,
+          "cacheStatus": "off",
+          "partial": false
+        },
+        "premium": {
+          "strategy": "premium",
+          "status": "success",
+          "mode": "ollama",
+          "provider": "ollama",
+          "tier": "premium",
+          "modelId": "qwen2.5:1.5b",
+          "answer": "Para enviar 80 megabits a través de un enlace de 40 Mbps y 80 Mbps, primero debemos convertir el número de megabits a gigabytes (GB) por unidad de tiempo, ya que las velocidades de enlace son generalmente medidas en Mbps (megabits por segundo). \n\n1 megabit (MB) = 0.00093132212 gigabyte (GB)\n80 megabits = 80 × 0.00093132212 = 0.0745057776 GB\n\nConstruimos la ecuación del enlace de 40 Mbps:\n\nVelocidad del enlace × Tiempo = 80 × 0.0745057776\n40 Mbps × Tiempo = 0.0745057776 GB\n\nResolviendo por el tiempo:\n\nTiempo = 0.0745057776 ÷ 40 = 0.00186264444 segundos\n\nPara el enlace de 80 Mbps:\n\nVelocidad del enlace × Tiempo = 80 × 0.0745057776 = 0.6080462208 GB\n\nResolviendo por el tiempo:\n\nTiempo = 0.6080462208 ÷ 80 = 0.0076005778 segundos\n\nPor lo tanto, un enlace de 40 Mbps tarda aproximadamente 0.00186 segundos, mientras que un enlace de 80 Mbps tarda más rápido, exactamente 0.0076 segundos.\n\nElegir entre estos dos enlaces dependería de la aplicación específica. En presencia de cargas de trabajo que requieren la velocidad, como juegos de video o multitareas en tiempo real, preferiría un enlace de 80 Mbps. Sin embargo, si la carga de trabajo es más lenta, podría ser preferible un enlace de 40 Mbps para evitar el tiempo de carga y tener un rendimiento mejorado, especialmente en la transmisión de archivos grandes como videos de larga duración.",
+          "inputTokens": 80,
+          "outputTokens": 508,
+          "cachedInputTokens": null,
+          "tokenSource": "provider",
+          "costUsd": 0.006256,
+          "costBasis": "ollama-scenario",
+          "billedUsd": null,
+          "latencyMs": 15445.759855000004,
+          "requestId": "4dce48a0-12d0-4b84-aa15-2e1721288065",
+          "routeCorrect": true,
+          "rougeLF1Pct": 9.12863070539419,
+          "error": null,
+          "dispatchStartedAt": "2026-11-25T03:16:29.537Z",
+          "completedAt": "2026-11-25T03:16:44.982Z",
+          "feeCapUsd": null,
+          "reservedUsd": null,
+          "checkedMaxUsd": null,
+          "providerCalls": 1,
+          "cacheStatus": "off",
+          "partial": false
+        }
+      }
+    }
+  ],
+  "summary": {
+    "plannedCases": 3,
+    "completedPairs": 3,
+    "dispatchedCalls": 6,
+    "successfulCalls": 6,
+    "failedOrUnconfirmedCalls": 0,
+    "costBasis": "ollama-scenario",
+    "strategies": {
+      "adaptive": {
+        "strategy": "adaptive",
+        "successful": 3,
+        "dispatched": 3,
+        "errors": 0,
+        "cancelled": 0,
+        "labeledN": 3,
+        "correct": 3,
+        "accuracyPct": 100,
+        "latencyN": 3,
+        "meanLatencyMs": 5812.6900903333335,
+        "latencyByType": {
+          "simple": {
+            "n": 1,
+            "meanMs": 3273.1873760000003
+          },
+          "generation": {
+            "n": 1,
+            "meanMs": 2868.4512269999996
+          },
+          "reasoning": {
+            "n": 1,
+            "meanMs": 11296.431668000001
+          },
+          "unlabeled": {
+            "n": 0,
+            "meanMs": null
+          }
+        },
+        "qualityN": 3,
+        "meanRougeLF1Pct": 36.89899730985571,
+        "knownCostN": 3,
+        "knownCostUsd": 0.0032845,
+        "unknownCostN": 0,
+        "activeMeasuredMs": 17439,
+        "throughputRps": 0.17202821262687082,
+        "modelCounts": {
+          "smollm2:135m": 1,
+          "qwen2.5:0.5b": 1,
+          "qwen2.5:1.5b": 1
+        }
+      },
+      "premium": {
+        "strategy": "premium",
+        "successful": 3,
+        "dispatched": 3,
+        "errors": 0,
+        "cancelled": 0,
+        "labeledN": 3,
+        "correct": 1,
+        "accuracyPct": 33.333333333333336,
+        "latencyN": 3,
+        "meanLatencyMs": 7444.624524666669,
+        "latencyByType": {
+          "simple": {
+            "n": 1,
+            "meanMs": 6089.583971
+          },
+          "generation": {
+            "n": 1,
+            "meanMs": 798.529747999999
+          },
+          "reasoning": {
+            "n": 1,
+            "meanMs": 15445.759855000004
+          },
+          "unlabeled": {
+            "n": 0,
+            "meanMs": null
+          }
+        },
+        "qualityN": 3,
+        "meanRougeLF1Pct": 23.042876901798063,
+        "knownCostN": 3,
+        "knownCostUsd": 0.006672,
+        "unknownCostN": 0,
+        "activeMeasuredMs": 22333,
+        "throughputRps": 0.13433036313974836,
+        "modelCounts": {
+          "qwen2.5:1.5b": 3
+        }
+      }
+    },
+    "paired": {
+      "n": 3,
+      "costedPairs": 3,
+      "adaptiveCostUsd": 0.0032845,
+      "premiumCostUsd": 0.006672,
+      "savingsPct": 50.77188249400479,
+      "adaptivePer1kUsd": 1.0948333333333333,
+      "premiumPer1kUsd": 2.2239999999999998
+    },
+    "elapsedMs": 39773,
+    "runThroughputRps": 0.15085610841525657
+  }
+}

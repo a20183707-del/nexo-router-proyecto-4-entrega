@@ -1,0 +1,276 @@
+{
+  "title": "Inferencia real de SmolLM2 135M Instruct con el motor CPU/WASM de Nexo Router",
+  "scope": "Cinco generaciones CPU/WASM con pesos reales en Node.js (tres económicas y dos intermedias) y una validación en Chrome del nivel económico. Dos de las cinco generaciones Node activaron la ruta adaptativa con consultas del dominio de telecomunicaciones. Quedan pendientes el nivel premium, los demás niveles en Chrome, WebGPU y proveedores comerciales.",
+  "inference_host": "Node.js v24.22.3 (Linux x64)",
+  "backend": "ONNX Runtime Web / WASM, CPU, single thread",
+  "runtime": "@huggingface/transformers@3.7.6 (browser bundle)",
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "model_revision": "a91318be21aeaf0879874faa161dcb40c68847e9",
+  "dtype": "q4",
+  "device": "wasm",
+  "num_threads": 1,
+  "max_new_tokens": 96,
+  "do_sample": false,
+  "application_entry": "ui/cpu-worker.mjs:createCPUSession",
+  "method": "Se descargaron los archivos oficiales; dos procesos Node independientes cargaron el módulo ESM de navegador y ONNX Runtime Web. Un adaptador JS activó la detección del backend navegador, implementó la interfaz Cache Storage con memoria y sirvió los artefactos predescargados mediante Response. El tokenizador y model.generate se ejecutaron sin sustitutos. La latencia total incluye la carga local en cada proceso y excluye la descarga HTTPS previa.",
+  "artifacts": {
+    "transformers.mjs": {
+      "bytes": 876754,
+      "sha256": "13746ae88695b62e431fc5ebe3beb10a080d2081406047670639ce8c10a9ba25"
+    },
+    "ort-wasm-simd-threaded.jsep.mjs": {
+      "bytes": 44484,
+      "sha256": "08fb86ec433c78bfb032c5d84a68b8e8e5a8d81268fa39e24314179a5767a5b9"
+    },
+    "ort-wasm-simd-threaded.jsep.wasm": {
+      "bytes": 21596019,
+      "sha256": "c46655e8a94afc45338d4cb2b840475f88e5012d524509916e505079c00bfa39"
+    },
+    "config.json": {
+      "bytes": 861,
+      "sha256": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a"
+    },
+    "generation_config.json": {
+      "bytes": 132,
+      "sha256": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3764,
+      "sha256": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df"
+    },
+    "tokenizer.json": {
+      "bytes": 2104556,
+      "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+    },
+    "model_q4.onnx": {
+      "bytes": 182068553,
+      "sha256": "933577110303a2964096d19b6f15d3b4639bef7f99481ac0b61d9f3ad72f392a"
+    }
+  },
+  "observations": [
+    {
+      "executed_at_utc": "2026-11-25T01:36:12.024Z",
+      "prompt": "What is the capital of Peru? Answer with just the city name.",
+      "answer": "The capital of Peru is Lima.",
+      "input_tokens": 44,
+      "output_tokens": 8,
+      "token_source": "tokenizer",
+      "generation_ms": 1796.828406,
+      "elapsed_with_local_load_ms": 4688.2587619999995,
+      "stopped_at_token_limit": false,
+      "provider_charge_usd": null,
+      "expected_city": "Lima",
+      "matches_city": true,
+      "satisfies_single_city_format": false
+    },
+    {
+      "executed_at_utc": "2026-11-25T01:36:31.594Z",
+      "prompt": "¿Cuál es la capital del Perú? Responde en una sola palabra.",
+      "answer": "El capital del Perú es: Lima.",
+      "input_tokens": 51,
+      "output_tokens": 10,
+      "token_source": "tokenizer",
+      "generation_ms": 2129.9773550000004,
+      "elapsed_with_local_load_ms": 5025.886025000001,
+      "stopped_at_token_limit": false,
+      "provider_charge_usd": null,
+      "expected_city": "Lima",
+      "matches_city": true,
+      "satisfies_single_city_format": false
+    }
+  ],
+  "interpretation": "SmolLM2 135M incluyó la ciudad correcta, pero agregó texto. Qwen2.5 0.5B emitió sólo Lima para la consulta española. Es un caso puntual; no estima la precisión global de los modelos ni su calidad comparada para otros trabajos.",
+  "browser_observation": {
+    "environment": "Google Chrome de vista previa local del Site, iframe de dispositivo, Linux",
+    "build": "Nexo Router 2.0",
+    "backend": "CPU, WebAssembly mediante Transformers.js 3.7.6 y ONNX Runtime Web",
+    "tier": "economy",
+    "model": "SmolLM2 135M Instruct",
+    "model_revision": "a91318be21aeaf0879874faa161dcb40c68847e9",
+    "workflow": [
+      "Laboratorio",
+      "Dispositivo",
+      "Consulta española ingresada manualmente",
+      "Selección automática de nivel económico",
+      "Confirmación del botón Descargar y responder con CPU",
+      "Progreso visible de onnx/model_q4.onnx al 100 %",
+      "Respuesta y métricas visibles"
+    ],
+    "prompt": "¿Cuál es la capital del Perú? Responde en una sola palabra.",
+    "answer": "El capital del Perú es: Lima.",
+    "input_tokens": 51,
+    "output_tokens": 10,
+    "generation_seconds_displayed": 2.2,
+    "timing_resolution_seconds": 0.1,
+    "matches_city": true,
+    "satisfies_single_city_format": false,
+    "note": "Métricas directamente observadas en los controles del navegador de prueba; el tiempo de descarga no se midió. La versión publicada y los equipos de visitantes pueden presentar tiempos distintos."
+  },
+  "standard_observation": {
+    "executed_at_utc": "2026-11-25T01:43:06.159Z",
+    "host": "Node.js v24.22.3 (Linux x64)",
+    "backend": "ONNX Runtime Web / WASM, CPU, single thread",
+    "browser": false,
+    "tier": "standard",
+    "model_id": "onnx-community/Qwen2.5-0.5B-Instruct",
+    "model_revision": "516c8d04add8a80c5228f32102b57953b8d421a9",
+    "dtype": "q4",
+    "method": "Mismo createCPUSession de la aplicación con Transformers.js 3.7.6. Pesos ONNX y metadatos se sirvieron al runtime desde archivos oficiales en disco, con Response en streaming y sin cuerpo artificial. Un hilo de ONNX Runtime Web/WASM. Proceso independiente del nivel económico.",
+    "prompt": "¿Cuál es la capital del Perú? Responde en una sola palabra.",
+    "answer": "Lima",
+    "input_tokens": 46,
+    "output_tokens": 3,
+    "generation_ms": 3482.4609200000004,
+    "elapsed_with_local_load_ms": 8621.107213000001,
+    "peak_measured_rss_kib": 5058612,
+    "smallest_observed_machine_available_kib": 2422820,
+    "rss_sample_interval_seconds": 0.1,
+    "expected_city": "Lima",
+    "matches_city": true,
+    "satisfies_single_city_format": true,
+    "artifacts": {
+      "config.json": {
+        "bytes": 678,
+        "sha256": "777e01f0fbb3346eb229cb6fb278ed6533c1e4dcb9ebf4bed0f6e94ef17fa1b5"
+      },
+      "generation_config.json": {
+        "bytes": 242,
+        "sha256": "f7e7ce458658b2d40d9eb213b91b77a8bf698845ab89360976722d7ac46928a3"
+      },
+      "tokenizer_config.json": {
+        "bytes": 7306,
+        "sha256": "7e88129d9769a0b14b1587a7d5e829fe93ac0e1511636471fdfc0811951418e6"
+      },
+      "tokenizer.json": {
+        "bytes": 7031673,
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf"
+      },
+      "model_q4.onnx": {
+        "bytes": 786156820,
+        "sha256": "09235a3b1c135cd04ef570e5053b5c079e028078a2cc5f76ba6a251e91bf3296"
+      }
+    }
+  },
+  "premium_attempt_status": {
+    "executed": false,
+    "tier": "premium",
+    "model_id": "onnx-community/Qwen2.5-1.5B-Instruct",
+    "model_revision": "9f9c976052bfb08a20793f0c3013563dc095c966",
+    "weights_size_mb_approx": 1790,
+    "machine_total_memory_mib": 9967,
+    "machine_swap_mib": 0,
+    "machine_available_before_standard_mib": 7376,
+    "standard_peak_rss_mib": 4940.1,
+    "estimated_premium_rss_gib": 11.0,
+    "estimate_type": "Extrapolación de seguridad usando la razón de tamaños sobre el pico observado en el modelo intermedio. No constituye un requisito oficial ni medición del premium.",
+    "reason": "La proyección supera la memoria física total de la máquina compartida, sin swap. Se evitó iniciar la carga para preservar el servicio de vista previa."
+  },
+  "routed_telecom_cases": {
+    "method": "La función selectCPU(prompt, \"adaptive\") de la interfaz utilizó classify de core/engine.mjs. Se obtuvo el nivel sin forzarlo y se pasó ese nivel y el mismo prompt a createCPUSession; un modelo por proceso y pesos de archivos oficiales predescargados. Evaluación cualitativa mediante criterios explícitos contra una referencia técnica o los datos del prompt.",
+    "cases": [
+      {
+        "case": "jitter",
+        "executed_at_utc": "2026-11-25T01:45:37.971Z",
+        "execution": "Node.js 24.22.3, ONNX Runtime Web/WASM, CPU 1 hilo, caché de archivos oficiales",
+        "prompt": "¿Qué es el jitter en una red?",
+        "route": {
+          "tier": "economy",
+          "queryType": "simple",
+          "complexityScore": 12,
+          "reasons": [
+            "La consulta admite una respuesta breve o factual.",
+            "Puntaje 12/100. Intermedio desde 35 y premium desde 70."
+          ],
+          "strategy": "adaptive",
+          "classifier": "rules"
+        },
+        "model": "SmolLM2 135M Instruct",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "model_revision": "a91318be21aeaf0879874faa161dcb40c68847e9",
+        "answer_verbatim": "The jitter in a red is a small, localized, and variable, random, and variable-size, random-size, random-size, random-size, random-size, random-size, random-size, random-size, random-size, random-size, random-size, random-size, random-size, random-size, random-size, random-size, random-size, random-size, random-size, random-",
+        "input_tokens": 41,
+        "output_tokens": 96,
+        "max_new_tokens": 96,
+        "hit_output_limit": true,
+        "generation_ms": 15321.942295,
+        "elapsed_with_local_load_ms": 16848.608385000003,
+        "expected_tier": "economy",
+        "route_matches_expected": true,
+        "reference": "El jitter o variación del retardo se refiere a que los paquetes experimentan diferentes retardos. RFC 3393 define la variación de retardo IP entre pares de paquetes.",
+        "reference_source": "https://www.rfc-editor.org/rfc/rfc3393",
+        "review": [
+          {
+            "criterion": "Identifica que la magnitud varía de un paquete a otro.",
+            "passed": false
+          },
+          {
+            "criterion": "Asocia la variación al retardo de los paquetes en la red.",
+            "passed": false
+          },
+          {
+            "criterion": "Responde en el idioma de la consulta.",
+            "passed": false
+          }
+        ],
+        "quality_verdict": "insuficiente",
+        "quality_notes": "Repitió expresiones en inglés y no explicó la variación del retardo de los paquetes."
+      },
+      {
+        "case": "aviso",
+        "executed_at_utc": "2026-11-25T01:46:49.148Z",
+        "execution": "Node.js 24.22.3, ONNX Runtime Web/WASM, CPU 1 hilo, caché de archivos oficiales",
+        "prompt": "Redacta un aviso breve de mantenimiento para usuarios: el jueves de 10 a 11 se interrumpirá el acceso a Internet.",
+        "route": {
+          "tier": "standard",
+          "queryType": "generation",
+          "complexityScore": 46,
+          "reasons": [
+            "Solicita redactar, transformar o producir contenido.",
+            "Puntaje 46/100. Intermedio desde 35 y premium desde 70."
+          ],
+          "strategy": "adaptive",
+          "classifier": "rules"
+        },
+        "model": "Qwen2.5 0.5B Instruct",
+        "model_id": "onnx-community/Qwen2.5-0.5B-Instruct",
+        "model_revision": "516c8d04add8a80c5228f32102b57953b8d421a9",
+        "answer_verbatim": "Aquí está la redacción del aviso breve de mantenimiento:\n\n---\n\n**AVISO BREVIO DE MANTENIMIENTO**\n\nPara los usuarios que no pueden evitarlo, el jueves 10 de noviembre, se interrumpirá el acceso al servicio de Internet.\n\nEste evento es debido a una serie de problemas técnicos que han sido identificados y corregidos durante este período. Sin embargo, es importante recordar que estos cambios son",
+        "input_tokens": 63,
+        "output_tokens": 96,
+        "max_new_tokens": 96,
+        "hit_output_limit": true,
+        "generation_ms": 63384.733661,
+        "elapsed_with_local_load_ms": 70961.6525,
+        "expected_tier": "standard",
+        "route_matches_expected": true,
+        "reference": "Estimados usuarios: el jueves, de 10 a 11, se interrumpirá el acceso a Internet por mantenimiento.",
+        "reference_source": "Datos expresos del prompt.",
+        "review": [
+          {
+            "criterion": "Es un aviso dirigido a usuarios e identifica la interrupción del acceso a Internet.",
+            "passed": true
+          },
+          {
+            "criterion": "Menciona que ocurre el jueves.",
+            "passed": true
+          },
+          {
+            "criterion": "Comunica ambas horas: 10 a 11.",
+            "passed": false
+          },
+          {
+            "criterion": "No introduce una fecha de calendario ni causa técnica ausentes de la solicitud.",
+            "passed": false
+          },
+          {
+            "criterion": "Entrega un aviso breve y completo.",
+            "passed": false
+          }
+        ],
+        "quality_verdict": "insuficiente",
+        "quality_notes": "Mencionó el jueves y la interrupción de Internet, pero omitió el intervalo 10–11, añadió «10 de noviembre» y una explicación técnica inexistente en el encargo, y dejó una oración incompleta."
+      }
+    ],
+    "summary": "2 de 2 rutas coincidieron con el nivel esperado por tipo de tarea. Ambas respuestas alcanzaron 96 tokens y fueron insuficientes según los criterios declarados. Estos dos casos no estiman una tasa poblacional."
+  }
+}

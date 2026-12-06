@@ -1,0 +1,1086 @@
+{
+  "schemaVersion": 1,
+  "definedOn": "2026-11-24",
+  "measuredOn": "2026-11-24",
+  "measuredAt": "2026-11-25T01:30:06.285Z",
+  "holdoutVersion": "telecom-general-es-v2-holdout-1",
+  "holdoutSha256": "76add08d327e7189fa0daadf06f239638dd8977d09d4b9ae67327df2fbbb7e64",
+  "historicalCorpusSha256": "0641761538ca66c65c71f9e6ac88e0fe15ffbf6ba64baa4b5e1d697fecf8b960",
+  "baselineCommit": "0c45f84922fa93cc57a4cd5cbc2340ae4145a419",
+  "baselineEngineSha256": "d7ba4d0f90f2a1eca8915f6ada467ae8a4572dde2a0d1bf8e118382c1e3f4155",
+  "candidateEngineSha256": "f7abe75c2d897b4caa7225788197351bff0dce274a1816bdb376167687d15d16",
+  "strategy": "adaptive",
+  "classifier": "rules",
+  "tiers": [
+    "economy",
+    "standard",
+    "premium"
+  ],
+  "scope": "Selección de nivel con reglas y umbrales por defecto. Dos implementaciones de JavaScript, sin inferencia externa. Fila de la matriz = nivel esperado, columna = nivel elegido. Etiquetas predefinidas con asistencia de IA y pendientes de revisión humana.",
+  "datasets": [
+    {
+      "id": "v1-regression",
+      "name": "Regresión histórica de v1",
+      "count": 24,
+      "expectedCounts": {
+        "economy": 8,
+        "standard": 8,
+        "premium": 8
+      },
+      "domains": {
+        "sin-etiqueta-de-dominio": 24
+      },
+      "v1": {
+        "correct": 23,
+        "accuracyPct": 95.83333333333333,
+        "macroF1Pct": 95.81699346405229,
+        "confusion": [
+          [
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            1,
+            0,
+            7
+          ]
+        ],
+        "perClass": [
+          {
+            "tier": "economy",
+            "support": 8,
+            "precisionPct": 88.88888888888889,
+            "recallPct": 100,
+            "f1Pct": 94.11764705882354
+          },
+          {
+            "tier": "standard",
+            "support": 8,
+            "precisionPct": 100,
+            "recallPct": 100,
+            "f1Pct": 100
+          },
+          {
+            "tier": "premium",
+            "support": 8,
+            "precisionPct": 100,
+            "recallPct": 87.5,
+            "f1Pct": 93.33333333333333
+          }
+        ],
+        "errors": [
+          {
+            "id": "R05",
+            "prompt": "Un proveedor ofrece 99,5 % de disponibilidad y otro 99,9 %. Calcula la indisponibilidad mensual esperada y recomienda uno para una clínica.",
+            "expectedTier": "premium",
+            "selectedTier": "economy"
+          }
+        ]
+      },
+      "v2": {
+        "correct": 24,
+        "accuracyPct": 100,
+        "macroF1Pct": 100,
+        "confusion": [
+          [
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ],
+        "perClass": [
+          {
+            "tier": "economy",
+            "support": 8,
+            "precisionPct": 100,
+            "recallPct": 100,
+            "f1Pct": 100
+          },
+          {
+            "tier": "standard",
+            "support": 8,
+            "precisionPct": 100,
+            "recallPct": 100,
+            "f1Pct": 100
+          },
+          {
+            "tier": "premium",
+            "support": 8,
+            "precisionPct": 100,
+            "recallPct": 100,
+            "f1Pct": 100
+          }
+        ],
+        "errors": []
+      },
+      "changed": [
+        {
+          "id": "R05",
+          "prompt": "Un proveedor ofrece 99,5 % de disponibilidad y otro 99,9 %. Calcula la indisponibilidad mensual esperada y recomienda uno para una clínica.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "economy",
+          "v2Tier": "premium"
+        }
+      ],
+      "cases": [
+        {
+          "id": "S01",
+          "prompt": "¿Qué es la latencia en una red?",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "S02",
+          "prompt": "¿Para qué sirve el DNS?",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "S03",
+          "prompt": "¿Qué es una VLAN?",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "S04",
+          "prompt": "¿Qué significa jitter en telefonía IP?",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "S05",
+          "prompt": "Dime qué significa la sigla LTE.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "S06",
+          "prompt": "¿Cuántos minutos tiene una hora?",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "S07",
+          "prompt": "¿En qué continente se encuentra Perú?",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "S08",
+          "prompt": "¿Cuál es el propósito de una copia de seguridad?",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "G01",
+          "prompt": "Redacta un aviso de mantenimiento de la red para los usuarios.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "G02",
+          "prompt": "Escribe un correo de bienvenida para los nuevos estudiantes del curso de redes.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "G03",
+          "prompt": "Resume en dos frases este mensaje: la antena fue instalada el lunes y la prueba de aceptación se realizará el viernes.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "G04",
+          "prompt": "Prepara una agenda de treinta minutos para la reunión semanal del equipo de soporte.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "G05",
+          "prompt": "Convierte en una lista de tareas esta instrucción: revisar el cable, reiniciar el equipo y registrar el resultado.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "G06",
+          "prompt": "Genera tres títulos para un taller universitario de comunicaciones satelitales.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "G07",
+          "prompt": "Traduce al inglés este texto: el enlace de respaldo ya está operativo.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "G08",
+          "prompt": "Reescribe con un tono más cordial esta frase: envíe el reporte antes del mediodía.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "R01",
+          "prompt": "Compara fibra y radioenlace para conectar dos sedes rurales y justifica la elección.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "premium",
+          "v2Tier": "premium"
+        },
+        {
+          "id": "R02",
+          "prompt": "Analiza por qué aumentan el jitter y las pérdidas solo durante las horas punta. Plantea hipótesis y una prueba para distinguirlas.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "premium",
+          "v2Tier": "premium"
+        },
+        {
+          "id": "R03",
+          "prompt": "Diseña una arquitectura resiliente para dos centros de datos y justifica cómo cambia el riesgo si comparten alimentación eléctrica.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "premium",
+          "v2Tier": "premium"
+        },
+        {
+          "id": "R04",
+          "prompt": "Determina si conviene migrar a nube una aplicación con carga variable. Compara tres escenarios de demanda y explicita tus supuestos.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "premium",
+          "v2Tier": "premium"
+        },
+        {
+          "id": "R05",
+          "prompt": "Un proveedor ofrece 99,5 % de disponibilidad y otro 99,9 %. Calcula la indisponibilidad mensual esperada y recomienda uno para una clínica.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "economy",
+          "v2Tier": "premium"
+        },
+        {
+          "id": "R06",
+          "prompt": "Tenemos dos rutas de respaldo con distinta latencia y capacidad. Propón una política de conmutación, evalúa los trade-offs y justifica tus umbrales.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "premium",
+          "v2Tier": "premium"
+        },
+        {
+          "id": "R07",
+          "prompt": "Una institución debe priorizar tres proyectos con presupuesto limitado. Diseña un criterio de selección y evalúa cómo cambiaría al duplicar la demanda.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "premium",
+          "v2Tier": "premium"
+        },
+        {
+          "id": "R08",
+          "prompt": "Dos informes atribuyen una caída de ventas a causas distintas. Formula una estrategia para comprobar las hipótesis y descartar factores de confusión.",
+          "domain": "sin-etiqueta-de-dominio",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "premium",
+          "v2Tier": "premium"
+        }
+      ]
+    },
+    {
+      "id": "v2-holdout",
+      "name": "Muestra adicional fijada antes de medir v2",
+      "count": 48,
+      "expectedCounts": {
+        "economy": 16,
+        "standard": 16,
+        "premium": 16
+      },
+      "domains": {
+        "telecom": 24,
+        "general": 24
+      },
+      "v1": {
+        "correct": 33,
+        "accuracyPct": 68.75,
+        "macroF1Pct": 68.29059829059828,
+        "confusion": [
+          [
+            14,
+            1,
+            1
+          ],
+          [
+            4,
+            11,
+            1
+          ],
+          [
+            6,
+            2,
+            8
+          ]
+        ],
+        "perClass": [
+          {
+            "tier": "economy",
+            "support": 16,
+            "precisionPct": 58.333333333333336,
+            "recallPct": 87.5,
+            "f1Pct": 70
+          },
+          {
+            "tier": "standard",
+            "support": 16,
+            "precisionPct": 78.57142857142857,
+            "recallPct": 68.75,
+            "f1Pct": 73.33333333333333
+          },
+          {
+            "tier": "premium",
+            "support": 16,
+            "precisionPct": 80,
+            "recallPct": 50,
+            "f1Pct": 61.53846153846154
+          }
+        ],
+        "errors": [
+          {
+            "id": "H06",
+            "prompt": "En la frase «mañana voy a analizar la situación», ¿cuál es el verbo en infinitivo?",
+            "expectedTier": "economy",
+            "selectedTier": "premium"
+          },
+          {
+            "id": "H12",
+            "prompt": "En la lista rojo, azul, verde, indica el último elemento.",
+            "expectedTier": "economy",
+            "selectedTier": "standard"
+          },
+          {
+            "id": "H18",
+            "prompt": "Pasa esta frase del singular al plural: la estudiante revisó su entrega.",
+            "expectedTier": "standard",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H20",
+            "prompt": "Dame cuatro nombres cortos para un club universitario de lectura.",
+            "expectedTier": "standard",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H21",
+            "prompt": "Ordena estos datos en una tabla con dos columnas, sede y estado: Cusco activo, Puno en revisión, Piura activo.",
+            "expectedTier": "standard",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H30",
+            "prompt": "Dale un tono más formal a este texto: oye, pásame el acta cuando puedas.",
+            "expectedTier": "standard",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H32",
+            "prompt": "Redacta un correo breve cuyo asunto sea «Comparar proveedores» para invitar a una reunión el martes.",
+            "expectedTier": "standard",
+            "selectedTier": "premium"
+          },
+          {
+            "id": "H33",
+            "prompt": "Dos sedes tienen igual caudal contratado, pero una solo se degrada cuando llueve. Propón dos causas distinguibles y cómo descartar cada una sin interrumpir el servicio.",
+            "expectedTier": "premium",
+            "selectedTier": "standard"
+          },
+          {
+            "id": "H36",
+            "prompt": "Una tienda observa mayor ingreso y menor margen después de lanzar un descuento. Plantea explicaciones alternativas y los datos que permitirían diferenciarlas.",
+            "expectedTier": "premium",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H37",
+            "prompt": "Necesito enviar 12 GB en 20 minutos. Tenemos 100 Mbps con rendimiento útil del 70 %. ¿Alcanza? Muestra supuestos y margen.",
+            "expectedTier": "premium",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H39",
+            "prompt": "En horas punta aumenta el retardo, pero la interfaz del router sigue por debajo de 50 %. Diseña una prueba que distinga colas, radio y ruta externa.",
+            "expectedTier": "premium",
+            "selectedTier": "standard"
+          },
+          {
+            "id": "H42",
+            "prompt": "Hay presupuesto para una sola capacitación. Recomienda entre dos cursos con distintas tasas de aprobación y distinta dificultad; indica qué información falta.",
+            "expectedTier": "premium",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H46",
+            "prompt": "Una prueba detecta 90 % de casos y da 5 % de falsos positivos. Si la prevalencia es 1 %, calcula la probabilidad posterior y explica el resultado.",
+            "expectedTier": "premium",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H47",
+            "prompt": "El proveedor promete recuperar antes que con el enlace actual, sin explicar el trayecto del respaldo. ¿Qué evidencia pedirías para decidir si el cambio reduce la indisponibilidad?",
+            "expectedTier": "premium",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H48",
+            "prompt": "Alguien afirma que subir el precio causó la caída de pedidos porque ocurrió antes. Esboza una comparación que separe ese efecto de la estacionalidad.",
+            "expectedTier": "premium",
+            "selectedTier": "economy"
+          }
+        ]
+      },
+      "v2": {
+        "correct": 33,
+        "accuracyPct": 68.75,
+        "macroF1Pct": 68.29059829059828,
+        "confusion": [
+          [
+            14,
+            1,
+            1
+          ],
+          [
+            4,
+            11,
+            1
+          ],
+          [
+            6,
+            2,
+            8
+          ]
+        ],
+        "perClass": [
+          {
+            "tier": "economy",
+            "support": 16,
+            "precisionPct": 58.333333333333336,
+            "recallPct": 87.5,
+            "f1Pct": 70
+          },
+          {
+            "tier": "standard",
+            "support": 16,
+            "precisionPct": 78.57142857142857,
+            "recallPct": 68.75,
+            "f1Pct": 73.33333333333333
+          },
+          {
+            "tier": "premium",
+            "support": 16,
+            "precisionPct": 80,
+            "recallPct": 50,
+            "f1Pct": 61.53846153846154
+          }
+        ],
+        "errors": [
+          {
+            "id": "H06",
+            "prompt": "En la frase «mañana voy a analizar la situación», ¿cuál es el verbo en infinitivo?",
+            "expectedTier": "economy",
+            "selectedTier": "premium"
+          },
+          {
+            "id": "H12",
+            "prompt": "En la lista rojo, azul, verde, indica el último elemento.",
+            "expectedTier": "economy",
+            "selectedTier": "standard"
+          },
+          {
+            "id": "H18",
+            "prompt": "Pasa esta frase del singular al plural: la estudiante revisó su entrega.",
+            "expectedTier": "standard",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H20",
+            "prompt": "Dame cuatro nombres cortos para un club universitario de lectura.",
+            "expectedTier": "standard",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H21",
+            "prompt": "Ordena estos datos en una tabla con dos columnas, sede y estado: Cusco activo, Puno en revisión, Piura activo.",
+            "expectedTier": "standard",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H30",
+            "prompt": "Dale un tono más formal a este texto: oye, pásame el acta cuando puedas.",
+            "expectedTier": "standard",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H32",
+            "prompt": "Redacta un correo breve cuyo asunto sea «Comparar proveedores» para invitar a una reunión el martes.",
+            "expectedTier": "standard",
+            "selectedTier": "premium"
+          },
+          {
+            "id": "H33",
+            "prompt": "Dos sedes tienen igual caudal contratado, pero una solo se degrada cuando llueve. Propón dos causas distinguibles y cómo descartar cada una sin interrumpir el servicio.",
+            "expectedTier": "premium",
+            "selectedTier": "standard"
+          },
+          {
+            "id": "H36",
+            "prompt": "Una tienda observa mayor ingreso y menor margen después de lanzar un descuento. Plantea explicaciones alternativas y los datos que permitirían diferenciarlas.",
+            "expectedTier": "premium",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H37",
+            "prompt": "Necesito enviar 12 GB en 20 minutos. Tenemos 100 Mbps con rendimiento útil del 70 %. ¿Alcanza? Muestra supuestos y margen.",
+            "expectedTier": "premium",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H39",
+            "prompt": "En horas punta aumenta el retardo, pero la interfaz del router sigue por debajo de 50 %. Diseña una prueba que distinga colas, radio y ruta externa.",
+            "expectedTier": "premium",
+            "selectedTier": "standard"
+          },
+          {
+            "id": "H42",
+            "prompt": "Hay presupuesto para una sola capacitación. Recomienda entre dos cursos con distintas tasas de aprobación y distinta dificultad; indica qué información falta.",
+            "expectedTier": "premium",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H46",
+            "prompt": "Una prueba detecta 90 % de casos y da 5 % de falsos positivos. Si la prevalencia es 1 %, calcula la probabilidad posterior y explica el resultado.",
+            "expectedTier": "premium",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H47",
+            "prompt": "El proveedor promete recuperar antes que con el enlace actual, sin explicar el trayecto del respaldo. ¿Qué evidencia pedirías para decidir si el cambio reduce la indisponibilidad?",
+            "expectedTier": "premium",
+            "selectedTier": "economy"
+          },
+          {
+            "id": "H48",
+            "prompt": "Alguien afirma que subir el precio causó la caída de pedidos porque ocurrió antes. Esboza una comparación que separe ese efecto de la estacionalidad.",
+            "expectedTier": "premium",
+            "selectedTier": "economy"
+          }
+        ]
+      },
+      "changed": [],
+      "cases": [
+        {
+          "id": "H01",
+          "prompt": "¿Qué quiere decir PoE en la etiqueta de este switch?",
+          "domain": "telecom",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H02",
+          "prompt": "¿Cuál es la capital de Uruguay?",
+          "domain": "general",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H03",
+          "prompt": "¿En qué unidades se expresa habitualmente la potencia recibida de un módem LTE?",
+          "domain": "telecom",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H04",
+          "prompt": "Define el término «costo de oportunidad» en una oración.",
+          "domain": "general",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H05",
+          "prompt": "¿Para qué sirve el conector RJ45 del punto de acceso?",
+          "domain": "telecom",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H06",
+          "prompt": "En la frase «mañana voy a analizar la situación», ¿cuál es el verbo en infinitivo?",
+          "domain": "general",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "premium",
+          "v2Tier": "premium"
+        },
+        {
+          "id": "H07",
+          "prompt": "¿El RJ11 y el RJ45 son el mismo conector? Responde sí o no.",
+          "domain": "telecom",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H08",
+          "prompt": "¿Cuántos días tiene septiembre?",
+          "domain": "general",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H09",
+          "prompt": "¿Qué es un prefijo de red?",
+          "domain": "telecom",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H10",
+          "prompt": "¿Qué moneda se usa en Japón?",
+          "domain": "general",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H11",
+          "prompt": "¿Cuál es el nombre completo de la sigla NOC?",
+          "domain": "telecom",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H12",
+          "prompt": "En la lista rojo, azul, verde, indica el último elemento.",
+          "domain": "general",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "H13",
+          "prompt": "¿Un cable de fibra transporta pulsos de luz?",
+          "domain": "telecom",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H14",
+          "prompt": "De este código de orden «OC-4025», dime solo los cuatro dígitos.",
+          "domain": "general",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H15",
+          "prompt": "¿Cuántos bits forman un byte?",
+          "domain": "telecom",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H16",
+          "prompt": "¿A qué hora abre el aula según este aviso: «El aula abre a las 08:15»?",
+          "domain": "general",
+          "queryType": "simple",
+          "expectedTier": "economy",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H17",
+          "prompt": "Elabora un mensaje de dos líneas para avisar que ya se restableció Internet en la sede norte.",
+          "domain": "telecom",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "H18",
+          "prompt": "Pasa esta frase del singular al plural: la estudiante revisó su entrega.",
+          "domain": "general",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H19",
+          "prompt": "Escribe una plantilla de ficha de inventario para un router de sucursal.",
+          "domain": "telecom",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "H20",
+          "prompt": "Dame cuatro nombres cortos para un club universitario de lectura.",
+          "domain": "general",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H21",
+          "prompt": "Ordena estos datos en una tabla con dos columnas, sede y estado: Cusco activo, Puno en revisión, Piura activo.",
+          "domain": "telecom",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H22",
+          "prompt": "Redacta un párrafo para agradecer a un equipo de voluntarios por organizar una feria.",
+          "domain": "general",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "H23",
+          "prompt": "Reformula para usuarios sin experiencia el aviso «se agotó el pool DHCP».",
+          "domain": "telecom",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "H24",
+          "prompt": "Traduce este mensaje al portugués: la inscripción termina el próximo miércoles.",
+          "domain": "general",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "H25",
+          "prompt": "Crea un formato en blanco para registrar incidentes de telefonía y su hora de atención.",
+          "domain": "telecom",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "H26",
+          "prompt": "Resume en una frase: el comité aprobó la iniciativa, fijó el plazo en junio y asignó la coordinación a Lucía.",
+          "domain": "general",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "H27",
+          "prompt": "Convierte a una lista para el técnico: limpiar las bandejas, verificar las etiquetas y tomar una foto al terminar.",
+          "domain": "telecom",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "H28",
+          "prompt": "Reescribe sin abreviaturas: favor enviar el doc. a la of. de adm.",
+          "domain": "general",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "H29",
+          "prompt": "Escribe un asunto de correo, máximo ocho palabras, para comunicar una visita técnica a la estación de Huánuco.",
+          "domain": "telecom",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "H30",
+          "prompt": "Dale un tono más formal a este texto: oye, pásame el acta cuando puedas.",
+          "domain": "general",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H31",
+          "prompt": "Genera una descripción corta para el campo «código de circuito» del formulario.",
+          "domain": "telecom",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "H32",
+          "prompt": "Redacta un correo breve cuyo asunto sea «Comparar proveedores» para invitar a una reunión el martes.",
+          "domain": "general",
+          "queryType": "generation",
+          "expectedTier": "standard",
+          "v1Tier": "premium",
+          "v2Tier": "premium"
+        },
+        {
+          "id": "H33",
+          "prompt": "Dos sedes tienen igual caudal contratado, pero una solo se degrada cuando llueve. Propón dos causas distinguibles y cómo descartar cada una sin interrumpir el servicio.",
+          "domain": "telecom",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "H34",
+          "prompt": "Tenemos ocho horas y tres actividades que compiten por la misma persona. Prioriza según impacto y dependencia, y explica cuándo cambiarías el orden.",
+          "domain": "general",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "premium",
+          "v2Tier": "premium"
+        },
+        {
+          "id": "H35",
+          "prompt": "Un hospital tiene dos enlaces del mismo operador que recorren la misma avenida. Evalúa qué fallos seguirían afectando a ambos y qué cambio reduciría más ese riesgo.",
+          "domain": "telecom",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "premium",
+          "v2Tier": "premium"
+        },
+        {
+          "id": "H36",
+          "prompt": "Una tienda observa mayor ingreso y menor margen después de lanzar un descuento. Plantea explicaciones alternativas y los datos que permitirían diferenciarlas.",
+          "domain": "general",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H37",
+          "prompt": "Necesito enviar 12 GB en 20 minutos. Tenemos 100 Mbps con rendimiento útil del 70 %. ¿Alcanza? Muestra supuestos y margen.",
+          "domain": "telecom",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H38",
+          "prompt": "Dos créditos tienen la misma tasa nominal pero comisiones y calendarios distintos. Explica cómo elegirías el de menor costo sin fijarte solo en la cuota.",
+          "domain": "general",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "premium",
+          "v2Tier": "premium"
+        },
+        {
+          "id": "H39",
+          "prompt": "En horas punta aumenta el retardo, pero la interfaz del router sigue por debajo de 50 %. Diseña una prueba que distinga colas, radio y ruta externa.",
+          "domain": "telecom",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "standard",
+          "v2Tier": "standard"
+        },
+        {
+          "id": "H40",
+          "prompt": "Una encuesta tiene 60 % de aceptación con muestra autoseleccionada. ¿Basta para decidir una política? Justifica y propone cómo reducir el sesgo.",
+          "domain": "general",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "premium",
+          "v2Tier": "premium"
+        },
+        {
+          "id": "H41",
+          "prompt": "Compara instalar una batería mayor con añadir un segundo alimentador para una celda aislada. Considera fallos comunes y plazo de reposición.",
+          "domain": "telecom",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "premium",
+          "v2Tier": "premium"
+        },
+        {
+          "id": "H42",
+          "prompt": "Hay presupuesto para una sola capacitación. Recomienda entre dos cursos con distintas tasas de aprobación y distinta dificultad; indica qué información falta.",
+          "domain": "general",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H43",
+          "prompt": "Si el retardo unidireccional subió 8 ms pero el tiempo de ida y vuelta bajó, ¿son compatibles ambas mediciones? Razona sobre sincronización y asimetría.",
+          "domain": "telecom",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "premium",
+          "v2Tier": "premium"
+        },
+        {
+          "id": "H44",
+          "prompt": "Un proyecto pasa de cuatro a seis integrantes sin aumentar entregas. Identifica hipótesis rivales y define una métrica para discriminarlas.",
+          "domain": "general",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "premium",
+          "v2Tier": "premium"
+        },
+        {
+          "id": "H45",
+          "prompt": "¿Podemos reemplazar una fibra dañada por satélite sin degradar una sesión interactiva? Compara los efectos de la latencia, del caudal y de una eventual congestión.",
+          "domain": "telecom",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "premium",
+          "v2Tier": "premium"
+        },
+        {
+          "id": "H46",
+          "prompt": "Una prueba detecta 90 % de casos y da 5 % de falsos positivos. Si la prevalencia es 1 %, calcula la probabilidad posterior y explica el resultado.",
+          "domain": "general",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H47",
+          "prompt": "El proveedor promete recuperar antes que con el enlace actual, sin explicar el trayecto del respaldo. ¿Qué evidencia pedirías para decidir si el cambio reduce la indisponibilidad?",
+          "domain": "telecom",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        },
+        {
+          "id": "H48",
+          "prompt": "Alguien afirma que subir el precio causó la caída de pedidos porque ocurrió antes. Esboza una comparación que separe ese efecto de la estacionalidad.",
+          "domain": "general",
+          "queryType": "reasoning",
+          "expectedTier": "premium",
+          "v1Tier": "economy",
+          "v2Tier": "economy"
+        }
+      ]
+    }
+  ]
+}

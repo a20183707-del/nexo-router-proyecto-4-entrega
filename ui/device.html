@@ -1,0 +1,12 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelos en el dispositivo · Nexo Router</title>
+<link rel="icon" href="/ui/favicon.svg"><link rel="stylesheet" href="/ui/styles.css"><link rel="stylesheet" href="/ui/device-shell.css">
+<script src="/ui/device-shell.mjs" type="module"></script></head>
+<body class="device-body"><div class="device-switch">
+<label for="compute">Procesador para la inferencia</label>
+<select id="compute"><option value="cpu">CPU · WebAssembly</option><option value="gpu">GPU · WebGPU</option></select>
+<label for="deviceClassifier">Clasificador del router</label>
+<select id="deviceClassifier"><option value="rules">Reglas explicables</option><option value="hybrid">Híbrido · reglas y TF-IDF</option><option value="semantic">Embeddings semánticos</option><option value="balanced">Semántico calibrado</option></select>
+<p id="compat" role="status">Comprobando capacidades de este navegador…</p></div>
+<div id="deviceMount" class="device-mount"></div>
+<noscript>Activa JavaScript para ejecutar el modelo en este dispositivo.</noscript></body></html>

@@ -1,0 +1,2234 @@
+{
+  "version": "Nexo V3",
+  "scope": "Dos bancos previamente conocidos desde V2. Etiquetas académicas. Reglas y pesos congelados antes de esta evaluación comparativa, sin incorporar aciertos ni fallos para ajustar la opción semántica. Las mediciones corresponden a enrutamiento y no evalúan generación.",
+  "tiers": [
+    "economy",
+    "standard",
+    "premium"
+  ],
+  "confusion": "Filas: referencia. Columnas: nivel elegido. Orden: economy, standard, premium.",
+  "strategy": "adaptive",
+  "evaluatedEngine": {
+    "engine.mjs": "ca26ef504ae79c394d772ef3bdf81453da9c7740f1ca6cd9efcb5faece7f2f2a",
+    "semantic/router.mjs": "ecd15c3e08920a2f7680dbd15de48668fc611b19ce3406dd3d8fe2917b4b7b95",
+    "semantic/weights.mjs": "24b49da4930dee271ef57468fbf16bc2b05dfefd765583c3988cb12d750bd1c8",
+    "semantic/prototypes.mjs": "cc48f0443e8e49be64add2baa52f1be5d84cf043ab1be558c2d9f74f392e60a1"
+  },
+  "datasets": [
+    {
+      "name": "Regresión histórica V1",
+      "count": 24,
+      "sha256": "0641761538ca66c65c71f9e6ac88e0fe15ffbf6ba64baa4b5e1d697fecf8b960",
+      "metrics": {
+        "rules": {
+          "correct": 24,
+          "accuracyPct": 100,
+          "macroF1Pct": 100,
+          "confusion": [
+            [
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              8
+            ]
+          ],
+          "perClass": [
+            {
+              "tier": "economy",
+              "support": 8,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            },
+            {
+              "tier": "standard",
+              "support": 8,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            },
+            {
+              "tier": "premium",
+              "support": 8,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            }
+          ],
+          "errors": []
+        },
+        "hybrid": {
+          "correct": 24,
+          "accuracyPct": 100,
+          "macroF1Pct": 100,
+          "confusion": [
+            [
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              8
+            ]
+          ],
+          "perClass": [
+            {
+              "tier": "economy",
+              "support": 8,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            },
+            {
+              "tier": "standard",
+              "support": 8,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            },
+            {
+              "tier": "premium",
+              "support": 8,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            }
+          ],
+          "errors": []
+        },
+        "semantic": {
+          "correct": 24,
+          "accuracyPct": 100,
+          "macroF1Pct": 100,
+          "confusion": [
+            [
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              8
+            ]
+          ],
+          "perClass": [
+            {
+              "tier": "economy",
+              "support": 8,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            },
+            {
+              "tier": "standard",
+              "support": 8,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            },
+            {
+              "tier": "premium",
+              "support": 8,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            }
+          ],
+          "errors": []
+        }
+      },
+      "applied": 15,
+      "changedVersusRules": 0,
+      "cases": [
+        {
+          "id": "S01",
+          "prompt": "¿Qué es la latencia en una red?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.2219249349514467,
+            "margin": 0.04428195492252887,
+            "coverage": 1,
+            "recognized": 3,
+            "words": 3,
+            "scores": {
+              "simple": 0.17764298002891782,
+              "generation": 0.2219249349514467,
+              "reasoning": 0.1709367902562095
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "S02",
+          "prompt": "¿Para qué sirve el DNS?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.553955017043417,
+            "margin": 0.13927772290357227,
+            "coverage": 1,
+            "recognized": 3,
+            "words": 3,
+            "scores": {
+              "simple": 0.553955017043417,
+              "generation": 0.30497004613472345,
+              "reasoning": 0.4146772941398447
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "S03",
+          "prompt": "¿Qué es una VLAN?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.35604072615861215,
+            "margin": 0.08305361906455355,
+            "coverage": 1,
+            "recognized": 2,
+            "words": 2,
+            "scores": {
+              "simple": 0.35604072615861215,
+              "generation": 0.17682712721182908,
+              "reasoning": 0.2729871070940586
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "S04",
+          "prompt": "¿Qué significa jitter en telefonía IP?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.6584079429170601,
+            "margin": 0.36879498022860074,
+            "coverage": 0.8,
+            "recognized": 4,
+            "words": 5,
+            "scores": {
+              "simple": 0.6584079429170601,
+              "generation": 0.22539287985870424,
+              "reasoning": 0.2896129626884593
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "S05",
+          "prompt": "Dime qué significa la sigla LTE.",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.6737108952548796,
+            "margin": 0.415090854775947,
+            "coverage": 1,
+            "recognized": 5,
+            "words": 5,
+            "scores": {
+              "simple": 0.6737108952548796,
+              "generation": 0.1938516616439791,
+              "reasoning": 0.2586200404789326
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "S06",
+          "prompt": "¿Cuántos minutos tiene una hora?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.32956232208003744,
+            "margin": 0.039016947459577844,
+            "coverage": 1,
+            "recognized": 4,
+            "words": 4,
+            "scores": {
+              "simple": 0.2905453746204596,
+              "generation": 0.32956232208003744,
+              "reasoning": 0.2860606815016217
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "S07",
+          "prompt": "¿En qué continente se encuentra Perú?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.6036353031722581,
+            "margin": 0.17464826988700127,
+            "coverage": 1,
+            "recognized": 4,
+            "words": 4,
+            "scores": {
+              "simple": 0.6036353031722581,
+              "generation": 0.40224792603763837,
+              "reasoning": 0.42898703328525684
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "S08",
+          "prompt": "¿Cuál es el propósito de una copia de seguridad?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.29013000956000945,
+            "margin": 0.007448263766328456,
+            "coverage": 1,
+            "recognized": 4,
+            "words": 4,
+            "scores": {
+              "simple": 0.282681745793681,
+              "generation": 0.13627786191529812,
+              "reasoning": 0.29013000956000945
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "G01",
+          "prompt": "Redacta un aviso de mantenimiento de la red para los usuarios.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.4726763214764189,
+            "margin": 0.1498942561705856,
+            "coverage": 1,
+            "recognized": 5,
+            "words": 5,
+            "scores": {
+              "simple": 0.2916338349108726,
+              "generation": 0.4726763214764189,
+              "reasoning": 0.3227820653058333
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "G02",
+          "prompt": "Escribe un correo de bienvenida para los nuevos estudiantes del curso de redes.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.5237727995998778,
+            "margin": 0.2210808505932934,
+            "coverage": 1,
+            "recognized": 7,
+            "words": 7,
+            "scores": {
+              "simple": 0.30269194900658436,
+              "generation": 0.5237727995998778,
+              "reasoning": 0.20804343179047038
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "G03",
+          "prompt": "Resume en dos frases este mensaje: la antena fue instalada el lunes y la prueba de aceptación se realizará el viernes.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.5707688676381188,
+            "margin": 0.21194245648972987,
+            "coverage": 1,
+            "recognized": 4,
+            "words": 4,
+            "scores": {
+              "simple": 0.358826411148389,
+              "generation": 0.5707688676381188,
+              "reasoning": 0.22685697297355017
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "G04",
+          "prompt": "Prepara una agenda de treinta minutos para la reunión semanal del equipo de soporte.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.6570146174627903,
+            "margin": 0.35098945605239396,
+            "coverage": 1,
+            "recognized": 8,
+            "words": 8,
+            "scores": {
+              "simple": 0.239545091542401,
+              "generation": 0.6570146174627903,
+              "reasoning": 0.3060251614103964
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "G05",
+          "prompt": "Convierte en una lista de tareas esta instrucción: revisar el cable, reiniciar el equipo y registrar el resultado.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.37224072526746343,
+            "margin": 0.007375336315285752,
+            "coverage": 1,
+            "recognized": 4,
+            "words": 4,
+            "scores": {
+              "simple": 0.28453554374852497,
+              "generation": 0.3648653889521777,
+              "reasoning": 0.37224072526746343
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "G06",
+          "prompt": "Genera tres títulos para un taller universitario de comunicaciones satelitales.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.43712230952021114,
+            "margin": 0.06388777307576121,
+            "coverage": 1,
+            "recognized": 7,
+            "words": 7,
+            "scores": {
+              "simple": 0.320661355569943,
+              "generation": 0.43712230952021114,
+              "reasoning": 0.3732345364444499
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "G07",
+          "prompt": "Traduce al inglés este texto: el enlace de respaldo ya está operativo.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.5577394496469801,
+            "margin": 0.11528078432467787,
+            "coverage": 1,
+            "recognized": 3,
+            "words": 3,
+            "scores": {
+              "simple": 0.4424586653223022,
+              "generation": 0.5577394496469801,
+              "reasoning": 0.16068782250768215
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "G08",
+          "prompt": "Reescribe con un tono más cordial esta frase: envíe el reporte antes del mediodía.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.5016929151537288,
+            "margin": 0.034143769317987405,
+            "coverage": 1,
+            "recognized": 5,
+            "words": 5,
+            "scores": {
+              "simple": 0.4675491458357414,
+              "generation": 0.5016929151537288,
+              "reasoning": 0.3997436751408418
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "R01",
+          "prompt": "Compara fibra y radioenlace para conectar dos sedes rurales y justifica la elección.",
+          "expectedTier": "premium",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.6915659580077317,
+            "margin": 0.12441242995794732,
+            "coverage": 1,
+            "recognized": 9,
+            "words": 9,
+            "scores": {
+              "simple": 0.5671535280497844,
+              "generation": 0.40689162941505086,
+              "reasoning": 0.6915659580077317
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "R02",
+          "prompt": "Analiza por qué aumentan el jitter y las pérdidas solo durante las horas punta. Plantea hipótesis y una prueba para distinguirlas.",
+          "expectedTier": "premium",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.6549370919055788,
+            "margin": 0.2523899942980313,
+            "coverage": 1,
+            "recognized": 13,
+            "words": 13,
+            "scores": {
+              "simple": 0.40254709760754753,
+              "generation": 0.2811704986238704,
+              "reasoning": 0.6549370919055788
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "R03",
+          "prompt": "Diseña una arquitectura resiliente para dos centros de datos y justifica cómo cambia el riesgo si comparten alimentación eléctrica.",
+          "expectedTier": "premium",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.5922118691647268,
+            "margin": 0.03546846220582811,
+            "coverage": 1,
+            "recognized": 13,
+            "words": 13,
+            "scores": {
+              "simple": 0.5567434069588987,
+              "generation": 0.4944730203590134,
+              "reasoning": 0.5922118691647268
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "R04",
+          "prompt": "Determina si conviene migrar a nube una aplicación con carga variable. Compara tres escenarios de demanda y explicita tus supuestos.",
+          "expectedTier": "premium",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.6508131963132753,
+            "margin": 0.001020786641082072,
+            "coverage": 1,
+            "recognized": 14,
+            "words": 14,
+            "scores": {
+              "simple": 0.6508131963132753,
+              "generation": 0.3224264390184942,
+              "reasoning": 0.6497924096721932
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "R05",
+          "prompt": "Un proveedor ofrece 99,5 % de disponibilidad y otro 99,9 %. Calcula la indisponibilidad mensual esperada y recomienda uno para una clínica.",
+          "expectedTier": "premium",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.7056716114492914,
+            "margin": 0.008140452775144968,
+            "coverage": 1,
+            "recognized": 11,
+            "words": 11,
+            "scores": {
+              "simple": 0.7056716114492914,
+              "generation": 0.45170148108562885,
+              "reasoning": 0.6975311586741464
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "R06",
+          "prompt": "Tenemos dos rutas de respaldo con distinta latencia y capacidad. Propón una política de conmutación, evalúa los trade-offs y justifica tus umbrales.",
+          "expectedTier": "premium",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.4515625434687973,
+            "margin": 0.1377187710857687,
+            "coverage": 1,
+            "recognized": 16,
+            "words": 16,
+            "scores": {
+              "simple": 0.2510072057527719,
+              "generation": 0.31384377238302863,
+              "reasoning": 0.4515625434687973
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "R07",
+          "prompt": "Una institución debe priorizar tres proyectos con presupuesto limitado. Diseña un criterio de selección y evalúa cómo cambiaría al duplicar la demanda.",
+          "expectedTier": "premium",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.6699158246470193,
+            "margin": 0.18030115676893893,
+            "coverage": 1,
+            "recognized": 15,
+            "words": 15,
+            "scores": {
+              "simple": 0.48961466787808033,
+              "generation": 0.3560693386048074,
+              "reasoning": 0.6699158246470193
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "R08",
+          "prompt": "Dos informes atribuyen una caída de ventas a causas distintas. Formula una estrategia para comprobar las hipótesis y descartar factores de confusión.",
+          "expectedTier": "premium",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.6099354076080102,
+            "margin": 0.20371219073329117,
+            "coverage": 1,
+            "recognized": 14,
+            "words": 14,
+            "scores": {
+              "simple": 0.4062232168747191,
+              "generation": 0.14491266120826984,
+              "reasoning": 0.6099354076080102
+            },
+            "applied": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Banco adicional V2, conocido para V3",
+      "count": 48,
+      "sha256": "76add08d327e7189fa0daadf06f239638dd8977d09d4b9ae67327df2fbbb7e64",
+      "metrics": {
+        "rules": {
+          "correct": 33,
+          "accuracyPct": 68.75,
+          "macroF1Pct": 68.29059829059828,
+          "confusion": [
+            [
+              14,
+              1,
+              1
+            ],
+            [
+              4,
+              11,
+              1
+            ],
+            [
+              6,
+              2,
+              8
+            ]
+          ],
+          "perClass": [
+            {
+              "tier": "economy",
+              "support": 16,
+              "precisionPct": 58.333333333333336,
+              "recallPct": 87.5,
+              "f1Pct": 70
+            },
+            {
+              "tier": "standard",
+              "support": 16,
+              "precisionPct": 78.57142857142857,
+              "recallPct": 68.75,
+              "f1Pct": 73.33333333333333
+            },
+            {
+              "tier": "premium",
+              "support": 16,
+              "precisionPct": 80,
+              "recallPct": 50,
+              "f1Pct": 61.53846153846154
+            }
+          ],
+          "errors": [
+            {
+              "id": "H06",
+              "prompt": "En la frase «mañana voy a analizar la situación», ¿cuál es el verbo en infinitivo?",
+              "expectedTier": "economy",
+              "selectedTier": "premium"
+            },
+            {
+              "id": "H12",
+              "prompt": "En la lista rojo, azul, verde, indica el último elemento.",
+              "expectedTier": "economy",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "H18",
+              "prompt": "Pasa esta frase del singular al plural: la estudiante revisó su entrega.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H20",
+              "prompt": "Dame cuatro nombres cortos para un club universitario de lectura.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H21",
+              "prompt": "Ordena estos datos en una tabla con dos columnas, sede y estado: Cusco activo, Puno en revisión, Piura activo.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H30",
+              "prompt": "Dale un tono más formal a este texto: oye, pásame el acta cuando puedas.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H32",
+              "prompt": "Redacta un correo breve cuyo asunto sea «Comparar proveedores» para invitar a una reunión el martes.",
+              "expectedTier": "standard",
+              "selectedTier": "premium"
+            },
+            {
+              "id": "H33",
+              "prompt": "Dos sedes tienen igual caudal contratado, pero una solo se degrada cuando llueve. Propón dos causas distinguibles y cómo descartar cada una sin interrumpir el servicio.",
+              "expectedTier": "premium",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "H36",
+              "prompt": "Una tienda observa mayor ingreso y menor margen después de lanzar un descuento. Plantea explicaciones alternativas y los datos que permitirían diferenciarlas.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H37",
+              "prompt": "Necesito enviar 12 GB en 20 minutos. Tenemos 100 Mbps con rendimiento útil del 70 %. ¿Alcanza? Muestra supuestos y margen.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H39",
+              "prompt": "En horas punta aumenta el retardo, pero la interfaz del router sigue por debajo de 50 %. Diseña una prueba que distinga colas, radio y ruta externa.",
+              "expectedTier": "premium",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "H42",
+              "prompt": "Hay presupuesto para una sola capacitación. Recomienda entre dos cursos con distintas tasas de aprobación y distinta dificultad; indica qué información falta.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H46",
+              "prompt": "Una prueba detecta 90 % de casos y da 5 % de falsos positivos. Si la prevalencia es 1 %, calcula la probabilidad posterior y explica el resultado.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H47",
+              "prompt": "El proveedor promete recuperar antes que con el enlace actual, sin explicar el trayecto del respaldo. ¿Qué evidencia pedirías para decidir si el cambio reduce la indisponibilidad?",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H48",
+              "prompt": "Alguien afirma que subir el precio causó la caída de pedidos porque ocurrió antes. Esboza una comparación que separe ese efecto de la estacionalidad.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            }
+          ]
+        },
+        "hybrid": {
+          "correct": 33,
+          "accuracyPct": 68.75,
+          "macroF1Pct": 68.29059829059828,
+          "confusion": [
+            [
+              14,
+              1,
+              1
+            ],
+            [
+              4,
+              11,
+              1
+            ],
+            [
+              6,
+              2,
+              8
+            ]
+          ],
+          "perClass": [
+            {
+              "tier": "economy",
+              "support": 16,
+              "precisionPct": 58.333333333333336,
+              "recallPct": 87.5,
+              "f1Pct": 70
+            },
+            {
+              "tier": "standard",
+              "support": 16,
+              "precisionPct": 78.57142857142857,
+              "recallPct": 68.75,
+              "f1Pct": 73.33333333333333
+            },
+            {
+              "tier": "premium",
+              "support": 16,
+              "precisionPct": 80,
+              "recallPct": 50,
+              "f1Pct": 61.53846153846154
+            }
+          ],
+          "errors": [
+            {
+              "id": "H06",
+              "prompt": "En la frase «mañana voy a analizar la situación», ¿cuál es el verbo en infinitivo?",
+              "expectedTier": "economy",
+              "selectedTier": "premium"
+            },
+            {
+              "id": "H12",
+              "prompt": "En la lista rojo, azul, verde, indica el último elemento.",
+              "expectedTier": "economy",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "H18",
+              "prompt": "Pasa esta frase del singular al plural: la estudiante revisó su entrega.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H20",
+              "prompt": "Dame cuatro nombres cortos para un club universitario de lectura.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H21",
+              "prompt": "Ordena estos datos en una tabla con dos columnas, sede y estado: Cusco activo, Puno en revisión, Piura activo.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H30",
+              "prompt": "Dale un tono más formal a este texto: oye, pásame el acta cuando puedas.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H32",
+              "prompt": "Redacta un correo breve cuyo asunto sea «Comparar proveedores» para invitar a una reunión el martes.",
+              "expectedTier": "standard",
+              "selectedTier": "premium"
+            },
+            {
+              "id": "H33",
+              "prompt": "Dos sedes tienen igual caudal contratado, pero una solo se degrada cuando llueve. Propón dos causas distinguibles y cómo descartar cada una sin interrumpir el servicio.",
+              "expectedTier": "premium",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "H36",
+              "prompt": "Una tienda observa mayor ingreso y menor margen después de lanzar un descuento. Plantea explicaciones alternativas y los datos que permitirían diferenciarlas.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H37",
+              "prompt": "Necesito enviar 12 GB en 20 minutos. Tenemos 100 Mbps con rendimiento útil del 70 %. ¿Alcanza? Muestra supuestos y margen.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H39",
+              "prompt": "En horas punta aumenta el retardo, pero la interfaz del router sigue por debajo de 50 %. Diseña una prueba que distinga colas, radio y ruta externa.",
+              "expectedTier": "premium",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "H42",
+              "prompt": "Hay presupuesto para una sola capacitación. Recomienda entre dos cursos con distintas tasas de aprobación y distinta dificultad; indica qué información falta.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H46",
+              "prompt": "Una prueba detecta 90 % de casos y da 5 % de falsos positivos. Si la prevalencia es 1 %, calcula la probabilidad posterior y explica el resultado.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H47",
+              "prompt": "El proveedor promete recuperar antes que con el enlace actual, sin explicar el trayecto del respaldo. ¿Qué evidencia pedirías para decidir si el cambio reduce la indisponibilidad?",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H48",
+              "prompt": "Alguien afirma que subir el precio causó la caída de pedidos porque ocurrió antes. Esboza una comparación que separe ese efecto de la estacionalidad.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            }
+          ]
+        },
+        "semantic": {
+          "correct": 35,
+          "accuracyPct": 72.91666666666667,
+          "macroF1Pct": 72.72897897897899,
+          "confusion": [
+            [
+              13,
+              1,
+              2
+            ],
+            [
+              3,
+              13,
+              0
+            ],
+            [
+              5,
+              2,
+              9
+            ]
+          ],
+          "perClass": [
+            {
+              "tier": "economy",
+              "support": 16,
+              "precisionPct": 61.904761904761905,
+              "recallPct": 81.25,
+              "f1Pct": 70.27027027027027
+            },
+            {
+              "tier": "standard",
+              "support": 16,
+              "precisionPct": 81.25,
+              "recallPct": 81.25,
+              "f1Pct": 81.25
+            },
+            {
+              "tier": "premium",
+              "support": 16,
+              "precisionPct": 81.81818181818181,
+              "recallPct": 56.25,
+              "f1Pct": 66.66666666666667
+            }
+          ],
+          "errors": [
+            {
+              "id": "H03",
+              "prompt": "¿En qué unidades se expresa habitualmente la potencia recibida de un módem LTE?",
+              "expectedTier": "economy",
+              "selectedTier": "premium"
+            },
+            {
+              "id": "H06",
+              "prompt": "En la frase «mañana voy a analizar la situación», ¿cuál es el verbo en infinitivo?",
+              "expectedTier": "economy",
+              "selectedTier": "premium"
+            },
+            {
+              "id": "H12",
+              "prompt": "En la lista rojo, azul, verde, indica el último elemento.",
+              "expectedTier": "economy",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "H18",
+              "prompt": "Pasa esta frase del singular al plural: la estudiante revisó su entrega.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H21",
+              "prompt": "Ordena estos datos en una tabla con dos columnas, sede y estado: Cusco activo, Puno en revisión, Piura activo.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H31",
+              "prompt": "Genera una descripción corta para el campo «código de circuito» del formulario.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H33",
+              "prompt": "Dos sedes tienen igual caudal contratado, pero una solo se degrada cuando llueve. Propón dos causas distinguibles y cómo descartar cada una sin interrumpir el servicio.",
+              "expectedTier": "premium",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "H36",
+              "prompt": "Una tienda observa mayor ingreso y menor margen después de lanzar un descuento. Plantea explicaciones alternativas y los datos que permitirían diferenciarlas.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H37",
+              "prompt": "Necesito enviar 12 GB en 20 minutos. Tenemos 100 Mbps con rendimiento útil del 70 %. ¿Alcanza? Muestra supuestos y margen.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H39",
+              "prompt": "En horas punta aumenta el retardo, pero la interfaz del router sigue por debajo de 50 %. Diseña una prueba que distinga colas, radio y ruta externa.",
+              "expectedTier": "premium",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "H42",
+              "prompt": "Hay presupuesto para una sola capacitación. Recomienda entre dos cursos con distintas tasas de aprobación y distinta dificultad; indica qué información falta.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H47",
+              "prompt": "El proveedor promete recuperar antes que con el enlace actual, sin explicar el trayecto del respaldo. ¿Qué evidencia pedirías para decidir si el cambio reduce la indisponibilidad?",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H48",
+              "prompt": "Alguien afirma que subir el precio causó la caída de pedidos porque ocurrió antes. Esboza una comparación que separe ese efecto de la estacionalidad.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            }
+          ]
+        }
+      },
+      "applied": 21,
+      "changedVersusRules": 6,
+      "cases": [
+        {
+          "id": "H01",
+          "prompt": "¿Qué quiere decir PoE en la etiqueta de este switch?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.2509093786786416,
+            "margin": 0.07682135330776019,
+            "coverage": 1,
+            "recognized": 6,
+            "words": 6,
+            "scores": {
+              "simple": 0.14396839429305358,
+              "generation": 0.2509093786786416,
+              "reasoning": 0.17408802537088142
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H02",
+          "prompt": "¿Cuál es la capital de Uruguay?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.38079639064472653,
+            "margin": 0.10182791151151621,
+            "coverage": 1,
+            "recognized": 3,
+            "words": 3,
+            "scores": {
+              "simple": 0.38079639064472653,
+              "generation": 0.2710589846182955,
+              "reasoning": 0.2789684791332103
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H03",
+          "prompt": "¿En qué unidades se expresa habitualmente la potencia recibida de un módem LTE?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.5058707314083111,
+            "margin": 0.1603744667391307,
+            "coverage": 1,
+            "recognized": 8,
+            "words": 8,
+            "scores": {
+              "simple": 0.3454962646691804,
+              "generation": 0.1365841068792471,
+              "reasoning": 0.5058707314083111
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H04",
+          "prompt": "Define el término «costo de oportunidad» en una oración.",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.6948191921394604,
+            "margin": 0.12304956144364343,
+            "coverage": 1,
+            "recognized": 5,
+            "words": 5,
+            "scores": {
+              "simple": 0.6948191921394604,
+              "generation": 0.3533110088741608,
+              "reasoning": 0.571769630695817
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H05",
+          "prompt": "¿Para qué sirve el conector RJ45 del punto de acceso?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.4607194780783233,
+            "margin": 0.035560320537500856,
+            "coverage": 0.8333333333333334,
+            "recognized": 5,
+            "words": 6,
+            "scores": {
+              "simple": 0.4607194780783233,
+              "generation": 0.29967599875544143,
+              "reasoning": 0.42515915754082245
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H06",
+          "prompt": "En la frase «mañana voy a analizar la situación», ¿cuál es el verbo en infinitivo?",
+          "expectedTier": "economy",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.5837410863788718,
+            "margin": 0.07768990498774164,
+            "coverage": 1,
+            "recognized": 8,
+            "words": 8,
+            "scores": {
+              "simple": 0.5837410863788718,
+              "generation": 0.34441423388318926,
+              "reasoning": 0.5060511813911301
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H07",
+          "prompt": "¿El RJ11 y el RJ45 son el mismo conector? Responde sí o no.",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.5426114327168838,
+            "margin": 0.18937176232668684,
+            "coverage": 0.75,
+            "recognized": 6,
+            "words": 8,
+            "scores": {
+              "simple": 0.5426114327168838,
+              "generation": 0.32977213055244237,
+              "reasoning": 0.353239670390197
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H08",
+          "prompt": "¿Cuántos días tiene septiembre?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.32070295954256456,
+            "margin": 0.07942430700147055,
+            "coverage": 1,
+            "recognized": 4,
+            "words": 4,
+            "scores": {
+              "simple": 0.32070295954256456,
+              "generation": 0.241278652541094,
+              "reasoning": 0.21876038852113158
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H09",
+          "prompt": "¿Qué es un prefijo de red?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.25411269706852974,
+            "margin": 0.042330667690697654,
+            "coverage": 1,
+            "recognized": 3,
+            "words": 3,
+            "scores": {
+              "simple": 0.21178202937783208,
+              "generation": 0.25411269706852974,
+              "reasoning": 0.18543748562410134
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H10",
+          "prompt": "¿Qué moneda se usa en Japón?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.3719774349021712,
+            "margin": 0.07213566280938005,
+            "coverage": 1,
+            "recognized": 4,
+            "words": 4,
+            "scores": {
+              "simple": 0.29984177209279117,
+              "generation": 0.2016157470041739,
+              "reasoning": 0.3719774349021712
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H11",
+          "prompt": "¿Cuál es el nombre completo de la sigla NOC?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.5740224545795287,
+            "margin": 0.1968489564574048,
+            "coverage": 1,
+            "recognized": 5,
+            "words": 5,
+            "scores": {
+              "simple": 0.5740224545795287,
+              "generation": 0.3333505004690991,
+              "reasoning": 0.3771734981221239
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H12",
+          "prompt": "En la lista rojo, azul, verde, indica el último elemento.",
+          "expectedTier": "economy",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.32090877148622904,
+            "margin": 0.04168346297888492,
+            "coverage": 1,
+            "recognized": 7,
+            "words": 7,
+            "scores": {
+              "simple": 0.32090877148622904,
+              "generation": 0.2679890083022748,
+              "reasoning": 0.2792253085073441
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H13",
+          "prompt": "¿Un cable de fibra transporta pulsos de luz?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.2797376350902955,
+            "margin": 0.05428050327998679,
+            "coverage": 1,
+            "recognized": 5,
+            "words": 5,
+            "scores": {
+              "simple": 0.21094532888130357,
+              "generation": 0.2254571318103087,
+              "reasoning": 0.2797376350902955
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H14",
+          "prompt": "De este código de orden «OC-4025», dime solo los cuatro dígitos.",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.3865991945104859,
+            "margin": 0.08556507740115843,
+            "coverage": 0.8571428571428571,
+            "recognized": 6,
+            "words": 7,
+            "scores": {
+              "simple": 0.3865991945104859,
+              "generation": 0.22777627594779182,
+              "reasoning": 0.3010341171093275
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H15",
+          "prompt": "¿Cuántos bits forman un byte?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.228185028934595,
+            "margin": 0.0748418196270432,
+            "coverage": 1,
+            "recognized": 4,
+            "words": 4,
+            "scores": {
+              "simple": 0.1533432093075518,
+              "generation": 0.228185028934595,
+              "reasoning": 0.00819418775124096
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H16",
+          "prompt": "¿A qué hora abre el aula según este aviso: «El aula abre a las 08:15»?",
+          "expectedTier": "economy",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.4495213556363316,
+            "margin": 0.02367333287441642,
+            "coverage": 0.875,
+            "recognized": 7,
+            "words": 8,
+            "scores": {
+              "simple": 0.4258480227619152,
+              "generation": 0.4495213556363316,
+              "reasoning": 0.40094687923656447
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H17",
+          "prompt": "Elabora un mensaje de dos líneas para avisar que ya se restableció Internet en la sede norte.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.6307601068592381,
+            "margin": 0.1976712618443165,
+            "coverage": 1,
+            "recognized": 10,
+            "words": 10,
+            "scores": {
+              "simple": 0.4330888450149216,
+              "generation": 0.6307601068592381,
+              "reasoning": 0.3087616028847073
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H18",
+          "prompt": "Pasa esta frase del singular al plural: la estudiante revisó su entrega.",
+          "expectedTier": "standard",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.36261200753198114,
+            "margin": 0.09703051525346751,
+            "coverage": 1,
+            "recognized": 7,
+            "words": 7,
+            "scores": {
+              "simple": 0.26558149227851363,
+              "generation": 0.26069016278812057,
+              "reasoning": 0.36261200753198114
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H19",
+          "prompt": "Escribe una plantilla de ficha de inventario para un router de sucursal.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.5872406671928248,
+            "margin": 0.2657288923149917,
+            "coverage": 1,
+            "recognized": 6,
+            "words": 6,
+            "scores": {
+              "simple": 0.32151177487783306,
+              "generation": 0.5872406671928248,
+              "reasoning": 0.2834314411698359
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H20",
+          "prompt": "Dame cuatro nombres cortos para un club universitario de lectura.",
+          "expectedTier": "standard",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.5161154191175031,
+            "margin": 0.27497270349742825,
+            "coverage": 1,
+            "recognized": 7,
+            "words": 7,
+            "scores": {
+              "simple": 0.2411427156200749,
+              "generation": 0.5161154191175031,
+              "reasoning": 0.12562679476164956
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H21",
+          "prompt": "Ordena estos datos en una tabla con dos columnas, sede y estado: Cusco activo, Puno en revisión, Piura activo.",
+          "expectedTier": "standard",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.4858528064060986,
+            "margin": 0.0030647345117879587,
+            "coverage": 1,
+            "recognized": 14,
+            "words": 14,
+            "scores": {
+              "simple": 0.4858528064060986,
+              "generation": 0.48278807189431067,
+              "reasoning": 0.4150900922425459
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H22",
+          "prompt": "Redacta un párrafo para agradecer a un equipo de voluntarios por organizar una feria.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.5981368817905648,
+            "margin": 0.1597785904146124,
+            "coverage": 1,
+            "recognized": 7,
+            "words": 7,
+            "scores": {
+              "simple": 0.4383582913759524,
+              "generation": 0.5981368817905648,
+              "reasoning": 0.42681869308884207
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H23",
+          "prompt": "Reformula para usuarios sin experiencia el aviso «se agotó el pool DHCP».",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.43260393302180833,
+            "margin": 0.02810504221517829,
+            "coverage": 0.8571428571428571,
+            "recognized": 6,
+            "words": 7,
+            "scores": {
+              "simple": 0.3289163891629312,
+              "generation": 0.40449889080663004,
+              "reasoning": 0.43260393302180833
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H24",
+          "prompt": "Traduce este mensaje al portugués: la inscripción termina el próximo miércoles.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.7000779444963733,
+            "margin": 0.25760464505881137,
+            "coverage": 1,
+            "recognized": 3,
+            "words": 3,
+            "scores": {
+              "simple": 0.4424732994375619,
+              "generation": 0.7000779444963733,
+              "reasoning": 0.23712956664680124
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H25",
+          "prompt": "Crea un formato en blanco para registrar incidentes de telefonía y su hora de atención.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.39032117972516883,
+            "margin": 0.1552116843341809,
+            "coverage": 1,
+            "recognized": 8,
+            "words": 8,
+            "scores": {
+              "simple": 0.23510949539098794,
+              "generation": 0.39032117972516883,
+              "reasoning": 0.16510330513144902
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H26",
+          "prompt": "Resume en una frase: el comité aprobó la iniciativa, fijó el plazo en junio y asignó la coordinación a Lucía.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.49296955720838986,
+            "margin": 0.11822416454083384,
+            "coverage": 1,
+            "recognized": 2,
+            "words": 2,
+            "scores": {
+              "simple": 0.3497631164831256,
+              "generation": 0.49296955720838986,
+              "reasoning": 0.374745392667556
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H27",
+          "prompt": "Convierte a una lista para el técnico: limpiar las bandejas, verificar las etiquetas y tomar una foto al terminar.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.43266389653862014,
+            "margin": 0.005775244492571829,
+            "coverage": 1,
+            "recognized": 3,
+            "words": 3,
+            "scores": {
+              "simple": 0.43266389653862014,
+              "generation": 0.4184449434045552,
+              "reasoning": 0.4268886520460483
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H28",
+          "prompt": "Reescribe sin abreviaturas: favor enviar el doc. a la of. de adm.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.3780458842442871,
+            "margin": 0.20005480779177076,
+            "coverage": 1,
+            "recognized": 2,
+            "words": 2,
+            "scores": {
+              "simple": 0.17799107645251633,
+              "generation": 0.3780458842442871,
+              "reasoning": 0.17596086853856316
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H29",
+          "prompt": "Escribe un asunto de correo, máximo ocho palabras, para comunicar una visita técnica a la estación de Huánuco.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.6406678694081793,
+            "margin": 0.13797814107212802,
+            "coverage": 1,
+            "recognized": 11,
+            "words": 11,
+            "scores": {
+              "simple": 0.5026897283360513,
+              "generation": 0.6406678694081793,
+              "reasoning": 0.2343590875080228
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H30",
+          "prompt": "Dale un tono más formal a este texto: oye, pásame el acta cuando puedas.",
+          "expectedTier": "standard",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.544943800514,
+            "margin": 0.13993260309130273,
+            "coverage": 1,
+            "recognized": 10,
+            "words": 10,
+            "scores": {
+              "simple": 0.4050111974226973,
+              "generation": 0.544943800514,
+              "reasoning": 0.3131159730598242
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H31",
+          "prompt": "Genera una descripción corta para el campo «código de circuito» del formulario.",
+          "expectedTier": "standard",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.578803970822994,
+            "margin": 0.1840681546633368,
+            "coverage": 1,
+            "recognized": 7,
+            "words": 7,
+            "scores": {
+              "simple": 0.578803970822994,
+              "generation": 0.39473581615965714,
+              "reasoning": 0.3455616033556733
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H32",
+          "prompt": "Redacta un correo breve cuyo asunto sea «Comparar proveedores» para invitar a una reunión el martes.",
+          "expectedTier": "standard",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.6525409386008496,
+            "margin": 0.19686950955628862,
+            "coverage": 1,
+            "recognized": 11,
+            "words": 11,
+            "scores": {
+              "simple": 0.44666779109324084,
+              "generation": 0.6525409386008496,
+              "reasoning": 0.455671429044561
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H33",
+          "prompt": "Dos sedes tienen igual caudal contratado, pero una solo se degrada cuando llueve. Propón dos causas distinguibles y cómo descartar cada una sin interrumpir el servicio.",
+          "expectedTier": "premium",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.4375179849786778,
+            "margin": 0.09670169187409416,
+            "coverage": 1,
+            "recognized": 19,
+            "words": 19,
+            "scores": {
+              "simple": 0.3408162931045836,
+              "generation": 0.19993312669102067,
+              "reasoning": 0.4375179849786778
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H34",
+          "prompt": "Tenemos ocho horas y tres actividades que compiten por la misma persona. Prioriza según impacto y dependencia, y explica cuándo cambiarías el orden.",
+          "expectedTier": "premium",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.4469033168081683,
+            "margin": 0.04370011330428547,
+            "coverage": 0.9411764705882353,
+            "recognized": 16,
+            "words": 17,
+            "scores": {
+              "simple": 0.40320320350388283,
+              "generation": 0.34149961580269184,
+              "reasoning": 0.4469033168081683
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H35",
+          "prompt": "Un hospital tiene dos enlaces del mismo operador que recorren la misma avenida. Evalúa qué fallos seguirían afectando a ambos y qué cambio reduciría más ese riesgo.",
+          "expectedTier": "premium",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.5181222349808057,
+            "margin": 0.03587538947987118,
+            "coverage": 1,
+            "recognized": 21,
+            "words": 21,
+            "scores": {
+              "simple": 0.5181222349808057,
+              "generation": 0.36414534187967024,
+              "reasoning": 0.4822468455009345
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H36",
+          "prompt": "Una tienda observa mayor ingreso y menor margen después de lanzar un descuento. Plantea explicaciones alternativas y los datos que permitirían diferenciarlas.",
+          "expectedTier": "premium",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.507992040956887,
+            "margin": 0.011775969831701816,
+            "coverage": 1,
+            "recognized": 16,
+            "words": 16,
+            "scores": {
+              "simple": 0.4962160711251852,
+              "generation": 0.41357921344477,
+              "reasoning": 0.507992040956887
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H37",
+          "prompt": "Necesito enviar 12 GB en 20 minutos. Tenemos 100 Mbps con rendimiento útil del 70 %. ¿Alcanza? Muestra supuestos y margen.",
+          "expectedTier": "premium",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.46027171333229455,
+            "margin": 0.07582836316742614,
+            "coverage": 0.8333333333333334,
+            "recognized": 10,
+            "words": 12,
+            "scores": {
+              "simple": 0.46027171333229455,
+              "generation": 0.3844433501648684,
+              "reasoning": 0.37746433821764463
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H38",
+          "prompt": "Dos créditos tienen la misma tasa nominal pero comisiones y calendarios distintos. Explica cómo elegirías el de menor costo sin fijarte solo en la cuota.",
+          "expectedTier": "premium",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.5100439967659816,
+            "margin": 0.013655006338461062,
+            "coverage": 1,
+            "recognized": 17,
+            "words": 17,
+            "scores": {
+              "simple": 0.4963889904275205,
+              "generation": 0.2784991173891955,
+              "reasoning": 0.5100439967659816
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H39",
+          "prompt": "En horas punta aumenta el retardo, pero la interfaz del router sigue por debajo de 50 %. Diseña una prueba que distinga colas, radio y ruta externa.",
+          "expectedTier": "premium",
+          "rules": "standard",
+          "hybrid": "standard",
+          "semantic": "standard",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.3444971732391968,
+            "margin": 0.015026429109962047,
+            "coverage": 1,
+            "recognized": 16,
+            "words": 16,
+            "scores": {
+              "simple": 0.17524645051046944,
+              "generation": 0.32947074412923477,
+              "reasoning": 0.3444971732391968
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H40",
+          "prompt": "Una encuesta tiene 60 % de aceptación con muestra autoseleccionada. ¿Basta para decidir una política? Justifica y propone cómo reducir el sesgo.",
+          "expectedTier": "premium",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.5449767208155936,
+            "margin": 0.06302484933496838,
+            "coverage": 1,
+            "recognized": 13,
+            "words": 13,
+            "scores": {
+              "simple": 0.4819518714806252,
+              "generation": 0.3997411090357807,
+              "reasoning": 0.5449767208155936
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H41",
+          "prompt": "Compara instalar una batería mayor con añadir un segundo alimentador para una celda aislada. Considera fallos comunes y plazo de reposición.",
+          "expectedTier": "premium",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.6734594448829709,
+            "margin": 0.0504580322211341,
+            "coverage": 1,
+            "recognized": 14,
+            "words": 14,
+            "scores": {
+              "simple": 0.6230014126618368,
+              "generation": 0.3909000980571802,
+              "reasoning": 0.6734594448829709
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H42",
+          "prompt": "Hay presupuesto para una sola capacitación. Recomienda entre dos cursos con distintas tasas de aprobación y distinta dificultad; indica qué información falta.",
+          "expectedTier": "premium",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.6606242477447555,
+            "margin": 0.020927061419840354,
+            "coverage": 1,
+            "recognized": 15,
+            "words": 15,
+            "scores": {
+              "simple": 0.6396971863249151,
+              "generation": 0.5643744141770554,
+              "reasoning": 0.6606242477447555
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H43",
+          "prompt": "Si el retardo unidireccional subió 8 ms pero el tiempo de ida y vuelta bajó, ¿son compatibles ambas mediciones? Razona sobre sincronización y asimetría.",
+          "expectedTier": "premium",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.17781635641447935,
+            "margin": 0.04651461328864187,
+            "coverage": 0.8666666666666667,
+            "recognized": 13,
+            "words": 15,
+            "scores": {
+              "simple": 0.17781635641447935,
+              "generation": 0.11461891531731737,
+              "reasoning": 0.13130174312583748
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H44",
+          "prompt": "Un proyecto pasa de cuatro a seis integrantes sin aumentar entregas. Identifica hipótesis rivales y define una métrica para discriminarlas.",
+          "expectedTier": "premium",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.607010317879886,
+            "margin": 0.07845599107425194,
+            "coverage": 1,
+            "recognized": 13,
+            "words": 13,
+            "scores": {
+              "simple": 0.607010317879886,
+              "generation": 0.346941980538382,
+              "reasoning": 0.5285543268056341
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H45",
+          "prompt": "¿Podemos reemplazar una fibra dañada por satélite sin degradar una sesión interactiva? Compara los efectos de la latencia, del caudal y de una eventual congestión.",
+          "expectedTier": "premium",
+          "rules": "premium",
+          "hybrid": "premium",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.4817492491656766,
+            "margin": 0.10389056273974512,
+            "coverage": 1,
+            "recognized": 14,
+            "words": 14,
+            "scores": {
+              "simple": 0.37785868642593146,
+              "generation": 0.32354609244033405,
+              "reasoning": 0.4817492491656766
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H46",
+          "prompt": "Una prueba detecta 90 % de casos y da 5 % de falsos positivos. Si la prevalencia es 1 %, calcula la probabilidad posterior y explica el resultado.",
+          "expectedTier": "premium",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "premium",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.7689017546780779,
+            "margin": 0.2422731224626059,
+            "coverage": 1,
+            "recognized": 12,
+            "words": 12,
+            "scores": {
+              "simple": 0.526628632215472,
+              "generation": 0.3217123915278286,
+              "reasoning": 0.7689017546780779
+            },
+            "applied": true
+          }
+        },
+        {
+          "id": "H47",
+          "prompt": "El proveedor promete recuperar antes que con el enlace actual, sin explicar el trayecto del respaldo. ¿Qué evidencia pedirías para decidir si el cambio reduce la indisponibilidad?",
+          "expectedTier": "premium",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.593140916463508,
+            "margin": 0.035781176493341116,
+            "coverage": 1,
+            "recognized": 17,
+            "words": 17,
+            "scores": {
+              "simple": 0.593140916463508,
+              "generation": 0.40959122044662627,
+              "reasoning": 0.5573597399701669
+            },
+            "applied": false
+          }
+        },
+        {
+          "id": "H48",
+          "prompt": "Alguien afirma que subir el precio causó la caída de pedidos porque ocurrió antes. Esboza una comparación que separe ese efecto de la estacionalidad.",
+          "expectedTier": "premium",
+          "rules": "economy",
+          "hybrid": "economy",
+          "semantic": "economy",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.5791952422413236,
+            "margin": 0.04537683270508719,
+            "coverage": 1,
+            "recognized": 17,
+            "words": 17,
+            "scores": {
+              "simple": 0.5791952422413236,
+              "generation": 0.1988820324252113,
+              "reasoning": 0.5338184095362364
+            },
+            "applied": true
+          }
+        }
+      ]
+    }
+  ]
+}

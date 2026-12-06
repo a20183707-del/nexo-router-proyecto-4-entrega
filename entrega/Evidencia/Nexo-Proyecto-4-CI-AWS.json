@@ -1,0 +1,221 @@
+{
+  "Run": 47584826771,
+  "Attempt": 3,
+  "Commit": "c6f3386b32943fe31ec537e48967091df5eee4a3",
+  "Stack": {
+    "Status": "UPDATE_COMPLETE",
+    "Code": "lambda/021e09280fc0d1a2850bc6f5eb4a75f7876324e67eec60c242c1eb970826cc12.zip"
+  },
+  "Acceptance": [
+    {
+      "id": "P01",
+      "strategy": "adaptive",
+      "expectedTier": "economy",
+      "queryType": "simple",
+      "statusCode": 200,
+      "wallMs": 2580.733505,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]0c7166c73f8448c1b41e9cbab5dca3ae"
+      },
+      "body": {
+        "tier": "economy",
+        "model": null,
+        "queryType": "simple",
+        "score": 18,
+        "reasons": [
+          "Delimita una respuesta puntual",
+          "La política calibrada asignó la menor pérdida esperada al nivel económico (0.39 unidades de penalización).",
+          "Puntaje 18/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "simple",
+          "similarity": 0.45529034189019113,
+          "margin": 0.05524602108347709,
+          "coverage": 0.9,
+          "recognized": 9,
+          "words": 10,
+          "scores": {
+            "simple": 0.45529034189019113,
+            "generation": 0.39848384440430085,
+            "reasoning": 0.40004432080671404
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "simple",
+          "probabilities": {
+            "economy": 0.888942918985404,
+            "standard": 0.056654964406990714,
+            "premium": 0.05440211660760514
+          },
+          "expectedLoss": {
+            "economy": 0.38532051185200716,
+            "standard": 0.9977471522006143,
+            "premium": 2.723483721363203
+          },
+          "signals": [
+            "Delimita una respuesta puntual"
+          ],
+          "confidence": 0.888942918985404,
+          "score": 18
+        },
+        "mode": "classify",
+        "minimumTier": "economy",
+        "modelId": null,
+        "answer": null,
+        "recommendedModel": "Amazon Nova Lite",
+        "recommendedModelId": "amazon.nova-lite-v1:0",
+        "requestId": "3551c68d-8499-4a7d-a567-9729e80aa6fa",
+        "latencyMs": 939.29,
+        "providerCalls": 0
+      }
+    },
+    {
+      "id": "P02",
+      "strategy": "adaptive",
+      "expectedTier": "standard",
+      "queryType": "generation",
+      "statusCode": 200,
+      "wallMs": 689.733632,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]0c7166c73f8448c1b41e9cbab5dca3ae"
+      },
+      "body": {
+        "tier": "standard",
+        "model": null,
+        "queryType": "generation",
+        "score": 50,
+        "reasons": [
+          "Especifica formato o audiencia de un entregable",
+          "La política calibrada asignó la menor pérdida esperada al nivel intermedio (0.12 unidades de penalización).",
+          "Puntaje 50/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "generation",
+          "similarity": 0.48858702467860526,
+          "margin": 0.16867340293430327,
+          "coverage": 1,
+          "recognized": 11,
+          "words": 11,
+          "scores": {
+            "simple": 0.31102285017252373,
+            "generation": 0.48858702467860526,
+            "reasoning": 0.319913621744302
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "generation",
+          "probabilities": {
+            "economy": 0.06830238860257506,
+            "standard": 0.9081003703084596,
+            "premium": 0.02359724108896551
+          },
+          "expectedLoss": {
+            "economy": 1.9341869460617467,
+            "standard": 0.11549687078050608,
+            "premium": 1.1130075361161849
+          },
+          "signals": [
+            "Especifica formato o audiencia de un entregable"
+          ],
+          "confidence": 0.9081003703084596,
+          "score": 50
+        },
+        "mode": "classify",
+        "minimumTier": "standard",
+        "modelId": null,
+        "answer": null,
+        "recommendedModel": "OpenAI gpt-oss-20b",
+        "recommendedModelId": "openai.gpt-oss-20b-1:0",
+        "requestId": "0ca5062f-88d6-4d2d-8bab-53fc5ae090e4",
+        "latencyMs": 3.76,
+        "providerCalls": 0
+      }
+    },
+    {
+      "id": "P03",
+      "strategy": "adaptive",
+      "expectedTier": "premium",
+      "queryType": "reasoning",
+      "statusCode": 200,
+      "wallMs": 697.2120650000002,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]0c7166c73f8448c1b41e9cbab5dca3ae"
+      },
+      "body": {
+        "tier": "premium",
+        "model": null,
+        "queryType": "reasoning",
+        "score": 88,
+        "reasons": [
+          "Pide localizar un dato explícito",
+          "Especifica formato o audiencia de un entregable",
+          "Pide una elección o justificación",
+          "La política calibrada asignó la menor pérdida esperada al nivel premium (0.02 unidades de penalización).",
+          "Puntaje 88/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "reasoning",
+          "similarity": 0.6374472056855547,
+          "margin": 0.08457599260924176,
+          "coverage": 1,
+          "recognized": 21,
+          "words": 21,
+          "scores": {
+            "simple": 0.5528712130763129,
+            "generation": 0.3267387466469386,
+            "reasoning": 0.6374472056855547
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "reasoning",
+          "probabilities": {
+            "economy": 0.005825950982258213,
+            "standard": 0.0009685162258531057,
+            "premium": 0.9932055327918887
+          },
+          "expectedLoss": {
+            "economy": 4.9679646964111495,
+            "standard": 1.9922370165660357,
+            "premium": 0.018446369172627746
+          },
+          "signals": [
+            "Pide localizar un dato explícito",
+            "Especifica formato o audiencia de un entregable",
+            "Pide una elección o justificación",
+            "Relaciona restricciones, alternativas o dependencias",
+            "Pide calcular, dimensionar o verificar capacidad"
+          ],
+          "confidence": 0.9932055327918887,
+          "score": 88
+        },
+        "mode": "classify",
+        "minimumTier": "premium",
+        "modelId": null,
+        "answer": null,
+        "recommendedModel": "OpenAI gpt-oss-120b",
+        "recommendedModelId": "openai.gpt-oss-120b-1:0",
+        "requestId": "c9cc3793-18d1-4e75-ad34-c9342a6cebcc",
+        "latencyMs": 2.82,
+        "providerCalls": 0
+      }
+    }
+  ]
+}

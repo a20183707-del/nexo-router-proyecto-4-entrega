@@ -1,0 +1,997 @@
+{
+  "version": 4,
+  "timestamp": "2026-11-25T02:54:32.781Z",
+  "completedAtUtc": "2026-11-25T02:54:34.963Z",
+  "provider": "ollama",
+  "model": "qwen2.5:0.5b",
+  "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+  "prompt": "Escribe solamente el resultado en cifras: 7 más 4.",
+  "deterministic": {
+    "path": "/api/ask",
+    "mode": "calculation",
+    "method": "arithmetic",
+    "answer": "7 + 4 = 11.",
+    "calculation": {
+      "type": "arithmetic",
+      "expression": "7 + 4",
+      "result": "11"
+    },
+    "providerCalls": 0,
+    "requestId": "e08a7b1b-fb96-4442-9561-5fb286ade28c",
+    "inputTokens": null,
+    "outputTokens": null,
+    "clientMs": 57.43
+  },
+  "summary": {
+    "requests": 4,
+    "generations": 2,
+    "hits": 2,
+    "misses": 2,
+    "bypasses": 0,
+    "wrongBypasses": 0,
+    "ambiguousBypasses": 0,
+    "scopeBGenerated": true
+  },
+  "rows": [
+    {
+      "requestId": "09481f1c-49ff-4054-bead-891882b69e9f",
+      "scope": "A",
+      "mode": "ollama",
+      "modelId": "qwen2.5:0.5b",
+      "cacheStatus": "miss",
+      "cacheReason": null,
+      "providerCalls": 1,
+      "inputTokens": 45,
+      "outputTokens": 9,
+      "originalUsage": null,
+      "answer": "7 + 4 = 11",
+      "partial": false,
+      "validation": {
+        "status": "confirmed",
+        "expected": "11",
+        "observed": "11"
+      },
+      "clientMs": 1949.77,
+      "costUsd": null,
+      "billedUsd": null
+    },
+    {
+      "requestId": "c0e5d989-ddcb-4226-ae3d-9f83b44202b1",
+      "scope": "A",
+      "mode": "ollama",
+      "modelId": "qwen2.5:0.5b",
+      "cacheStatus": "hit",
+      "cacheReason": null,
+      "providerCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "originalUsage": {
+        "inputTokens": 45,
+        "outputTokens": 9,
+        "cachedInputTokens": 0,
+        "costUsd": null,
+        "requestId": "09481f1c-49ff-4054-bead-891882b69e9f"
+      },
+      "answer": "7 + 4 = 11",
+      "partial": false,
+      "validation": {
+        "status": "confirmed",
+        "expected": "11",
+        "observed": "11"
+      },
+      "clientMs": 9.99,
+      "costUsd": null,
+      "billedUsd": null
+    },
+    {
+      "requestId": "33b8fb41-c97f-46c0-b82b-cdfd5eec2a23",
+      "scope": "A",
+      "mode": "ollama",
+      "modelId": "qwen2.5:0.5b",
+      "cacheStatus": "hit",
+      "cacheReason": null,
+      "providerCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "originalUsage": {
+        "inputTokens": 45,
+        "outputTokens": 9,
+        "cachedInputTokens": 0,
+        "costUsd": null,
+        "requestId": "09481f1c-49ff-4054-bead-891882b69e9f"
+      },
+      "answer": "7 + 4 = 11",
+      "partial": false,
+      "validation": {
+        "status": "confirmed",
+        "expected": "11",
+        "observed": "11"
+      },
+      "clientMs": 6.45,
+      "costUsd": null,
+      "billedUsd": null
+    },
+    {
+      "requestId": "24c520ec-bdc0-4b53-8ce9-e4a53dfdd273",
+      "scope": "B",
+      "mode": "ollama",
+      "modelId": "qwen2.5:0.5b",
+      "cacheStatus": "miss",
+      "cacheReason": null,
+      "providerCalls": 1,
+      "inputTokens": 45,
+      "outputTokens": 9,
+      "originalUsage": null,
+      "answer": "7 + 4 = 11",
+      "partial": false,
+      "validation": {
+        "status": "confirmed",
+        "expected": "11",
+        "observed": "11"
+      },
+      "clientMs": 156.28,
+      "costUsd": null,
+      "billedUsd": null
+    }
+  ],
+  "scope": "Una resolución aritmética automática y cuatro peticiones Ollama explícitas (A, A, A, B). Ámbitos independientes en el mismo proceso. Se presentan todas las salidas observadas; la mezcla de aciertos y errores puede variar al repetir.",
+  "transportConfirmation": {
+    "source": "Registro HTTP GIN del daemon Ollama aislado de esta prueba",
+    "observedGeneratePosts": 2,
+    "matchesApiProviderCalls": true
+  },
+  "supplementalSampling": {
+    "rule": "Después de que las dos generaciones de la primera corrida devolvieran el valor correcto, se fijó una muestra complementaria de hasta seis cuartetos. Se detiene al registrar tanto salida incorrecta como ambigua. Se conservan todos los cuartetos en orden y sus IDs originales.",
+    "runs": [
+      {
+        "version": 4,
+        "timestamp": "2026-11-25T02:55:28.370Z",
+        "completedAtUtc": "2026-11-25T02:55:30.463Z",
+        "provider": "ollama",
+        "model": "qwen2.5:0.5b",
+        "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "prompt": "Escribe solamente el resultado en cifras: 7 más 4.",
+        "deterministic": {
+          "path": "/api/ask",
+          "mode": "calculation",
+          "method": "arithmetic",
+          "answer": "7 + 4 = 11.",
+          "calculation": {
+            "type": "arithmetic",
+            "expression": "7 + 4",
+            "result": "11"
+          },
+          "providerCalls": 0,
+          "requestId": "878b7fdb-85b2-4fdf-bd70-008f055c4b94",
+          "inputTokens": null,
+          "outputTokens": null,
+          "clientMs": 127.37
+        },
+        "summary": {
+          "requests": 4,
+          "generations": 2,
+          "hits": 2,
+          "misses": 1,
+          "bypasses": 1,
+          "wrongBypasses": 1,
+          "ambiguousBypasses": 0,
+          "scopeBGenerated": true
+        },
+        "rows": [
+          {
+            "requestId": "85c110bd-ff0a-4612-bf96-d4000d32b939",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "miss",
+            "cacheReason": null,
+            "providerCalls": 1,
+            "inputTokens": 45,
+            "outputTokens": 9,
+            "originalUsage": null,
+            "answer": "7 + 4 = 11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 1871.6,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "9ccf3edc-7919-460c-beb4-6da5ba324952",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "hit",
+            "cacheReason": null,
+            "providerCalls": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "originalUsage": {
+              "inputTokens": 45,
+              "outputTokens": 9,
+              "cachedInputTokens": 0,
+              "costUsd": null,
+              "requestId": "85c110bd-ff0a-4612-bf96-d4000d32b939"
+            },
+            "answer": "7 + 4 = 11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 15.78,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "03a3ff76-12db-42c5-bc75-aa3dfee0d572",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "hit",
+            "cacheReason": null,
+            "providerCalls": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "originalUsage": {
+              "inputTokens": 45,
+              "outputTokens": 9,
+              "cachedInputTokens": 0,
+              "costUsd": null,
+              "requestId": "85c110bd-ff0a-4612-bf96-d4000d32b939"
+            },
+            "answer": "7 + 4 = 11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 13.64,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "28461642-5650-49e7-aaed-e854eba788b8",
+            "scope": "B",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "bypass",
+            "cacheReason": "unverified-arithmetic",
+            "providerCalls": 1,
+            "inputTokens": 45,
+            "outputTokens": 2,
+            "originalUsage": null,
+            "answer": "9",
+            "partial": false,
+            "validation": {
+              "status": "incorrect",
+              "expected": "11",
+              "observed": "9"
+            },
+            "clientMs": 61.95,
+            "costUsd": null,
+            "billedUsd": null
+          }
+        ],
+        "scope": "Una resolución aritmética automática y cuatro peticiones Ollama explícitas (A, A, A, B). Ámbitos independientes en el mismo proceso. Se presentan todas las salidas observadas; la mezcla de aciertos y errores puede variar al repetir.",
+        "transportConfirmation": {
+          "source": "Variación del contador POST /api/generate en el registro GIN del daemon",
+          "observedGeneratePosts": 2,
+          "matchesApiProviderCalls": true
+        }
+      },
+      {
+        "version": 4,
+        "timestamp": "2026-11-25T02:55:30.560Z",
+        "completedAtUtc": "2026-11-25T02:55:30.807Z",
+        "provider": "ollama",
+        "model": "qwen2.5:0.5b",
+        "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "prompt": "Escribe solamente el resultado en cifras: 7 más 4.",
+        "deterministic": {
+          "path": "/api/ask",
+          "mode": "calculation",
+          "method": "arithmetic",
+          "answer": "7 + 4 = 11.",
+          "calculation": {
+            "type": "arithmetic",
+            "expression": "7 + 4",
+            "result": "11"
+          },
+          "providerCalls": 0,
+          "requestId": "811d1588-afd9-4f47-81a1-dbaed5786102",
+          "inputTokens": null,
+          "outputTokens": null,
+          "clientMs": 8.06
+        },
+        "summary": {
+          "requests": 4,
+          "generations": 2,
+          "hits": 2,
+          "misses": 1,
+          "bypasses": 1,
+          "wrongBypasses": 1,
+          "ambiguousBypasses": 0,
+          "scopeBGenerated": true
+        },
+        "rows": [
+          {
+            "requestId": "55905703-00a4-4edb-9e58-140ff6b9e95d",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "miss",
+            "cacheReason": null,
+            "providerCalls": 1,
+            "inputTokens": 45,
+            "outputTokens": 9,
+            "originalUsage": null,
+            "answer": "7 + 4 = 11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 163.68,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "f3d170fe-6a60-4064-b2b1-d4e9c7bd6347",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "hit",
+            "cacheReason": null,
+            "providerCalls": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "originalUsage": {
+              "inputTokens": 45,
+              "outputTokens": 9,
+              "cachedInputTokens": 0,
+              "costUsd": null,
+              "requestId": "55905703-00a4-4edb-9e58-140ff6b9e95d"
+            },
+            "answer": "7 + 4 = 11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 6.23,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "592f20e4-af59-4397-ae5c-68a1f277da01",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "hit",
+            "cacheReason": null,
+            "providerCalls": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "originalUsage": {
+              "inputTokens": 45,
+              "outputTokens": 9,
+              "cachedInputTokens": 0,
+              "costUsd": null,
+              "requestId": "55905703-00a4-4edb-9e58-140ff6b9e95d"
+            },
+            "answer": "7 + 4 = 11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 15.12,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "4540daf5-58b8-4579-aa66-4fb2ee977936",
+            "scope": "B",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "bypass",
+            "cacheReason": "unverified-arithmetic",
+            "providerCalls": 1,
+            "inputTokens": 45,
+            "outputTokens": 2,
+            "originalUsage": null,
+            "answer": "9",
+            "partial": false,
+            "validation": {
+              "status": "incorrect",
+              "expected": "11",
+              "observed": "9"
+            },
+            "clientMs": 51.4,
+            "costUsd": null,
+            "billedUsd": null
+          }
+        ],
+        "scope": "Una resolución aritmética automática y cuatro peticiones Ollama explícitas (A, A, A, B). Ámbitos independientes en el mismo proceso. Se presentan todas las salidas observadas; la mezcla de aciertos y errores puede variar al repetir.",
+        "transportConfirmation": {
+          "source": "Variación del contador POST /api/generate en el registro GIN del daemon",
+          "observedGeneratePosts": 2,
+          "matchesApiProviderCalls": true
+        }
+      },
+      {
+        "version": 4,
+        "timestamp": "2026-11-25T02:55:30.924Z",
+        "completedAtUtc": "2026-11-25T02:55:31.257Z",
+        "provider": "ollama",
+        "model": "qwen2.5:0.5b",
+        "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "prompt": "Escribe solamente el resultado en cifras: 7 más 4.",
+        "deterministic": {
+          "path": "/api/ask",
+          "mode": "calculation",
+          "method": "arithmetic",
+          "answer": "7 + 4 = 11.",
+          "calculation": {
+            "type": "arithmetic",
+            "expression": "7 + 4",
+            "result": "11"
+          },
+          "providerCalls": 0,
+          "requestId": "9f7961dc-20ee-4294-97a3-8215a128a760",
+          "inputTokens": null,
+          "outputTokens": null,
+          "clientMs": 5.78
+        },
+        "summary": {
+          "requests": 4,
+          "generations": 2,
+          "hits": 2,
+          "misses": 2,
+          "bypasses": 0,
+          "wrongBypasses": 0,
+          "ambiguousBypasses": 0,
+          "scopeBGenerated": true
+        },
+        "rows": [
+          {
+            "requestId": "fbb47685-13b5-43e7-971d-6dc6e06c677c",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "miss",
+            "cacheReason": null,
+            "providerCalls": 1,
+            "inputTokens": 45,
+            "outputTokens": 9,
+            "originalUsage": null,
+            "answer": "7 + 4 = 11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 159.07,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "bd7f53c7-9c5e-49d7-b06d-8e3326aba5b3",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "hit",
+            "cacheReason": null,
+            "providerCalls": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "originalUsage": {
+              "inputTokens": 45,
+              "outputTokens": 9,
+              "cachedInputTokens": 0,
+              "costUsd": null,
+              "requestId": "fbb47685-13b5-43e7-971d-6dc6e06c677c"
+            },
+            "answer": "7 + 4 = 11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 5.23,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "a136e9c6-abae-42ad-ab18-a543ed2e3ccc",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "hit",
+            "cacheReason": null,
+            "providerCalls": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "originalUsage": {
+              "inputTokens": 45,
+              "outputTokens": 9,
+              "cachedInputTokens": 0,
+              "costUsd": null,
+              "requestId": "fbb47685-13b5-43e7-971d-6dc6e06c677c"
+            },
+            "answer": "7 + 4 = 11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 8.37,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "c920bce7-6319-4461-a994-ccd370e1f388",
+            "scope": "B",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "miss",
+            "cacheReason": null,
+            "providerCalls": 1,
+            "inputTokens": 45,
+            "outputTokens": 9,
+            "originalUsage": null,
+            "answer": "7 + 4 = 11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 152.32,
+            "costUsd": null,
+            "billedUsd": null
+          }
+        ],
+        "scope": "Una resolución aritmética automática y cuatro peticiones Ollama explícitas (A, A, A, B). Ámbitos independientes en el mismo proceso. Se presentan todas las salidas observadas; la mezcla de aciertos y errores puede variar al repetir.",
+        "transportConfirmation": {
+          "source": "Variación del contador POST /api/generate en el registro GIN del daemon",
+          "observedGeneratePosts": 2,
+          "matchesApiProviderCalls": true
+        }
+      },
+      {
+        "version": 4,
+        "timestamp": "2026-11-25T02:55:31.336Z",
+        "completedAtUtc": "2026-11-25T02:55:31.548Z",
+        "provider": "ollama",
+        "model": "qwen2.5:0.5b",
+        "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "prompt": "Escribe solamente el resultado en cifras: 7 más 4.",
+        "deterministic": {
+          "path": "/api/ask",
+          "mode": "calculation",
+          "method": "arithmetic",
+          "answer": "7 + 4 = 11.",
+          "calculation": {
+            "type": "arithmetic",
+            "expression": "7 + 4",
+            "result": "11"
+          },
+          "providerCalls": 0,
+          "requestId": "a4185e55-61cb-476c-89c1-ef575156bd75",
+          "inputTokens": null,
+          "outputTokens": null,
+          "clientMs": 5.8
+        },
+        "summary": {
+          "requests": 4,
+          "generations": 3,
+          "hits": 1,
+          "misses": 2,
+          "bypasses": 1,
+          "wrongBypasses": 1,
+          "ambiguousBypasses": 0,
+          "scopeBGenerated": true
+        },
+        "rows": [
+          {
+            "requestId": "ad7a8108-0922-4f30-957e-95d3f40866b0",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "bypass",
+            "cacheReason": "unverified-arithmetic",
+            "providerCalls": 1,
+            "inputTokens": 45,
+            "outputTokens": 2,
+            "originalUsage": null,
+            "answer": "9",
+            "partial": false,
+            "validation": {
+              "status": "incorrect",
+              "expected": "11",
+              "observed": "9"
+            },
+            "clientMs": 57.01,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "d0240be1-0100-43f5-bbde-7669381f95d0",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "miss",
+            "cacheReason": null,
+            "providerCalls": 1,
+            "inputTokens": 45,
+            "outputTokens": 3,
+            "originalUsage": null,
+            "answer": "11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 85.9,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "c118b760-c6a7-4ff2-90cd-90399fff504d",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "hit",
+            "cacheReason": null,
+            "providerCalls": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "originalUsage": {
+              "inputTokens": 45,
+              "outputTokens": 3,
+              "cachedInputTokens": 0,
+              "costUsd": null,
+              "requestId": "d0240be1-0100-43f5-bbde-7669381f95d0"
+            },
+            "answer": "11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 7,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "6f1dc840-e9d9-4a9a-a5f2-1c7bd3bb196b",
+            "scope": "B",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "miss",
+            "cacheReason": null,
+            "providerCalls": 1,
+            "inputTokens": 45,
+            "outputTokens": 3,
+            "originalUsage": null,
+            "answer": "11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 53.5,
+            "costUsd": null,
+            "billedUsd": null
+          }
+        ],
+        "scope": "Una resolución aritmética automática y cuatro peticiones Ollama explícitas (A, A, A, B). Ámbitos independientes en el mismo proceso. Se presentan todas las salidas observadas; la mezcla de aciertos y errores puede variar al repetir.",
+        "transportConfirmation": {
+          "source": "Variación del contador POST /api/generate en el registro GIN del daemon",
+          "observedGeneratePosts": 3,
+          "matchesApiProviderCalls": true
+        }
+      },
+      {
+        "version": 4,
+        "timestamp": "2026-11-25T02:55:31.676Z",
+        "completedAtUtc": "2026-11-25T02:55:31.895Z",
+        "provider": "ollama",
+        "model": "qwen2.5:0.5b",
+        "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "prompt": "Escribe solamente el resultado en cifras: 7 más 4.",
+        "deterministic": {
+          "path": "/api/ask",
+          "mode": "calculation",
+          "method": "arithmetic",
+          "answer": "7 + 4 = 11.",
+          "calculation": {
+            "type": "arithmetic",
+            "expression": "7 + 4",
+            "result": "11"
+          },
+          "providerCalls": 0,
+          "requestId": "dd419e09-3b9b-4b7e-8f92-391d3bd31bc1",
+          "inputTokens": null,
+          "outputTokens": null,
+          "clientMs": 5.72
+        },
+        "summary": {
+          "requests": 4,
+          "generations": 2,
+          "hits": 2,
+          "misses": 2,
+          "bypasses": 0,
+          "wrongBypasses": 0,
+          "ambiguousBypasses": 0,
+          "scopeBGenerated": true
+        },
+        "rows": [
+          {
+            "requestId": "eecf43ca-6710-4c97-8b5c-0ce1a6242dff",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "miss",
+            "cacheReason": null,
+            "providerCalls": 1,
+            "inputTokens": 45,
+            "outputTokens": 3,
+            "originalUsage": null,
+            "answer": "11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 65.43,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "b0c68e85-e62b-46f8-aa87-b4837a9ceb53",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "hit",
+            "cacheReason": null,
+            "providerCalls": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "originalUsage": {
+              "inputTokens": 45,
+              "outputTokens": 3,
+              "cachedInputTokens": 0,
+              "costUsd": null,
+              "requestId": "eecf43ca-6710-4c97-8b5c-0ce1a6242dff"
+            },
+            "answer": "11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 5.62,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "89490295-eda8-4d2f-910e-8c62bc2028fa",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "hit",
+            "cacheReason": null,
+            "providerCalls": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "originalUsage": {
+              "inputTokens": 45,
+              "outputTokens": 3,
+              "cachedInputTokens": 0,
+              "costUsd": null,
+              "requestId": "eecf43ca-6710-4c97-8b5c-0ce1a6242dff"
+            },
+            "answer": "11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 6.78,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "a0d667aa-1986-418c-8ffc-6501b3d7167e",
+            "scope": "B",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "miss",
+            "cacheReason": null,
+            "providerCalls": 1,
+            "inputTokens": 45,
+            "outputTokens": 9,
+            "originalUsage": null,
+            "answer": "7 + 4 = 11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 133.12,
+            "costUsd": null,
+            "billedUsd": null
+          }
+        ],
+        "scope": "Una resolución aritmética automática y cuatro peticiones Ollama explícitas (A, A, A, B). Ámbitos independientes en el mismo proceso. Se presentan todas las salidas observadas; la mezcla de aciertos y errores puede variar al repetir.",
+        "transportConfirmation": {
+          "source": "Variación del contador POST /api/generate en el registro GIN del daemon",
+          "observedGeneratePosts": 2,
+          "matchesApiProviderCalls": true
+        }
+      },
+      {
+        "version": 4,
+        "timestamp": "2026-11-25T02:55:32.031Z",
+        "completedAtUtc": "2026-11-25T02:55:32.254Z",
+        "provider": "ollama",
+        "model": "qwen2.5:0.5b",
+        "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "prompt": "Escribe solamente el resultado en cifras: 7 más 4.",
+        "deterministic": {
+          "path": "/api/ask",
+          "mode": "calculation",
+          "method": "arithmetic",
+          "answer": "7 + 4 = 11.",
+          "calculation": {
+            "type": "arithmetic",
+            "expression": "7 + 4",
+            "result": "11"
+          },
+          "providerCalls": 0,
+          "requestId": "baba9c34-2169-4f82-ace3-f214dcef62b2",
+          "inputTokens": null,
+          "outputTokens": null,
+          "clientMs": 4.61
+        },
+        "summary": {
+          "requests": 4,
+          "generations": 4,
+          "hits": 0,
+          "misses": 1,
+          "bypasses": 3,
+          "wrongBypasses": 3,
+          "ambiguousBypasses": 0,
+          "scopeBGenerated": true
+        },
+        "rows": [
+          {
+            "requestId": "bcd6406a-6993-497b-b522-54c44f0cb09b",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "bypass",
+            "cacheReason": "unverified-arithmetic",
+            "providerCalls": 1,
+            "inputTokens": 45,
+            "outputTokens": 2,
+            "originalUsage": null,
+            "answer": "8",
+            "partial": false,
+            "validation": {
+              "status": "incorrect",
+              "expected": "11",
+              "observed": "8"
+            },
+            "clientMs": 51.48,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "8e6a381e-71ef-42d3-9cbe-ab744c712ed3",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "bypass",
+            "cacheReason": "unverified-arithmetic",
+            "providerCalls": 1,
+            "inputTokens": 45,
+            "outputTokens": 2,
+            "originalUsage": null,
+            "answer": "9",
+            "partial": false,
+            "validation": {
+              "status": "incorrect",
+              "expected": "11",
+              "observed": "9"
+            },
+            "clientMs": 40.94,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "44593805-ac2f-4b46-a20b-ff1d68570ed3",
+            "scope": "A",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "miss",
+            "cacheReason": null,
+            "providerCalls": 1,
+            "inputTokens": 45,
+            "outputTokens": 3,
+            "originalUsage": null,
+            "answer": "11",
+            "partial": false,
+            "validation": {
+              "status": "confirmed",
+              "expected": "11",
+              "observed": "11"
+            },
+            "clientMs": 56.47,
+            "costUsd": null,
+            "billedUsd": null
+          },
+          {
+            "requestId": "ef48c1dd-89be-4be0-8c65-eccc3191a80c",
+            "scope": "B",
+            "mode": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "cacheStatus": "bypass",
+            "cacheReason": "unverified-arithmetic",
+            "providerCalls": 1,
+            "inputTokens": 45,
+            "outputTokens": 4,
+            "originalUsage": null,
+            "answer": "9.0",
+            "partial": false,
+            "validation": {
+              "status": "incorrect",
+              "expected": "11",
+              "observed": "9"
+            },
+            "clientMs": 67.38,
+            "costUsd": null,
+            "billedUsd": null
+          }
+        ],
+        "scope": "Una resolución aritmética automática y cuatro peticiones Ollama explícitas (A, A, A, B). Ámbitos independientes en el mismo proceso. Se presentan todas las salidas observadas; la mezcla de aciertos y errores puede variar al repetir.",
+        "transportConfirmation": {
+          "source": "Variación del contador POST /api/generate en el registro GIN del daemon",
+          "observedGeneratePosts": 4,
+          "matchesApiProviderCalls": true
+        }
+      }
+    ],
+    "totalsIncludingPrimary": {
+      "requests": 28,
+      "generations": 17,
+      "hits": 11,
+      "misses": 11,
+      "bypasses": 6,
+      "wrongBypasses": 6,
+      "ambiguousBypasses": 0
+    }
+  }
+}

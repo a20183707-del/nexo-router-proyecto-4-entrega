@@ -1,0 +1,38 @@
+{
+  "registeredAtUtc": "2026-11-25T03:02:13.029Z",
+  "fixture": "scripts/fixtures/policy-v4-cases.mjs",
+  "fixtureSha256": "170e23ac3193512ffb06865dd2b4c359a8b759485589583b40c41ea3f97f936e",
+  "caseCount": 12,
+  "controlCount": 27,
+  "priorExposure": "Corpus usado anteriormente para comparar clasificadores. Este estudio compara estrategias en el mismo banco conocido.",
+  "arms": {
+    "adaptive": {
+      "classifier": "balanced",
+      "strategy": "adaptive"
+    },
+    "premium": {
+      "classifier": "balanced",
+      "strategy": "premium"
+    }
+  },
+  "order": "Índices desde cero. Pares adaptive/premium, impares premium/adaptive. Un modelo descargado de la memoria antes de cada solicitud.",
+  "inference": {
+    "seed": 20261124,
+    "temperature": 0,
+    "num_predict": 96,
+    "num_ctx": 1024,
+    "cache": false,
+    "concurrency": 1,
+    "responseReplays": false
+  },
+  "rates": "infra/catalogo-vertex-global.json",
+  "measures": [
+    "Precisión de ruta sobre todos los casos.",
+    "Controles de contenido y ROUGE-L F1 sobre las respuestas.",
+    "Latencia extremo a extremo por tipo y media por política.",
+    "Rendimiento secuencial efectivo de un brazo = éxitos / suma de tiempos de solicitudes (s). Rendimiento total de protocolo = éxitos / duración completa (s).",
+    "Ahorro porcentual = 100 × (costo premium − costo adaptativo) / costo premium.",
+    "Eficiencia RES sobre 100 = media armónica de precisión porcentual y max(ahorro porcentual contra premium, 0). Cero si alguno de los dos es cero.",
+    "Costo por mil = suma del costo hipotético con tokens Ollama × 1000 / respuestas. Requiere todos los pares para comparar."
+  ]
+}

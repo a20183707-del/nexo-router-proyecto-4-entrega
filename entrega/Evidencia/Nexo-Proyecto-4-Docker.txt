@@ -1,0 +1,1362 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  10.07MB
+Step 1/15 : FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS build
+ ---> 8049382e2048
+Step 2/15 : WORKDIR /app
+ ---> Using cache
+ ---> d94b675e704f
+Step 3/15 : COPY . .
+ ---> c8b99c6465fd
+Step 4/15 : RUN node scripts/build.mjs && node --test tests/*.test.mjs
+ ---> Running in bf7c54fef6b5
+Worker y ZIP generados con 214 archivos del proyecto (ZIP 5472810 bytes).
+TAP version 13
+# Subtest: el modo por defecto y --plan nunca consultan la red
+ok 1 - el modo por defecto y --plan nunca consultan la red
+  ---
+  duration_ms: 2.243519
+  type: 'test'
+  ...
+# Subtest: presupuesto, credencial, destino y opciones inválidos se rechazan antes de la red
+ok 2 - presupuesto, credencial, destino y opciones inválidos se rechazan antes de la red
+  ---
+  duration_ms: 1.997699
+  type: 'test'
+  ...
+# Subtest: un servicio de demostración, tres IDs repetidos o un tope incompatible impiden cualquier inferencia
+ok 3 - un servicio de demostración, tres IDs repetidos o un tope incompatible impiden cualquier inferencia
+  ---
+  duration_ms: 52.37909
+  type: 'test'
+  ...
+# Subtest: usa dos respuestas efectivas por caso con tokens distintos y calcula los cinco indicadores
+ok 4 - usa dos respuestas efectivas por caso con tokens distintos y calcula los cinco indicadores
+  ---
+  duration_ms: 35.138988
+  type: 'test'
+  ...
+# Subtest: las respuestas demo, proveedor falso o consumos incoherentes invalidan la ronda y detienen el gasto
+ok 5 - las respuestas demo, proveedor falso o consumos incoherentes invalidan la ronda y detienen el gasto
+  ---
+  duration_ms: 46.71828
+  type: 'test'
+  ...
+# Subtest: el informe conserva un error de enrutamiento real sin redefinir la etiqueta objetivo
+ok 6 - el informe conserva un error de enrutamiento real sin redefinir la etiqueta objetivo
+  ---
+  duration_ms: 8.058501
+  type: 'test'
+  ...
+# Subtest: automático calcula 7+4 sin inferencia y registra el método
+ok 7 - automático calcula 7+4 sin inferencia y registra el método
+  ---
+  duration_ms: 216.631315
+  type: 'test'
+  ...
+# Subtest: una salida equivocada o ambigua no se reutiliza; la primera salida correcta sí se puede recuperar
+ok 8 - una salida equivocada o ambigua no se reutiliza; la primera salida correcta sí se puede recuperar
+  ---
+  duration_ms: 34.789186
+  type: 'test'
+  ...
+# Subtest: la clasificación AWS elige las tres rutas sin generar y el modo en vivo llama solo al modelo elegido
+ok 9 - la clasificación AWS elige las tres rutas sin generar y el modo en vivo llama solo al modelo elegido
+  ---
+  duration_ms: 151.839581
+  type: 'test'
+  ...
+# Subtest: status is read-only, omits credentials and disables live until catalog and identity are available
+ok 10 - status is read-only, omits credentials and disables live until catalog and identity are available
+  ---
+  duration_ms: 2.973288
+  type: 'test'
+  ...
+# Subtest: catalog rejects duplicate models, bad identifiers and inverted tariffs
+ok 11 - catalog rejects duplicate models, bad identifiers and inverted tariffs
+  ---
+  duration_ms: 1.880261
+  type: 'test'
+  ...
+# Subtest: demonstration is explicit, defaults to free local routing even when credentials exist and logs no prompt
+ok 12 - demonstration is explicit, defaults to free local routing even when credentials exist and logs no prompt
+  ---
+  duration_ms: 2.807798
+  type: 'test'
+  ...
+# Subtest: JSON, payload size, prompt, strategy, classifier, thresholds and methods are validated
+ok 13 - JSON, payload size, prompt, strategy, classifier, thresholds and methods are validated
+  ---
+  duration_ms: 10.615588
+  type: 'test'
+  ...
+# Subtest: requesting live without configured provider yields 503 without simulated answers
+ok 14 - requesting live without configured provider yields 503 without simulated answers
+  ---
+  duration_ms: 1.180679
+  type: 'test'
+  ...
+# Subtest: Gemini adapter counts before generation, caps output, accounts for reasoning and excludes thoughts and credential from response
+ok 15 - Gemini adapter counts before generation, caps output, accounts for reasoning and excludes thoughts and credential from response
+  ---
+  duration_ms: 3.523478
+  type: 'test'
+  ...
+# Subtest: Vertex adapter uses service identity, the requested location and provider-reported total fallback
+ok 16 - Vertex adapter uses service identity, the requested location and provider-reported total fallback
+  ---
+  duration_ms: 1.974222
+  type: 'test'
+  ...
+# Subtest: fee cap is checked before inference, provider errors are sanitized and empty/missing-usage answers are reported
+ok 17 - fee cap is checked before inference, provider errors are sanitized and empty/missing-usage answers are reported
+  ---
+  duration_ms: 4.68024
+  type: 'test'
+  ...
+# (node:21) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Cloud Run HTTP adapter serves GET and POST through one worker, passing its environment
+ok 18 - Cloud Run HTTP adapter serves GET and POST through one worker, passing its environment
+  ---
+  duration_ms: 79.823766
+  type: 'test'
+  ...
+# Subtest: provider call is aborted at the overall deadline without falling back to an invented answer
+ok 19 - provider call is aborted at the overall deadline without falling back to an invented answer
+  ---
+  duration_ms: 5.500737
+  type: 'test'
+  ...
+# Subtest: el selector compara techos de costo entre modelos elegibles y respeta una estrategia fija
+ok 20 - el selector compara techos de costo entre modelos elegibles y respeta una estrategia fija
+  ---
+  duration_ms: 3.881819
+  type: 'test'
+  ...
+# Subtest: la API automática deriva al dispositivo cuando Ollama sólo tiene otro nivel instalado
+ok 21 - la API automática deriva al dispositivo cuando Ollama sólo tiene otro nivel instalado
+  ---
+  duration_ms: 4.268345
+  type: 'test'
+  ...
+# Subtest: un lote puede reducir el tope por solicitud sin ampliar el tope del servicio
+ok 22 - un lote puede reducir el tope por solicitud sin ampliar el tope del servicio
+  ---
+  duration_ms: 14.795877
+  type: 'test'
+  ...
+# Subtest: el caso de reutilización de V3 se resuelve y distingue nueve de once
+ok 23 - el caso de reutilización de V3 se resuelve y distingue nueve de once
+  ---
+  duration_ms: 16.897075
+  type: 'test'
+  ...
+# Subtest: opera con signos, prioridades, paréntesis y decimales racionales exactos
+ok 24 - opera con signos, prioridades, paréntesis y decimales racionales exactos
+  ---
+  duration_ms: 16.55717
+  type: 'test'
+  ...
+# Subtest: se abstiene por fechas, intervalos, unidades, sistemas e instrucciones adicionales
+ok 25 - se abstiene por fechas, intervalos, unidades, sistemas e instrucciones adicionales
+  ---
+  duration_ms: 0.946257
+  type: 'test'
+  ...
+# Subtest: las operaciones reconocidas con división por cero o fuera de límites tienen diagnóstico
+ok 26 - las operaciones reconocidas con división por cero o fuera de límites tienen diagnóstico
+  ---
+  duration_ms: 0.674189
+  type: 'test'
+  ...
+# Subtest: solo acepta resultados numéricos inequívocos de la misma operación
+ok 27 - solo acepta resultados numéricos inequívocos de la misma operación
+  ---
+  duration_ms: 1.52109
+  type: 'test'
+  ...
+# Subtest: sumas y productos enteros de ambos signos conservan la identidad al validar el resultado
+ok 28 - sumas y productos enteros de ambos signos conservan la identidad al validar el resultado
+  ---
+  duration_ms: 62.895178
+  type: 'test'
+  ...
+# Subtest: Entregables entrega el Markdown canónico y el gráfico conserva todos sus nodos y flechas
+ok 29 - Entregables entrega el Markdown canónico y el gráfico conserva todos sus nodos y flechas
+  ---
+  duration_ms: 125.431914
+  type: 'test'
+  ...
+# Subtest: un nodo o una referencia no declarados no producen un gráfico parcial
+ok 30 - un nodo o una referencia no declarados no producen un gráfico parcial
+  ---
+  duration_ms: 0.829846
+  type: 'test'
+  ...
+# Subtest: Una acción negada o citada no convierte una búsqueda factual en trabajo generativo o analítico
+ok 31 - Una acción negada o citada no convierte una búsqueda factual en trabajo generativo o analítico
+  ---
+  duration_ms: 137.57033
+  type: 'test'
+  ...
+# Subtest: Distingue un formato de entrega de una decisión con restricciones y preserva ajustes del usuario
+ok 32 - Distingue un formato de entrega de una decisión con restricciones y preserva ajustes del usuario
+  ---
+  duration_ms: 4.788499
+  type: 'test'
+  ...
+# Subtest: La evidencia y el nivel publicado reproducen la minimización de pérdida esperada
+ok 33 - La evidencia y el nivel publicado reproducen la minimización de pérdida esperada
+  ---
+  duration_ms: 3.40873
+  type: 'test'
+  ...
+# Subtest: El menú de políticas V4 conserva resultados deterministas de las tres políticas V3
+ok 34 - El menú de políticas V4 conserva resultados deterministas de las tres políticas V3
+  ---
+  duration_ms: 6.454283
+  type: 'test'
+  ...
+# Subtest: Las huellas del clasificador corresponden a la versión congelada para la prueba ciega
+ok 35 - Las huellas del clasificador corresponden a la versión congelada para la prueba ciega
+  ---
+  duration_ms: 32.942339
+  type: 'test'
+  ...
+# Subtest: lee plantilla como archivo UTF-8 descargado; los dos delimitadores reimportan las tres etiquetas
+ok 36 - lee plantilla como archivo UTF-8 descargado; los dos delimitadores reimportan las tres etiquetas
+  ---
+  duration_ms: 151.625293
+  type: 'test'
+  ...
+# Subtest: interpreta BOM, encabezados reordenados, comillas dobles, separadores internos y consulta multilínea
+ok 37 - interpreta BOM, encabezados reordenados, comillas dobles, separadores internos y consulta multilínea
+  ---
+  duration_ms: 0.861683
+  type: 'test'
+  ...
+# Subtest: rechaza duplicados, cabeceras inválidas, exceso de capacidad y citas incompletas con líneas físicas
+ok 38 - rechaza duplicados, cabeceras inválidas, exceso de capacidad y citas incompletas con líneas físicas
+  ---
+  duration_ms: 3.982509
+  type: 'test'
+  ...
+# Subtest: las dos políticas clasifican offline y el acierto usa solo etiquetas explícitas
+ok 39 - las dos políticas clasifican offline y el acierto usa solo etiquetas explícitas
+  ---
+  duration_ms: 7.870559
+  type: 'test'
+  ...
+# Subtest: pares incompletos o con costo desconocido no sesgan ahorro y USD/1000; distingue truncados/etiquetas/referencias
+ok 40 - pares incompletos o con costo desconocido no sesgan ahorro y USD/1000; distingue truncados/etiquetas/referencias
+  ---
+  duration_ms: 4.859129
+  type: 'test'
+  ...
+# Subtest: los valores de exportación CSV neutralizan fórmulas y mantienen texto original en el JSON
+ok 41 - los valores de exportación CSV neutralizan fórmulas y mantienen texto original en el JSON
+  ---
+  duration_ms: 1.364913
+  type: 'test'
+  ...
+# Subtest: recalcula el ejemplo Ollama medido y permite reabrir la exportación revisada
+ok 42 - recalcula el ejemplo Ollama medido y permite reabrir la exportación revisada
+  ---
+  duration_ms: 34.547925
+  type: 'test'
+  ...
+# Subtest: ignora resúmenes, autenticación, aciertos y calidad declarados sin alterar la entrada
+ok 43 - ignora resúmenes, autenticación, aciertos y calidad declarados sin alterar la entrada
+  ---
+  duration_ms: 11.46111
+  type: 'test'
+  ...
+# Subtest: valida modalidad gestionada, tarifa de tokens cacheados y reservas
+ok 44 - valida modalidad gestionada, tarifa de tokens cacheados y reservas
+  ---
+  duration_ms: 24.578211
+  type: 'test'
+  ...
+# Subtest: retiene generación parcial y excluye el par interrumpido de la comparación
+ok 45 - retiene generación parcial y excluye el par interrumpido de la comparación
+  ---
+  duration_ms: 2.661517
+  type: 'test'
+  ...
+# Subtest: Ollama sin catálogo conserva las respuestas y deja el ahorro sin valor
+ok 46 - Ollama sin catálogo conserva las respuestas y deja el ahorro sin valor
+  ---
+  duration_ms: 2.02619
+  type: 'test'
+  ...
+# Subtest: rechaza formas incompatibles, pares repetidos, telemetría imposible y facturación no soportada
+ok 47 - rechaza formas incompatibles, pares repetidos, telemetría imposible y facturación no soportada
+  ---
+  duration_ms: 22.966725
+  type: 'test'
+  ...
+# Subtest: rechaza CSV, JSON ambiguo, tamaño excesivo UTF-8 y trabajo léxico desproporcionado
+ok 48 - rechaza CSV, JSON ambiguo, tamaño excesivo UTF-8 y trabajo léxico desproporcionado
+  ---
+  duration_ms: 46.465119
+  type: 'test'
+  ...
+# Subtest: Los brazos alternan, las referencias son opcionales y se comprueban uso y costo del modelo local
+ok 49 - Los brazos alternan, las referencias son opcionales y se comprueban uso y costo del modelo local
+  ---
+  duration_ms: 83.139501
+  type: 'test'
+  ...
+# Subtest: El tope se divide sin redondear al alza, pide confirmación y verifica el comprobante live
+ok 50 - El tope se divide sin redondear al alza, pide confirmación y verifica el comprobante live
+  ---
+  duration_ms: 6.820468
+  type: 'test'
+  ...
+# Subtest: Cancelación y clic repetido conservan la respuesta y la reserva por solicitud ya enviada
+ok 51 - Cancelación y clic repetido conservan la respuesta y la reserva por solicitud ya enviada
+  ---
+  duration_ms: 4.948727
+  type: 'test'
+  ...
+# Subtest: La caducidad y los comprobantes incoherentes bloquean nuevos envíos sin imputar un cobro
+ok 52 - La caducidad y los comprobantes incoherentes bloquean nuevos envíos sin imputar un cobro
+  ---
+  duration_ms: 17.192532
+  type: 'test'
+  ...
+# Subtest: Se rechazan duplicados, informes de costo inconsistentes y falta de catálogo no crea costos ficticios
+ok 53 - Se rechazan duplicados, informes de costo inconsistentes y falta de catálogo no crea costos ficticios
+  ---
+  duration_ms: 5.304127
+  type: 'test'
+  ...
+# Subtest: Una generación live sin comprobante detiene el lote, mientras un rechazo previo al modelo permite el siguiente despacho
+ok 54 - Una generación live sin comprobante detiene el lote, mientras un rechazo previo al modelo permite el siguiente despacho
+  ---
+  duration_ms: 3.873952
+  type: 'test'
+  ...
+# Subtest: Otro plan no puede solaparse y un ID del proveedor repetido no valida la segunda generación
+ok 55 - Otro plan no puede solaparse y un ID del proveedor repetido no valida la segunda generación
+  ---
+  duration_ms: 5.847703
+  type: 'test'
+  ...
+# Subtest: el lote estático conserva texto y etiqueta al pasar al dispositivo, clasifica, importa y descarga
+ok 56 - el lote estático conserva texto y etiqueta al pasar al dispositivo, clasifica, importa y descarga
+  ---
+  duration_ms: 330.795397
+  type: 'test'
+  ...
+# Subtest: recorrido optativo con el DOM de la interfaz y un servidor real Ollama
+ok 57 - recorrido optativo con el DOM de la interfaz y un servidor real Ollama # SKIP
+  ---
+  duration_ms: 0.548226
+  type: 'test'
+  ...
+# Subtest: el corpus conserva etiquetas manuales equilibradas y referencias limitadas
+ok 58 - el corpus conserva etiquetas manuales equilibradas y referencias limitadas
+  ---
+  duration_ms: 1.882819
+  type: 'test'
+  ...
+# Subtest: ROUGE-L usa orden y normaliza mayúsculas y signos
+ok 59 - ROUGE-L usa orden y normaliza mayúsculas y signos
+  ---
+  duration_ms: 1.4325
+  type: 'test'
+  ...
+# Subtest: mismos casos, costos por clase, indicadores y CSV verificables
+ok 60 - mismos casos, costos por clase, indicadores y CSV verificables
+  ---
+  duration_ms: 86.515661
+  type: 'test'
+  ...
+# Subtest: rechaza repeticiones inválidas
+ok 61 - rechaza repeticiones inválidas
+  ---
+  duration_ms: 1.455795
+  type: 'test'
+  ...
+# Subtest: WebGPU precisa contexto seguro, adaptador y precisión fp16
+ok 62 - WebGPU precisa contexto seguro, adaptador y precisión fp16
+  ---
+  duration_ms: 3.363287
+  type: 'test'
+  ...
+# Subtest: se carga únicamente con confirmación y genera con el modelo autorizado
+ok 63 - se carga únicamente con confirmación y genera con el modelo autorizado
+  ---
+  duration_ms: 12.433668
+  type: 'test'
+  ...
+# Subtest: reporta fallo de descarga y no simula una respuesta
+ok 64 - reporta fallo de descarga y no simula una respuesta
+  ---
+  duration_ms: 1.085336
+  type: 'test'
+  ...
+# Subtest: fallo en generación o conteos ausentes preservan evidencia real
+ok 65 - fallo en generación o conteos ausentes preservan evidencia real
+  ---
+  duration_ms: 1.262433
+  type: 'test'
+  ...
+# Subtest: GPU conserva íntegra una consulta recibida de CPU e impide ejecutarla hasta acortarla
+ok 66 - GPU conserva íntegra una consulta recibida de CPU e impide ejecutarla hasta acortarla
+  ---
+  duration_ms: 14.229308
+  type: 'test'
+  ...
+# Subtest: El protocolo admite una respuesta incorrecta, una confirmada, su hit y un bypass ambiguo de otra sesión
+ok 67 - El protocolo admite una respuesta incorrecta, una confirmada, su hit y un bypass ambiguo de otra sesión
+  ---
+  duration_ms: 9.932616
+  type: 'test'
+  ...
+# Subtest: El plan mantiene la ayuda histórica sin acceso de red
+ok 68 - El plan mantiene la ayuda histórica sin acceso de red
+  ---
+  duration_ms: 93.050614
+  type: 'test'
+  ...
+# Subtest: dos archivos del contrato de aceptación permiten recalcular costos y latencias sin confiar en su resumen
+ok 69 - dos archivos del contrato de aceptación permiten recalcular costos y latencias sin confiar en su resumen
+  ---
+  duration_ms: 87.659027
+  type: 'test'
+  ...
+# Subtest: el visor rechaza métricas adulteradas, trazas repetidas e incompletas y niveles incompatibles
+ok 70 - el visor rechaza métricas adulteradas, trazas repetidas e incompletas y niveles incompatibles
+  ---
+  duration_ms: 11.297182
+  type: 'test'
+  ...
+# Subtest: el servicio resuelve los dos defectos de V2 y reconoce cuándo necesita un modelo
+ok 71 - el servicio resuelve los dos defectos de V2 y reconoce cuándo necesita un modelo
+  ---
+  duration_ms: 209.416963
+  type: 'test'
+  ...
+# Subtest: la caché de sesión ahorra una generación sin duplicar uso; scopes distintos ejecutan por separado
+ok 72 - la caché de sesión ahorra una generación sin duplicar uso; scopes distintos ejecutan por separado
+  ---
+  duration_ms: 34.353252
+  type: 'test'
+  ...
+# Subtest: caducidad, límite por instancia y respuestas parciales de la caché privada
+ok 73 - caducidad, límite por instancia y respuestas parciales de la caché privada
+  ---
+  duration_ms: 0.561258
+  type: 'test'
+  ...
+# Subtest: CPU usa tres pesos q4 fijados por revisión y selección manual o adaptativa
+ok 74 - CPU usa tres pesos q4 fijados por revisión y selección manual o adaptativa
+  ---
+  duration_ms: 13.828237
+  type: 'test'
+  ...
+# Subtest: CPU usa el tokenizer de chat, la salida generada y las opciones reales de WebAssembly
+ok 75 - CPU usa el tokenizer de chat, la salida generada y las opciones reales de WebAssembly
+  ---
+  duration_ms: 3.73037
+  type: 'test'
+  ...
+# Subtest: CPU reutiliza pesos y libera el modelo anterior al pasar a otro nivel
+ok 76 - CPU reutiliza pesos y libera el modelo anterior al pasar a otro nivel
+  ---
+  duration_ms: 0.692708
+  type: 'test'
+  ...
+# Subtest: CPU detiene entradas demasiado largas y explica fallos de memoria o red
+ok 77 - CPU detiene entradas demasiado largas y explica fallos de memoria o red
+  ---
+  duration_ms: 1.475775
+  type: 'test'
+  ...
+# Subtest: CPU requiere un clic, permite cancelar y descarta notificaciones tardías tras liberar la sesión
+ok 78 - CPU requiere un clic, permite cancelar y descarta notificaciones tardías tras liberar la sesión
+  ---
+  duration_ms: 9.932968
+  type: 'test'
+  ...
+# {"severity":"INFO","event":"route","timestamp":"2026-12-05T23:19:56.211Z","requestId":"936b6cf1-a9d2-4fdf-b098-828b59a04136","mode":"demo","tier":"economy","classifier":"rules","model":"Gemini 2.5 Flash-Lite","provider":"demo","queryType":"simple","latencyMs":14.04,"inputTokens":8,"outputTokens":66,"costUsd":0.000027200000000000004,"baselineUsd":0.00067,"costBasis":"simulation","billedUsd":null,"cacheStatus":"off","providerCalls":0}
+# Subtest: la página publicada carga sus módulos y hojas de estilo con el tipo correcto
+ok 79 - la página publicada carga sus módulos y hojas de estilo con el tipo correcto
+  ---
+  duration_ms: 125.226534
+  type: 'test'
+  ...
+# Subtest: los enlaces de evidencia ofrecen archivos descargables y coherentes con el ZIP
+ok 80 - los enlaces de evidencia ofrecen archivos descargables y coherentes con el ZIP
+  ---
+  duration_ms: 487.160005
+  type: 'test'
+  ...
+# Subtest: el Worker compilado despacha la API y distingue errores de método y rutas
+ok 81 - el Worker compilado despacha la API y distingue errores de método y rutas
+  ---
+  duration_ms: 19.00893
+  type: 'test'
+  ...
+# Subtest: opciones de handoff conservan clasificador, límites y cambios manuales
+ok 82 - opciones de handoff conservan clasificador, límites y cambios manuales
+  ---
+  duration_ms: 95.655211
+  type: 'test'
+  ...
+# Subtest: CPU mantiene premium fijo y devuelve una sola entrada al historial con tokens medidos
+ok 83 - CPU mantiene premium fijo y devuelve una sola entrada al historial con tokens medidos
+  ---
+  duration_ms: 10.669507
+  type: 'test'
+  ...
+# Subtest: GPU conserva premium fijo, registra el modelo real una sola vez y admite un cambio manual
+ok 84 - GPU conserva premium fijo, registra el modelo real una sola vez y admite un cambio manual
+  ---
+  duration_ms: 31.229031
+  type: 'test'
+  ...
+# Subtest: semántico: configuración, estimación previa y tarifa de embeddings obligatoria
+ok 85 - semántico: configuración, estimación previa y tarifa de embeddings obligatoria
+  ---
+  duration_ms: 4.094361
+  type: 'test'
+  ...
+# Subtest: semántico: 33 llamadas con vectores controlados, una por prototipo, evaluación y costos separados
+ok 86 - semántico: 33 llamadas con vectores controlados, una por prototipo, evaluación y costos separados
+  ---
+  duration_ms: 2.435475
+  type: 'test'
+  ...
+# Subtest: semántico: coseno con escalas distintas, empates y entradas inválidas
+ok 87 - semántico: coseno con escalas distintas, empates y entradas inválidas
+  ---
+  duration_ms: 0.320165
+  type: 'test'
+  ...
+# Subtest: semántico: Vertex usa un texto por petición, CLASSIFICATION y estadísticas verificadas
+ok 88 - semántico: Vertex usa un texto por petición, CLASSIFICATION y estadísticas verificadas
+  ---
+  duration_ms: 68.112188
+  type: 'test'
+  ...
+# Subtest: semántico: los fallos detienen cargos adicionales y reportan el consumo que ya se conoce
+ok 89 - semántico: los fallos detienen cargos adicionales y reportan el consumo que ya se conoce
+  ---
+  duration_ms: 1.599056
+  type: 'test'
+  ...
+# Subtest: Enruta: ¿Qué es la latencia en una red?
+ok 90 - Enruta: ¿Qué es la latencia en una red?
+  ---
+  duration_ms: 19.514066
+  type: 'test'
+  ...
+# Subtest: Enruta: Define jitter.
+ok 91 - Enruta: Define jitter.
+  ---
+  duration_ms: 1.502016
+  type: 'test'
+  ...
+# Subtest: Enruta: ¿Qué significa DNS?
+ok 92 - Enruta: ¿Qué significa DNS?
+  ---
+  duration_ms: 0.959482
+  type: 'test'
+  ...
+# Subtest: Enruta: What is a VLAN?
+ok 93 - Enruta: What is a VLAN?
+  ---
+  duration_ms: 1.098593
+  type: 'test'
+  ...
+# Subtest: Enruta: ¿Qué es la arquitectura de una red?
+ok 94 - Enruta: ¿Qué es la arquitectura de una red?
+  ---
+  duration_ms: 0.654148
+  type: 'test'
+  ...
+# Subtest: Enruta: Redacta un aviso de mantenimiento de la red para los usuarios.
+ok 95 - Enruta: Redacta un aviso de mantenimiento de la red para los usuarios.
+  ---
+  duration_ms: 0.345283
+  type: 'test'
+  ...
+# Subtest: Enruta: Prepara un correo de bienvenida para un cliente.
+ok 96 - Enruta: Prepara un correo de bienvenida para un cliente.
+  ---
+  duration_ms: 0.474713
+  type: 'test'
+  ...
+# Subtest: Enruta: Traduce el informe al inglés.
+ok 97 - Enruta: Traduce el informe al inglés.
+  ---
+  duration_ms: 0.361032
+  type: 'test'
+  ...
+# Subtest: Enruta: Rewrite the following paragraph.
+ok 98 - Enruta: Rewrite the following paragraph.
+  ---
+  duration_ms: 1.174465
+  type: 'test'
+  ...
+# Subtest: Enruta: Resume el texto: Compara el presupuesto, evalúa el riesgo y prioriza los cambios.
+ok 99 - Enruta: Resume el texto: Compara el presupuesto, evalúa el riesgo y prioriza los cambios.
+  ---
+  duration_ms: 0.614982
+  type: 'test'
+  ...
+# Subtest: Enruta: Compara fibra y radioenlace para conectar dos sedes rurales y justifica la elección.
+ok 100 - Enruta: Compara fibra y radioenlace para conectar dos sedes rurales y justifica la elección.
+  ---
+  duration_ms: 1.388099
+  type: 'test'
+  ...
+# Subtest: Enruta: Diagnostica las causas de la alta latencia al cambiar de proveedor.
+ok 101 - Enruta: Diagnostica las causas de la alta latencia al cambiar de proveedor.
+  ---
+  duration_ms: 0.135169
+  type: 'test'
+  ...
+# Subtest: Enruta: Diseña una red para cuatro sedes y una estrategia de recuperación.
+ok 102 - Enruta: Diseña una red para cuatro sedes y una estrategia de recuperación.
+  ---
+  duration_ms: 0.35325
+  type: 'test'
+  ...
+# Subtest: Enruta: Calcula el presupuesto de enlace y el margen disponible.
+ok 103 - Enruta: Calcula el presupuesto de enlace y el margen disponible.
+  ---
+  duration_ms: 0.51072
+  type: 'test'
+  ...
+# Subtest: Enruta: Compare ISP failover strategies.
+ok 104 - Enruta: Compare ISP failover strategies.
+  ---
+  duration_ms: 0.08888
+  type: 'test'
+  ...
+# Subtest: Los umbrales usan límites inclusivos y no cambian el tipo de consulta
+ok 105 - Los umbrales usan límites inclusivos y no cambian el tipo de consulta
+  ---
+  duration_ms: 0.229204
+  type: 'test'
+  ...
+# Subtest: Las rutas fijas conservan la clasificación y permiten comparar el mismo prompt
+ok 106 - Las rutas fijas conservan la clasificación y permiten comparar el mismo prompt
+  ---
+  duration_ms: 0.189856
+  type: 'test'
+  ...
+# Subtest: Valida tipos, cadenas vacías, longitud y umbrales
+ok 107 - Valida tipos, cadenas vacías, longitud y umbrales
+  ---
+  duration_ms: 1.590345
+  type: 'test'
+  ...
+# Subtest: La ruta recomendada y la respuesta de muestra son independientes de la política fija
+ok 108 - La ruta recomendada y la respuesta de muestra son independientes de la política fija
+  ---
+  duration_ms: 3.910838
+  type: 'test'
+  ...
+# Subtest: Los ejemplos de análisis, los términos individuales y los extractos tienen salida comprobable
+ok 109 - Los ejemplos de análisis, los términos individuales y los extractos tienen salida comprobable
+  ---
+  duration_ms: 1.683885
+  type: 'test'
+  ...
+# Subtest: Un texto libre sin referencia conserva su ruta, sin fingir inferencia ni tokens de salida
+ok 110 - Un texto libre sin referencia conserva su ruta, sin fingir inferencia ni tokens de salida
+  ---
+  duration_ms: 0.555745
+  type: 'test'
+  ...
+# Subtest: La aritmética FinOps usa precios por millón de entrada y salida, con base premium equivalente
+ok 111 - La aritmética FinOps usa precios por millón de entrada y salida, con base premium equivalente
+  ---
+  duration_ms: 1.471238
+  type: 'test'
+  ...
+# Subtest: El clasificador híbrido aporta evidencia vectorial reproducible a una petición indirecta
+ok 112 - El clasificador híbrido aporta evidencia vectorial reproducible a una petición indirecta
+  ---
+  duration_ms: 1.282138
+  type: 'test'
+  ...
+# Subtest: El clasificador híbrido conserva las reglas cuando el vocabulario es desconocido
+ok 113 - El clasificador híbrido conserva las reglas cuando el vocabulario es desconocido
+  ---
+  duration_ms: 0.413343
+  type: 'test'
+  ...
+# Subtest: El híbrido evita clasificar una petición de resumen según las órdenes dentro del documento
+ok 114 - El híbrido evita clasificar una petición de resumen según las órdenes dentro del documento
+  ---
+  duration_ms: 0.241447
+  type: 'test'
+  ...
+# Subtest: el plan y los argumentos incompletos no consultan cuenta ni crean evidencia
+ok 115 - el plan y los argumentos incompletos no consultan cuenta ni crean evidencia # SKIP
+  ---
+  duration_ms: 1.442586
+  type: 'test'
+  ...
+# Subtest: flujo completo, seis coincidencias y archivo verificable sin credenciales
+ok 116 - flujo completo, seis coincidencias y archivo verificable sin credenciales # SKIP
+  ---
+  duration_ms: 0.148764
+  type: 'test'
+  ...
+# Subtest: fallo de aceptación conserva tokens parciales y recuperar nunca lanza generaciones
+ok 117 - fallo de aceptación conserva tokens parciales y recuperar nunca lanza generaciones # SKIP
+  ---
+  duration_ms: 0.136149
+  type: 'test'
+  ...
+# Subtest: la ausencia de una traza o de limpieza verificable impide certificar el ensayo
+ok 118 - la ausencia de una traza o de limpieza verificable impide certificar el ensayo # SKIP
+  ---
+  duration_ms: 0.103735
+  type: 'test'
+  ...
+# Subtest: opt-in horizontal archiva el origen y separa observado, no observado y sin datos; el cierre siempre se ejecuta
+ok 119 - opt-in horizontal archiva el origen y separa observado, no observado y sin datos; el cierre siempre se ejecuta # SKIP
+  ---
+  duration_ms: 0.209819
+  type: 'test'
+  ...
+# Subtest: el banco ciego conserva nueve casos por dominio, dieciocho por clase y justificaciones previas
+ok 120 - el banco ciego conserva nueve casos por dominio, dieciocho por clase y justificaciones previas
+  ---
+  duration_ms: 164.899274
+  type: 'test'
+  ...
+# Subtest: los resultados distribuidos se reproducen y cada discrepancia figura en la matriz y su detalle
+ok 121 - los resultados distribuidos se reproducen y cada discrepancia figura en la matriz y su detalle
+  ---
+  duration_ms: 35.891941
+  type: 'test'
+  ...
+# Subtest: el corpus ciego contiene 75 consultas únicas, equilibra dominio y nivel y precede a la evaluación
+ok 122 - el corpus ciego contiene 75 consultas únicas, equilibra dominio y nivel y precede a la evaluación
+  ---
+  duration_ms: 3.460229
+  type: 'test'
+  ...
+# Subtest: dos implementaciones congeladas reproducen las 150 predicciones y las tasas asimétricas con su denominador correcto
+ok 123 - dos implementaciones congeladas reproducen las 150 predicciones y las tasas asimétricas con su denominador correcto
+  ---
+  duration_ms: 203.61098
+  type: 'test'
+  ...
+# Subtest: El banco paralelo contiene dos casos por nivel con referencia y controles previos ejecutables
+ok 124 - El banco paralelo contiene dos casos por nivel con referencia y controles previos ejecutables
+  ---
+  duration_ms: 17.196394
+  type: 'test'
+  ...
+# Subtest: El observador reconstruye NDJSON y UTF-8 aunque el transporte divida una línea o un carácter
+ok 125 - El observador reconstruye NDJSON y UTF-8 aunque el transporte divida una línea o un carácter
+  ---
+  duration_ms: 10.670046
+  type: 'test'
+  ...
+# Subtest: HTTP concurrente no acredita generación intercalada entre modelos
+ok 126 - HTTP concurrente no acredita generación intercalada entre modelos
+  ---
+  duration_ms: 0.78224
+  type: 'test'
+  ...
+# Subtest: Los fallos quedan en el denominador general y no suman tokens ni costos imputados
+ok 127 - Los fallos quedan en el denominador general y no suman tokens ni costos imputados
+  ---
+  duration_ms: 1.053163
+  type: 'test'
+  ...
+# Subtest: La revalorización aplica únicamente las tarifas Vertex globales y conserva evidencia de inferencia y fechas
+ok 128 - La revalorización aplica únicamente las tarifas Vertex globales y conserva evidencia de inferencia y fechas
+  ---
+  duration_ms: 2.427101
+  type: 'test'
+  ...
+# Subtest: El corpus de V4 conserva su preregistro y alterna cuál política genera primero
+ok 129 - El corpus de V4 conserva su preregistro y alterna cuál política genera primero
+  ---
+  duration_ms: 9.963708
+  type: 'test'
+  ...
+# Subtest: El comparador cuenta dos llamadas reales con rutas idénticas y conserva ahorro nulo si falta evidencia
+ok 130 - El comparador cuenta dos llamadas reales con rutas idénticas y conserva ahorro nulo si falta evidencia
+  ---
+  duration_ms: 1.683585
+  type: 'test'
+  ...
+# Subtest: La diferencia de costo y selecciones premium utiliza el signo V4 frente a V3
+ok 131 - La diferencia de costo y selecciones premium utiliza el signo V4 frente a V3
+  ---
+  duration_ms: 0.31567
+  type: 'test'
+  ...
+# Subtest: El comparador usa premium como denominador y duración en segundos para el rendimiento
+ok 132 - El comparador usa premium como denominador y duración en segundos para el rendimiento
+  ---
+  duration_ms: 4.984688
+  type: 'test'
+  ...
+# Subtest: Errores, escenarios más caros y costos cero no crean ahorro ni índices ficticios
+ok 133 - Errores, escenarios más caros y costos cero no crean ahorro ni índices ficticios
+  ---
+  duration_ms: 0.716205
+  type: 'test'
+  ...
+# Subtest: el escenario de referencia reproduce la descomposición mensual y el gasto marginal
+ok 134 - el escenario de referencia reproduce la descomposición mensual y el gasto marginal
+  ---
+  duration_ms: 4.51711
+  type: 'test'
+  ...
+# Subtest: cero tráfico tiene gasto cero y marginal calculable con el mismo reparto
+ok 135 - cero tráfico tiene gasto cero y marginal calculable con el mismo reparto
+  ---
+  duration_ms: 0.359193
+  type: 'test'
+  ...
+# Subtest: cero tokens deja en cero el marginal y el gasto, con porcentaje indefinido
+ok 136 - cero tokens deja en cero el marginal y el gasto, con porcentaje indefinido
+  ---
+  duration_ms: 0.243354
+  type: 'test'
+  ...
+# Subtest: reparto totalmente premium y solo entrada o salida
+ok 137 - reparto totalmente premium y solo entrada o salida
+  ---
+  duration_ms: 0.437005
+  type: 'test'
+  ...
+# Subtest: acepta mezclas fraccionarias y conserva cantidades y costos sin redondeo previo
+ok 138 - acepta mezclas fraccionarias y conserva cantidades y costos sin redondeo previo
+  ---
+  duration_ms: 0.352357
+  type: 'test'
+  ...
+# Subtest: rechaza porcentajes inválidos, números sin valor y promedios fuera del rango
+ok 139 - rechaza porcentajes inválidos, números sin valor y promedios fuera del rango
+  ---
+  duration_ms: 2.389351
+  type: 'test'
+  ...
+# Subtest: CSV incluye mezcla, precios, costos y porcentaje sin base como campo vacío
+ok 140 - CSV incluye mezcla, precios, costos y porcentaje sin base como campo vacío
+  ---
+  duration_ms: 0.631656
+  type: 'test'
+  ...
+# Subtest: elige el conjunto reservado y rechaza resultados incompletos o internamente incompatibles
+ok 141 - elige el conjunto reservado y rechaza resultados incompletos o internamente incompatibles
+  ---
+  duration_ms: 0.810944
+  type: 'test'
+  ...
+# Subtest: holdout congelado con 48 casos inéditos y equilibrio de clase y dominio
+ok 142 - holdout congelado con 48 casos inéditos y equilibrio de clase y dominio
+  ---
+  duration_ms: 2.413524
+  type: 'test'
+  ...
+# Subtest: matriz orientada por etiqueta y F1 por clase con soporte no uniforme
+ok 143 - matriz orientada por etiqueta y F1 por clase con soporte no uniforme
+  ---
+  duration_ms: 1.450771
+  type: 'test'
+  ...
+# Subtest: la comparación recalcula ambos motores y reporta todos los cambios y fallos
+ok 144 - la comparación recalcula ambos motores y reporta todos los cambios y fallos
+  ---
+  duration_ms: 38.588162
+  type: 'test'
+  ...
+# Subtest: el informe distribuido reproduce la misma matriz, fallos y huella del motor
+ok 145 - el informe distribuido reproduce la misma matriz, fallos y huella del motor
+  ---
+  duration_ms: 12.961582
+  type: 'test'
+  ...
+# Subtest: plan por defecto sin autenticar ni modificar recursos o directorio de estado
+ok 146 - plan por defecto sin autenticar ni modificar recursos o directorio de estado # SKIP
+  ---
+  duration_ms: 3.459092
+  type: 'test'
+  ...
+# Subtest: las acciones rechazan presupuesto incorrecto y estado ausente antes de llamar a la nube
+ok 147 - las acciones rechazan presupuesto incorrecto y estado ausente antes de llamar a la nube # SKIP
+  ---
+  duration_ms: 2.409958
+  type: 'test'
+  ...
+# Subtest: limpieza se detiene antes de borrar un servicio con el mismo nombre y otra propiedad
+ok 148 - limpieza se detiene antes de borrar un servicio con el mismo nombre y otra propiedad # SKIP
+  ---
+  duration_ms: 0.123094
+  type: 'test'
+  ...
+# Subtest: un fallo de aceptación restaura min=0 y no autoriza una segunda generación
+ok 149 - un fallo de aceptación restaura min=0 y no autoriza una segunda generación # SKIP
+  ---
+  duration_ms: 0.126503
+  type: 'test'
+  ...
+# Subtest: catálogo exige tres ID, precios positivos y una referencia oficial sin conectarse a Vertex
+ok 150 - catálogo exige tres ID, precios positivos y una referencia oficial sin conectarse a Vertex
+  ---
+  duration_ms: 293.820411
+  type: 'test'
+  ...
+# Subtest: el catálogo global distribuido se acepta localmente y se rechaza para otra región
+ok 151 - el catálogo global distribuido se acepta localmente y se rechaza para otra región
+  ---
+  duration_ms: 193.260189
+  type: 'test'
+  ...
+# Subtest: la retirada recupera un push interrumpido sólo si coincide el tag propio y el único digest
+ok 152 - la retirada recupera un push interrumpido sólo si coincide el tag propio y el único digest # SKIP
+  ---
+  duration_ms: 0.088102
+  type: 'test'
+  ...
+# Subtest: un fallo de la carga horizontal restaura min0/máx1 y no repite carga ni generación
+ok 153 - un fallo de la carga horizontal restaura min0/máx1 y no repite carga ni generación # SKIP
+  ---
+  duration_ms: 0.249985
+  type: 'test'
+  ...
+# Subtest: el flujo local resuelve cálculo, definición con fuente, aviso con hechos y tarea no cubierta
+ok 154 - el flujo local resuelve cálculo, definición con fuente, aviso con hechos y tarea no cubierta
+  ---
+  duration_ms: 51.059947
+  type: 'test'
+  ...
+# Subtest: la pantalla resuelve en un clic, conserva procedencia, envía caché solo al proveedor y registra sin el texto
+ok 155 - la pantalla resuelve en un clic, conserva procedencia, envía caché solo al proveedor y registra sin el texto
+  ---
+  duration_ms: 172.728971
+  type: 'test'
+  ...
+# Subtest: Experimentos muestra las dos políticas medidas, el alcance económico y el enlace al JSON correspondiente
+ok 156 - Experimentos muestra las dos políticas medidas, el alcance económico y el enlace al JSON correspondiente
+  ---
+  duration_ms: 22.667234
+  type: 'test'
+  ...
+# Subtest: la validación aritmética del dispositivo conserva formato ambiguo, error y resultado comprobado
+ok 157 - la validación aritmética del dispositivo conserva formato ambiguo, error y resultado comprobado
+  ---
+  duration_ms: 1.74766
+  type: 'test'
+  ...
+# Subtest: la selección usa la API de clasificación sin generar y permite pasar la consulta al laboratorio
+ok 158 - la selección usa la API de clasificación sin generar y permite pasar la consulta al laboratorio
+  ---
+  duration_ms: 13.99868
+  type: 'test'
+  ...
+# Subtest: 24 solicitudes de demostración, concurrencia verificable y tres niveles
+ok 159 - 24 solicitudes de demostración, concurrencia verificable y tres niveles
+  ---
+  duration_ms: 98.410452
+  type: 'test'
+  ...
+# Subtest: fallos HTTP registrados por separado sin fabricar latencia de éxito
+ok 160 - fallos HTTP registrados por separado sin fabricar latencia de éxito
+  ---
+  duration_ms: 8.410212
+  type: 'test'
+  ...
+# Subtest: una muestra incompleta, instancias preexistentes o una solicitud lenta no prueban un aumento
+ok 161 - una muestra incompleta, instancias preexistentes o una solicitud lenta no prueban un aumento
+  ---
+  duration_ms: 2.299354
+  type: 'test'
+  ...
+# Subtest: evidencia positiva exige un aumento de mínimo a dos instancias y ventanas de arranque contenidas
+ok 162 - evidencia positiva exige un aumento de mínimo a dos instancias y ventanas de arranque contenidas
+  ---
+  duration_ms: 0.417121
+  type: 'test'
+  ...
+# Subtest: el plan es offline y en ejecución solo usa GET y credenciales separadas
+ok 163 - el plan es offline y en ejecución solo usa GET y credenciales separadas
+  ---
+  duration_ms: 14.097869
+  type: 'test'
+  ...
+# Subtest: rechaza un servicio limitado a una instancia antes de generar carga, y rechaza límites excesivos
+ok 164 - rechaza un servicio limitado a una instancia antes de generar carga, y rechaza límites excesivos
+  ---
+  duration_ms: 5.423916
+  type: 'test'
+  ...
+# Subtest: errores de Monitoring conservan las medidas del cliente y no prueban escalado
+ok 165 - errores de Monitoring conservan las medidas del cliente y no prueban escalado
+  ---
+  duration_ms: 5.296895
+  type: 'test'
+  ...
+# Subtest: perfil integrado valida ambos límites, mide cuatro GET ordinarios y limita la cuenta de carga
+ok 166 - perfil integrado valida ambos límites, mide cuatro GET ordinarios y limita la cuenta de carga
+  ---
+  duration_ms: 12.252791
+  type: 'test'
+  ...
+# Subtest: la revisión exclusiva implementa espera fija y testigos por proceso; el perfil normal no los expone
+ok 167 - la revisión exclusiva implementa espera fija y testigos por proceso; el perfil normal no los expone
+  ---
+  duration_ms: 460.688433
+  type: 'test'
+  ...
+# Subtest: reporta denominadores válidos, costos por origen y desconocidos por separado
+ok 168 - reporta denominadores válidos, costos por origen y desconocidos por separado
+  ---
+  duration_ms: 7.50996
+  type: 'test'
+  ...
+# Subtest: sin muestras muestra valores nulos y nunca convierte costos desconocidos a cero
+ok 169 - sin muestras muestra valores nulos y nunca convierte costos desconocidos a cero
+  ---
+  duration_ms: 0.707463
+  type: 'test'
+  ...
+# Subtest: aplica una lista cerrada de campos y separa los costos de las etiquetas de evaluación
+ok 170 - aplica una lista cerrada de campos y separa los costos de las etiquetas de evaluación
+  ---
+  duration_ms: 2.03657
+  type: 'test'
+  ...
+# Subtest: fusiona eco de cliente/servidor por UUID y conserva latencias independientes
+ok 171 - fusiona eco de cliente/servidor por UUID y conserva latencias independientes
+  ---
+  duration_ms: 0.544034
+  type: 'test'
+  ...
+# Subtest: analiza JSONL/array de Cloud Logging, descarta líneas ajenas y contabiliza inválidas
+ok 172 - analiza JSONL/array de Cloud Logging, descarta líneas ajenas y contabiliza inválidas
+  ---
+  duration_ms: 6.419798
+  type: 'test'
+  ...
+# Subtest: el agregador acepta eventos efectivos del API de Node tras una consulta y un rechazo
+ok 173 - el agregador acepta eventos efectivos del API de Node tras una consulta y un rechazo
+  ---
+  duration_ms: 83.554002
+  type: 'test'
+  ...
+# Subtest: la sesión conserva solo 200 registros normalizados y permite añadir o retirar la etiqueta
+ok 174 - la sesión conserva solo 200 registros normalizados y permite añadir o retirar la etiqueta
+  ---
+  duration_ms: 102.789988
+  type: 'test'
+  ...
+# Subtest: acepta política balanced, cálculo aritmético y caché bypass sin modificar el costo reportado
+ok 175 - acepta política balanced, cálculo aritmético y caché bypass sin modificar el costo reportado
+  ---
+  duration_ms: 0.276915
+  type: 'test'
+  ...
+# {"severity":"INFO","event":"route","timestamp":"2026-12-05T23:19:55.869Z","requestId":"a9cf606f-f8ad-45b3-a4a6-1ace9f8e99ec","mode":"ollama","tier":"economy","classifier":"rules","model":"qwen2.5:0.5b","modelId":"qwen2.5:0.5b","provider":"ollama","queryType":"simple","latencyMs":22.48,"inputTokens":7,"outputTokens":5,"costUsd":null,"baselineUsd":null,"costBasis":"unmeasured","billedUsd":null,"cacheStatus":"off","partial":false,"providerCalls":1}
+# {"severity":"INFO","event":"route","timestamp":"2026-12-05T23:19:55.885Z","requestId":"1dc37289-1035-4aec-b7f5-dbcb82f0f6a2","mode":"ollama","tier":"standard","classifier":"rules","model":"qwen2.5:1.5b","modelId":"qwen2.5:1.5b","provider":"ollama","queryType":"generation","latencyMs":9.23,"inputTokens":7,"outputTokens":5,"costUsd":null,"baselineUsd":null,"costBasis":"unmeasured","billedUsd":null,"cacheStatus":"off","partial":false,"providerCalls":1}
+# {"severity":"INFO","event":"route","timestamp":"2026-12-05T23:19:55.898Z","requestId":"0c97f399-76b0-4aab-a2bc-1f24eca35c3a","mode":"ollama","tier":"premium","classifier":"rules","model":"qwen2.5:3b","modelId":"qwen2.5:3b","provider":"ollama","queryType":"reasoning","latencyMs":7.75,"inputTokens":7,"outputTokens":5,"costUsd":null,"baselineUsd":null,"costBasis":"unmeasured","billedUsd":null,"cacheStatus":"off","partial":false,"providerCalls":1}
+# {"severity":"INFO","event":"route","timestamp":"2026-12-05T23:19:55.907Z","requestId":"0d8498d9-a9ef-45c5-809d-dbfc8354a513","mode":"demo","tier":"economy","classifier":"rules","model":"Gemini 2.5 Flash-Lite","provider":"demo","queryType":"simple","latencyMs":2.51,"inputTokens":1,"outputTokens":0,"costUsd":1.0000000000000001e-7,"baselineUsd":0.00000125,"costBasis":"simulation","billedUsd":null,"cacheStatus":"off","providerCalls":0}
+# Subtest: Ollama en Node comprueba modelos instalados y enruta tres consultas por HTTP con métricas reales del contrato
+ok 176 - Ollama en Node comprueba modelos instalados y enruta tres consultas por HTTP con métricas reales del contrato
+  ---
+  duration_ms: 141.296957
+  type: 'test'
+  ...
+# {"severity":"WARNING","event":"route_error","timestamp":"2026-12-05T23:19:55.921Z","requestId":"849e59cd-d8a3-4452-ac5b-36bd1dadfc55","mode":"ollama","tier":"premium","status":409,"code":"OLLAMA_MODEL_MISSING","latencyMs":1.62}
+# {"severity":"INFO","event":"route","timestamp":"2026-12-05T23:19:55.930Z","requestId":"eb7bfeb7-9fa6-4590-b19a-b5c8c127612c","mode":"ollama","tier":"economy","classifier":"rules","model":"qwen2.5:0.5b","modelId":"qwen2.5:0.5b","provider":"ollama","queryType":"simple","latencyMs":6.58,"inputTokens":7,"outputTokens":5,"costUsd":null,"baselineUsd":null,"costBasis":"unmeasured","billedUsd":null,"cacheStatus":"off","partial":false,"providerCalls":1}
+# Subtest: Ollama local permite niveles instalados y no descarga modelos ausentes
+ok 177 - Ollama local permite niveles instalados y no descarga modelos ausentes
+  ---
+  duration_ms: 21.32027
+  type: 'test'
+  ...
+# {"severity":"WARNING","event":"route_error","timestamp":"2026-12-05T23:19:55.944Z","requestId":"a0cc0983-b240-4067-ab3c-e8e835e173d3","mode":"ollama","tier":"economy","status":409,"code":"OLLAMA_MODEL_NOT_LOCAL","latencyMs":3.91}
+# Subtest: Worker sin transporte local permanece deshabilitado aun con variables Node; rechaza alias remotos y configuraciones ambiguas
+ok 178 - Worker sin transporte local permanece deshabilitado aun con variables Node; rechaza alias remotos y configuraciones ambiguas
+  ---
+  duration_ms: 16.556671
+  type: 'test'
+  ...
+# {"severity":"ERROR","event":"route_error","timestamp":"2026-12-05T23:19:55.960Z","requestId":"15c46079-9019-4a75-a42e-b50afd8ff1ce","mode":"ollama","tier":"economy","status":502,"code":"OLLAMA_MISSING_USAGE","latencyMs":5.59}
+# Subtest: Ollama informa datos incompletos, servicio inaccesible y evita peticiones de orígenes ajenos
+ok 179 - Ollama informa datos incompletos, servicio inaccesible y evita peticiones de orígenes ajenos
+  ---
+  duration_ms: 18.989515
+  type: 'test'
+  ...
+# Subtest: Regresión R05 ya conocida: SLA comparados bajo un mes de 30 días
+ok 180 - Regresión R05 ya conocida: SLA comparados bajo un mes de 30 días
+  ---
+  duration_ms: 19.24008
+  type: 'test'
+  ...
+# Subtest: El motor admite tres propuestas, conserva el orden y reconoce empates
+ok 181 - El motor admite tres propuestas, conserva el orden y reconoce empates
+  ---
+  duration_ms: 5.042493
+  type: 'test'
+  ...
+# Subtest: Ventana de calendario explícita y límites de 0 % y 100 %
+ok 182 - Ventana de calendario explícita y límites de 0 % y 100 %
+  ---
+  duration_ms: 3.044796
+  type: 'test'
+  ...
+# Subtest: Disponibilidad observada distingue ventana y tiempo real de caída, incluso con orden inverso
+ok 183 - Disponibilidad observada distingue ventana y tiempo real de caída, incluso con orden inverso
+  ---
+  duration_ms: 0.896772
+  type: 'test'
+  ...
+# Subtest: Transferencia decimal, eficiencia declarada, comparación entre tasas y byte frente a bit
+ok 184 - Transferencia decimal, eficiencia declarada, comparación entre tasas y byte frente a bit
+  ---
+  duration_ms: 5.415674
+  type: 'test'
+  ...
+# Subtest: Prefijos binarios y grupos de miles inequívocos en español o inglés
+ok 185 - Prefijos binarios y grupos de miles inequívocos en español o inglés
+  ---
+  duration_ms: 2.641292
+  type: 'test'
+  ...
+# Subtest: FSPL y presupuesto numérico, margen, pérdidas adicionales y sensibilidad con signo
+ok 186 - FSPL y presupuesto numérico, margen, pérdidas adicionales y sensibilidad con signo
+  ---
+  duration_ms: 12.357429
+  type: 'test'
+  ...
+# Subtest: Solicita datos válidos: Calcula la indisponibilidad para un SLA de 99,9 %.
+ok 187 - Solicita datos válidos: Calcula la indisponibilidad para un SLA de 99,9 %.
+  ---
+  duration_ms: 0.65432
+  type: 'test'
+  ...
+# Subtest: Solicita datos válidos: Calcula la indisponibilidad mensual con un SLA de 101 %.
+ok 188 - Solicita datos válidos: Calcula la indisponibilidad mensual con un SLA de 101 %.
+  ---
+  duration_ms: 1.591506
+  type: 'test'
+  ...
+# Subtest: Solicita datos válidos: Calcula la indisponibilidad mensual a partir de un 0,1 % de indisponibilidad.
+ok 189 - Solicita datos válidos: Calcula la indisponibilidad mensual a partir de un 0,1 % de indisponibilidad.
+  ---
+  duration_ms: 0.813553
+  type: 'test'
+  ...
+# Subtest: Solicita datos válidos: Calcula la disponibilidad si hubo 45 días de caída en 30 días.
+ok 190 - Solicita datos válidos: Calcula la disponibilidad si hubo 45 días de caída en 30 días.
+  ---
+  duration_ms: 0.420756
+  type: 'test'
+  ...
+# Subtest: Solicita datos válidos: Calcula la disponibilidad en paralelo con 99,9 % y 99,5 % en un mes.
+ok 191 - Solicita datos válidos: Calcula la disponibilidad en paralelo con 99,9 % y 99,5 % en un mes.
+  ---
+  duration_ms: 0.26989
+  type: 'test'
+  ...
+# Subtest: Solicita datos válidos: Calcula la indisponibilidad de febrero con 99,9 % de disponibilidad.
+ok 192 - Solicita datos válidos: Calcula la indisponibilidad de febrero con 99,9 % de disponibilidad.
+  ---
+  duration_ms: 0.374666
+  type: 'test'
+  ...
+# Subtest: Solicita datos válidos: ¿Cuánto tiempo tarda en transferir 3 GB?
+ok 193 - Solicita datos válidos: ¿Cuánto tiempo tarda en transferir 3 GB?
+  ---
+  duration_ms: 0.421512
+  type: 'test'
+  ...
+# Subtest: Solicita datos válidos: ¿Cuánto tiempo tarda en transferir 3 GB a -5 Mbps?
+ok 194 - Solicita datos válidos: ¿Cuánto tiempo tarda en transferir 3 GB a -5 Mbps?
+  ---
+  duration_ms: 0.395317
+  type: 'test'
+  ...
+# Subtest: Solicita datos válidos: Calcula el tiempo de descarga de 1 GB a 25 Mbps con una eficiencia de 110 %.
+ok 195 - Solicita datos válidos: Calcula el tiempo de descarga de 1 GB a 25 Mbps con una eficiencia de 110 %.
+  ---
+  duration_ms: 0.454098
+  type: 'test'
+  ...
+# Subtest: Solicita datos válidos: ¿Cuánto tarda en descargar 2 GB a 800 euros?
+ok 196 - Solicita datos válidos: ¿Cuánto tarda en descargar 2 GB a 800 euros?
+  ---
+  duration_ms: 0.338279
+  type: 'test'
+  ...
+# Subtest: Solicita datos válidos: Calcula el presupuesto de enlace y margen con 10 km a 6 GHz y Ptx=20 dBm.
+ok 197 - Solicita datos válidos: Calcula el presupuesto de enlace y margen con 10 km a 6 GHz y Ptx=20 dBm.
+  ---
+  duration_ms: 2.803438
+  type: 'test'
+  ...
+# Subtest: Solicita datos válidos: Calcula FSPL a 0 GHz y 2 km.
+ok 198 - Solicita datos válidos: Calcula FSPL a 0 GHz y 2 km.
+  ---
+  duration_ms: 0.225971
+  type: 'test'
+  ...
+# Subtest: Preserva el propósito sin fingir un cálculo: ¿Qué es la disponibilidad mensual de un SLA de 99,9 %?
+ok 199 - Preserva el propósito sin fingir un cálculo: ¿Qué es la disponibilidad mensual de un SLA de 99,9 %?
+  ---
+  duration_ms: 0.933552
+  type: 'test'
+  ...
+# Subtest: Preserva el propósito sin fingir un cálculo: ¿Cómo se calcula la pérdida en espacio libre?
+ok 200 - Preserva el propósito sin fingir un cálculo: ¿Cómo se calcula la pérdida en espacio libre?
+  ---
+  duration_ms: 0.96501
+  type: 'test'
+  ...
+# Subtest: Preserva el propósito sin fingir un cálculo: Redacta un ejemplo sobre cómo calcular el tiempo de descarga de un archivo de 1 GB a 10 Mbps.
+ok 201 - Preserva el propósito sin fingir un cálculo: Redacta un ejemplo sobre cómo calcular el tiempo de descarga de un archivo de 1 GB a 10 Mbps.
+  ---
+  duration_ms: 0.434921
+  type: 'test'
+  ...
+# Subtest: Preserva el propósito sin fingir un cálculo: Resume el texto: Calcula la indisponibilidad mensual con 99,9 % de disponibilidad.
+ok 202 - Preserva el propósito sin fingir un cálculo: Resume el texto: Calcula la indisponibilidad mensual con 99,9 % de disponibilidad.
+  ---
+  duration_ms: 0.694115
+  type: 'test'
+  ...
+# Subtest: Preserva el propósito sin fingir un cálculo: Compara el precio de dos ofertas con 99,9 % y 99,5 % de disponibilidad mensual.
+ok 203 - Preserva el propósito sin fingir un cálculo: Compara el precio de dos ofertas con 99,9 % y 99,5 % de disponibilidad mensual.
+  ---
+  duration_ms: 0.731499
+  type: 'test'
+  ...
+# Subtest: Preserva el propósito sin fingir un cálculo: Compara fibra y radioenlace para conectar dos sedes rurales y justifica la elección.
+ok 204 - Preserva el propósito sin fingir un cálculo: Compara fibra y radioenlace para conectar dos sedes rurales y justifica la elección.
+  ---
+  duration_ms: 0.32008
+  type: 'test'
+  ...
+# Subtest: Preserva el propósito sin fingir un cálculo: ¿Cuál es el precio de una transferencia bancaria de 100 dólares?
+ok 205 - Preserva el propósito sin fingir un cálculo: ¿Cuál es el precio de una transferencia bancaria de 100 dólares?
+  ---
+  duration_ms: 0.341227
+  type: 'test'
+  ...
+# Subtest: La estrategia fija y los umbrales conservan la naturaleza cuantitativa y el modo híbrido
+ok 206 - La estrategia fija y los umbrales conservan la naturaleza cuantitativa y el modo híbrido
+  ---
+  duration_ms: 1.055264
+  type: 'test'
+  ...
+# Subtest: El encoder preentrenado genera vectores normalizados y recupera una petición implícita
+ok 207 - El encoder preentrenado genera vectores normalizados y recupera una petición implícita
+  ---
+  duration_ms: 60.681297
+  type: 'test'
+  ...
+# Subtest: Vocabulario desconocido mantiene las reglas y la estrategia fija conserva su efecto
+ok 208 - Vocabulario desconocido mantiene las reglas y la estrategia fija conserva su efecto
+  ---
+  duration_ms: 0.95848
+  type: 'test'
+  ...
+# Subtest: La ruta HTTP admite embeddings en demo offline sin llamar a un proveedor
+ok 209 - La ruta HTTP admite embeddings en demo offline sin llamar a un proveedor
+  ---
+  duration_ms: 48.293444
+  type: 'test'
+  ...
+# Subtest: recupera definiciones con fuentes primarias, sin facturar supuestos tokens
+ok 210 - recupera definiciones con fuentes primarias, sin facturar supuestos tokens
+  ---
+  duration_ms: 11.461869
+  type: 'test'
+  ...
+# Subtest: no se apropia de consultas no resueltas por las fuentes
+ok 211 - no se apropia de consultas no resueltas por las fuentes
+  ---
+  duration_ms: 0.599367
+  type: 'test'
+  ...
+# Subtest: conserva fecha, intervalo, servicio, cantidad y todas las excepciones suministradas
+ok 212 - conserva fecha, intervalo, servicio, cantidad y todas las excepciones suministradas
+  ---
+  duration_ms: 15.528441
+  type: 'test'
+  ...
+# Subtest: solicita datos faltantes e impide inventar información
+ok 213 - solicita datos faltantes e impide inventar información
+  ---
+  duration_ms: 0.806483
+  type: 'test'
+  ...
+1..213
+# tests 213
+# suites 0
+# pass 201
+# fail 0
+# cancelled 0
+# skipped 12
+# todo 0
+# duration_ms 4416.976491
+ ---> Removed intermediate container bf7c54fef6b5
+ ---> 72ad5fef49c6
+Step 5/15 : FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS runtime
+ ---> 8049382e2048
+Step 6/15 : RUN apk add --no-cache --upgrade busybox busybox-binsh ssl_client libcrypto3 libssl3 zlib  && rm -rf /usr/local/lib/node_modules /opt/yarn-*  && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg /usr/local/bin/corepack /var/log/apk.log
+ ---> Running in 082a3d68686f
+(1/6) Upgrading busybox (1.37.0-r31 -> 1.37.0-r32)
+  Executing busybox-1.37.0-r32.post-upgrade
+(2/6) Upgrading busybox-binsh (1.37.0-r31 -> 1.37.0-r32)
+(3/6) Upgrading libcrypto3 (3.5.9-r0 -> 3.5.10-r0)
+(4/6) Upgrading libssl3 (3.5.9-r0 -> 3.5.10-r0)
+(5/6) Upgrading ssl_client (1.37.0-r31 -> 1.37.0-r32)
+(6/6) Upgrading zlib (1.3.2-r1 -> 1.4-r0)
+Executing busybox-1.37.0-r32.trigger
+OK: 10.9 MiB in 19 packages
+ ---> Removed intermediate container 082a3d68686f
+ ---> 52f8cb1dee5a
+Step 7/15 : ENV NODE_ENV=production PORT=8080
+ ---> Running in 0168aac07ef8
+ ---> Removed intermediate container 0168aac07ef8
+ ---> 050d27c2b8a8
+Step 8/15 : WORKDIR /app
+ ---> Running in 2766218f0a8b
+ ---> Removed intermediate container 2766218f0a8b
+ ---> d536a588263b
+Step 9/15 : COPY --from=build --chown=node:node /app/package.json ./package.json
+ ---> e02e086c0451
+Step 10/15 : COPY --from=build --chown=node:node /app/dist ./dist
+ ---> 93cf8b5f691c
+Step 11/15 : COPY --from=build --chown=node:node /app/server ./server
+ ---> 24419b34d61f
+Step 12/15 : COPY --from=build --chown=node:node /app/core ./core
+ ---> 4a5da0cfe3ff
+Step 13/15 : USER node
+ ---> Running in fe393e3f4c29
+ ---> Removed intermediate container fe393e3f4c29
+ ---> f77e8156be8f
+Step 14/15 : EXPOSE 8080
+ ---> Running in e7001a3ada21
+ ---> Removed intermediate container e7001a3ada21
+ ---> 7eac4553ddd0
+Step 15/15 : CMD ["node", "server/node.mjs"]
+ ---> Running in 33f2822e1bf4
+ ---> Removed intermediate container 33f2822e1bf4
+ ---> 92bfc896ed20
+Successfully built 92bfc896ed20
+Successfully tagged nexo-router:p4
+{"http":200,"tier":"economy","score":17,"providerCalls":0}

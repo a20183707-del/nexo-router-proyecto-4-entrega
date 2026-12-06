@@ -1,0 +1,16 @@
+{
+  "policy": "balanced-v4",
+  "frozenAt": "2026-11-25T02:48:56Z",
+  "hashConvention": "SHA256 of sorted lines: lowercase sha256, two spaces, path, LF",
+  "aggregateSha256": "8672bac10e0a80dc7c0d785a38903ecce61abecdc37c4ae544df9b6792559d0a",
+  "files": {
+    "core/engine.mjs": "cba4f19138eb06a597557da30b82a263feaaf4b28b3889b2257d4a07c1839b91",
+    "core/semantic/router.mjs": "ecd15c3e08920a2f7680dbd15de48668fc611b19ce3406dd3d8fe2917b4b7b95",
+    "core/semantic/prototypes.mjs": "cc48f0443e8e49be64add2baa52f1be5d84cf043ab1be558c2d9f74f392e60a1",
+    "core/semantic/weights.mjs": "24b49da4930dee271ef57468fbf16bc2b05dfefd765583c3988cb12d750bd1c8",
+    "core/balanced/features.mjs": "00a0e096fae55b27e58bc311c88b29d81a81ca9c9622c2991e2b7b06c93b0a9c",
+    "core/balanced/router.mjs": "7b2ffc223608ba0175cd8943d5d5bfa993893b1bb0160844467c0ad076ab2183",
+    "core/balanced/policy.mjs": "95d6f62257feb884df61c673c6069f8ab3129f3b90401e740c7abd94fc2f4d3e",
+    "core/balanced/coefficients.mjs": "07f94dd1e6d59f210e07080651907bd78d8eb3a5bb8db3d3938eace75408f80d"
+  }
+}

@@ -1,0 +1,4719 @@
+{
+  "region": "us-east-2",
+  "function": "nexo-router-lab",
+  "alias": null,
+  "maxPerGenerationUsd": 0.0025,
+  "plannedInvocations": 36,
+  "maximumInferenceUsd": 0.09,
+  "timestamp": "2026-12-05T22:29:36.360Z",
+  "paired": [
+    {
+      "id": "P01",
+      "strategy": "adaptive",
+      "expectedTier": "economy",
+      "queryType": "simple",
+      "statusCode": 200,
+      "wallMs": 2077.6439130000003,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "economy",
+        "model": "Amazon Nova Lite",
+        "queryType": "simple",
+        "score": 18,
+        "reasons": [
+          "Delimita una respuesta puntual",
+          "La política calibrada asignó la menor pérdida esperada al nivel económico (0.39 unidades de penalización).",
+          "Puntaje 18/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "simple",
+          "similarity": 0.45529034189019113,
+          "margin": 0.05524602108347709,
+          "coverage": 0.9,
+          "recognized": 9,
+          "words": 10,
+          "scores": {
+            "simple": 0.45529034189019113,
+            "generation": 0.39848384440430085,
+            "reasoning": 0.40004432080671404
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "simple",
+          "probabilities": {
+            "economy": 0.888942918985404,
+            "standard": 0.056654964406990714,
+            "premium": 0.05440211660760514
+          },
+          "expectedLoss": {
+            "economy": 0.38532051185200716,
+            "standard": 0.9977471522006143,
+            "premium": 2.723483721363203
+          },
+          "signals": [
+            "Delimita una respuesta puntual"
+          ],
+          "confidence": 0.888942918985404,
+          "score": 18
+        },
+        "costDecision": {
+          "minimumTier": "economy",
+          "selectedTier": "economy",
+          "estimatedInputTokens": 23,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": true,
+              "maxOutputTokens": 256,
+              "quotedMaxUsd": 0.00006282
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 640,
+              "quotedMaxUsd": 0.00019361
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 640,
+              "quotedMaxUsd": 0.00038745
+            }
+          ],
+          "estimatedInputTokenLimit": 592,
+          "checkedMaxUsd": 0.00009696,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "amazon.nova-lite-v1:0",
+        "answer": "443\n\nHTTPS utiliza el puerto TCP 443 por defecto. Este puerto es estándar para el tráfico HTTPS y está definido en el RFC 6697. \n\nSe asume que el sistema operativo y el software de red están configurados para utilizar este puerto por defecto. No se especifican datos adicionales como el sistema operativo o el software utilizado.",
+        "inputTokens": 76,
+        "outputTokens": 78,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.000023279999999999997,
+        "baselineUsd": 0.0000582,
+        "savingsUsd": 0.00003492,
+        "savingsPct": 60,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 256,
+          "thinkingLevel": null
+        },
+        "providerCalls": 1,
+        "requestId": "6f91fc32-b718-4f58-a23e-ae229865990f",
+        "latencyMs": 1180.65,
+        "expectedTier": "economy",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 0.03508771929824561,
+      "controls": [
+        {
+          "name": "Puerto exacto",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "P01",
+      "strategy": "premium",
+      "expectedTier": "economy",
+      "queryType": "simple",
+      "statusCode": 200,
+      "wallMs": 1204.1603019999998,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "premium",
+        "model": "OpenAI gpt-oss-120b",
+        "queryType": "simple",
+        "score": 18,
+        "reasons": [
+          "Delimita una respuesta puntual",
+          "La política calibrada asignó la menor pérdida esperada al nivel económico (0.39 unidades de penalización).",
+          "La estrategia fija dirige la consulta al nivel premium."
+        ],
+        "strategy": "premium",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "simple",
+          "similarity": 0.45529034189019113,
+          "margin": 0.05524602108347709,
+          "coverage": 0.9,
+          "recognized": 9,
+          "words": 10,
+          "scores": {
+            "simple": 0.45529034189019113,
+            "generation": 0.39848384440430085,
+            "reasoning": 0.40004432080671404
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "simple",
+          "probabilities": {
+            "economy": 0.888942918985404,
+            "standard": 0.056654964406990714,
+            "premium": 0.05440211660760514
+          },
+          "expectedLoss": {
+            "economy": 0.38532051185200716,
+            "standard": 0.9977471522006143,
+            "premium": 2.723483721363203
+          },
+          "signals": [
+            "Delimita una respuesta puntual"
+          ],
+          "confidence": 0.888942918985404,
+          "score": 18
+        },
+        "costDecision": {
+          "minimumTier": "premium",
+          "selectedTier": "premium",
+          "estimatedInputTokens": 23,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 256,
+              "quotedMaxUsd": 0.00006282
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": false,
+              "maxOutputTokens": 640,
+              "quotedMaxUsd": 0.00019361
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 640,
+              "quotedMaxUsd": 0.00038745
+            }
+          ],
+          "estimatedInputTokenLimit": 592,
+          "checkedMaxUsd": 0.0004728,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-120b-1:0",
+        "answer": "443",
+        "inputTokens": 148,
+        "outputTokens": 18,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.000033,
+        "baselineUsd": 0.000033,
+        "savingsUsd": 0,
+        "savingsPct": 0,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 640,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "86c7d1ce-88a0-4021-874a-7a61f908b67e",
+        "latencyMs": 433.98,
+        "expectedTier": "economy",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 1,
+      "controls": [
+        {
+          "name": "Puerto exacto",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "strategy": "premium",
+      "expectedTier": "standard",
+      "queryType": "generation",
+      "statusCode": 200,
+      "wallMs": 1164.6945679999994,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "premium",
+        "model": "OpenAI gpt-oss-120b",
+        "queryType": "generation",
+        "score": 50,
+        "reasons": [
+          "Especifica formato o audiencia de un entregable",
+          "La política calibrada asignó la menor pérdida esperada al nivel intermedio (0.12 unidades de penalización).",
+          "La estrategia fija dirige la consulta al nivel premium."
+        ],
+        "strategy": "premium",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "generation",
+          "similarity": 0.48858702467860526,
+          "margin": 0.16867340293430327,
+          "coverage": 1,
+          "recognized": 11,
+          "words": 11,
+          "scores": {
+            "simple": 0.31102285017252373,
+            "generation": 0.48858702467860526,
+            "reasoning": 0.319913621744302
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "generation",
+          "probabilities": {
+            "economy": 0.06830238860257506,
+            "standard": 0.9081003703084596,
+            "premium": 0.02359724108896551
+          },
+          "expectedLoss": {
+            "economy": 1.9341869460617467,
+            "standard": 0.11549687078050608,
+            "premium": 1.1130075361161849
+          },
+          "signals": [
+            "Especifica formato o audiencia de un entregable"
+          ],
+          "confidence": 0.9081003703084596,
+          "score": 50
+        },
+        "costDecision": {
+          "minimumTier": "premium",
+          "selectedTier": "premium",
+          "estimatedInputTokens": 30,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 768,
+              "quotedMaxUsd": 0.00018612000000000001
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": false,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.0004629
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.0009260999999999999
+            }
+          ],
+          "estimatedInputTokenLimit": 619,
+          "checkedMaxUsd": 0.0010144499999999999,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-120b-1:0",
+        "answer": "La impresora del piso 3 volverá a funcionar a las 11:20.",
+        "inputTokens": 159,
+        "outputTokens": 35,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.00004484999999999999,
+        "baselineUsd": 0.00004484999999999999,
+        "savingsUsd": 0,
+        "savingsPct": 0,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 1536,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "c97b614d-8020-4154-8c83-aae39b77ee8a",
+        "latencyMs": 353.83,
+        "expectedTier": "standard",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 1,
+      "controls": [
+        {
+          "name": "Menciona impresora",
+          "passed": true
+        },
+        {
+          "name": "Conserva piso 3",
+          "passed": true
+        },
+        {
+          "name": "Conserva hora 11:20",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "strategy": "adaptive",
+      "expectedTier": "standard",
+      "queryType": "generation",
+      "statusCode": 200,
+      "wallMs": 1111.893314,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "standard",
+        "model": "OpenAI gpt-oss-20b",
+        "queryType": "generation",
+        "score": 50,
+        "reasons": [
+          "Especifica formato o audiencia de un entregable",
+          "La política calibrada asignó la menor pérdida esperada al nivel intermedio (0.12 unidades de penalización).",
+          "Puntaje 50/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "generation",
+          "similarity": 0.48858702467860526,
+          "margin": 0.16867340293430327,
+          "coverage": 1,
+          "recognized": 11,
+          "words": 11,
+          "scores": {
+            "simple": 0.31102285017252373,
+            "generation": 0.48858702467860526,
+            "reasoning": 0.319913621744302
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "generation",
+          "probabilities": {
+            "economy": 0.06830238860257506,
+            "standard": 0.9081003703084596,
+            "premium": 0.02359724108896551
+          },
+          "expectedLoss": {
+            "economy": 1.9341869460617467,
+            "standard": 0.11549687078050608,
+            "premium": 1.1130075361161849
+          },
+          "signals": [
+            "Especifica formato o audiencia de un entregable"
+          ],
+          "confidence": 0.9081003703084596,
+          "score": 50
+        },
+        "costDecision": {
+          "minimumTier": "standard",
+          "selectedTier": "standard",
+          "estimatedInputTokens": 30,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 768,
+              "quotedMaxUsd": 0.00018612000000000001
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.0004629
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.0009260999999999999
+            }
+          ],
+          "estimatedInputTokenLimit": 619,
+          "checkedMaxUsd": 0.00050413,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-20b-1:0",
+        "answer": "La impresora del piso 3 volverá a funcionar a las 11:20.",
+        "inputTokens": 159,
+        "outputTokens": 55,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.00002763,
+        "baselineUsd": 0.00005684999999999999,
+        "savingsUsd": 0.00002921999999999999,
+        "savingsPct": 51.39841688654353,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 1536,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "01954283-9526-4741-8d59-e3ac43ad567f",
+        "latencyMs": 367.69,
+        "expectedTier": "standard",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 1,
+      "controls": [
+        {
+          "name": "Menciona impresora",
+          "passed": true
+        },
+        {
+          "name": "Conserva piso 3",
+          "passed": true
+        },
+        {
+          "name": "Conserva hora 11:20",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "strategy": "adaptive",
+      "expectedTier": "premium",
+      "queryType": "reasoning",
+      "statusCode": 200,
+      "wallMs": 1386.2467510000006,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "premium",
+        "model": "OpenAI gpt-oss-120b",
+        "queryType": "reasoning",
+        "score": 88,
+        "reasons": [
+          "Pide localizar un dato explícito",
+          "Especifica formato o audiencia de un entregable",
+          "Pide una elección o justificación",
+          "La política calibrada asignó la menor pérdida esperada al nivel premium (0.02 unidades de penalización).",
+          "Puntaje 88/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "reasoning",
+          "similarity": 0.6374472056855547,
+          "margin": 0.08457599260924176,
+          "coverage": 1,
+          "recognized": 21,
+          "words": 21,
+          "scores": {
+            "simple": 0.5528712130763129,
+            "generation": 0.3267387466469386,
+            "reasoning": 0.6374472056855547
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "reasoning",
+          "probabilities": {
+            "economy": 0.005825950982258213,
+            "standard": 0.0009685162258531057,
+            "premium": 0.9932055327918887
+          },
+          "expectedLoss": {
+            "economy": 4.9679646964111495,
+            "standard": 1.9922370165660357,
+            "premium": 0.018446369172627746
+          },
+          "signals": [
+            "Pide localizar un dato explícito",
+            "Especifica formato o audiencia de un entregable",
+            "Pide una elección o justificación",
+            "Relaciona restricciones, alternativas o dependencias",
+            "Pide calcular, dimensionar o verificar capacidad"
+          ],
+          "confidence": 0.9932055327918887,
+          "score": 88
+        },
+        "costDecision": {
+          "minimumTier": "premium",
+          "selectedTier": "premium",
+          "estimatedInputTokens": 48,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 768,
+              "quotedMaxUsd": 0.0001872
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": false,
+              "maxOutputTokens": 3072,
+              "quotedMaxUsd": 0.00092496
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 3072,
+              "quotedMaxUsd": 0.0018503999999999999
+            }
+          ],
+          "estimatedInputTokenLimit": 693,
+          "checkedMaxUsd": 0.00194715,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-120b-1:0",
+        "answer": "**Conveniencia:** El plan Beta es el más económico.  \n**Ahorro:** 20 soles mensuales (90 soles de Alfa − 70 soles de Beta = 20 soles).\n\n*Cálculo en una oración:* Multiplicando el número de incidencias (6) por el costo por incidencia del plan Alfa (15 soles) se obtiene 90 soles; como el plan Beta cuesta 70 soles fijos, es 20 soles más barato.",
+        "inputTokens": 175,
+        "outputTokens": 164,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.00012465,
+        "baselineUsd": 0.00012465,
+        "savingsUsd": 0,
+        "savingsPct": 0,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 3072,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "7250a64f-33b2-4709-bc17-d1b04ab46414",
+        "latencyMs": 614.92,
+        "expectedTier": "premium",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 0.21621621621621623,
+      "controls": [
+        {
+          "name": "Identifica Beta",
+          "passed": true
+        },
+        {
+          "name": "Calcula 90 soles",
+          "passed": true
+        },
+        {
+          "name": "Calcula 20 soles de diferencia",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "strategy": "premium",
+      "expectedTier": "premium",
+      "queryType": "reasoning",
+      "statusCode": 200,
+      "wallMs": 1405.2052949999998,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "premium",
+        "model": "OpenAI gpt-oss-120b",
+        "queryType": "reasoning",
+        "score": 88,
+        "reasons": [
+          "Pide localizar un dato explícito",
+          "Especifica formato o audiencia de un entregable",
+          "Pide una elección o justificación",
+          "La política calibrada asignó la menor pérdida esperada al nivel premium (0.02 unidades de penalización).",
+          "La estrategia fija dirige la consulta al nivel premium."
+        ],
+        "strategy": "premium",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "reasoning",
+          "similarity": 0.6374472056855547,
+          "margin": 0.08457599260924176,
+          "coverage": 1,
+          "recognized": 21,
+          "words": 21,
+          "scores": {
+            "simple": 0.5528712130763129,
+            "generation": 0.3267387466469386,
+            "reasoning": 0.6374472056855547
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "reasoning",
+          "probabilities": {
+            "economy": 0.005825950982258213,
+            "standard": 0.0009685162258531057,
+            "premium": 0.9932055327918887
+          },
+          "expectedLoss": {
+            "economy": 4.9679646964111495,
+            "standard": 1.9922370165660357,
+            "premium": 0.018446369172627746
+          },
+          "signals": [
+            "Pide localizar un dato explícito",
+            "Especifica formato o audiencia de un entregable",
+            "Pide una elección o justificación",
+            "Relaciona restricciones, alternativas o dependencias",
+            "Pide calcular, dimensionar o verificar capacidad"
+          ],
+          "confidence": 0.9932055327918887,
+          "score": 88
+        },
+        "costDecision": {
+          "minimumTier": "premium",
+          "selectedTier": "premium",
+          "estimatedInputTokens": 48,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 768,
+              "quotedMaxUsd": 0.0001872
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": false,
+              "maxOutputTokens": 3072,
+              "quotedMaxUsd": 0.00092496
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 3072,
+              "quotedMaxUsd": 0.0018503999999999999
+            }
+          ],
+          "estimatedInputTokenLimit": 693,
+          "checkedMaxUsd": 0.00194715,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-120b-1:0",
+        "answer": "**Respuesta:** El plan Beta conviene; se ahorra 20 soles al mes.\n\n**Cálculo en una oración:** El costo del plan Alfa es 15 soles × 6 incidencias = 90 soles, mientras que Beta cuesta 70 soles, por lo que Beta es 20 soles más barato.",
+        "inputTokens": 175,
+        "outputTokens": 110,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.00009225,
+        "baselineUsd": 0.00009225,
+        "savingsUsd": 0,
+        "savingsPct": 0,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 3072,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "d4e0d554-2f94-4d24-89ef-a8d50b082dfe",
+        "latencyMs": 644.55,
+        "expectedTier": "premium",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 0.24561403508771928,
+      "controls": [
+        {
+          "name": "Identifica Beta",
+          "passed": true
+        },
+        {
+          "name": "Calcula 90 soles",
+          "passed": true
+        },
+        {
+          "name": "Calcula 20 soles de diferencia",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "strategy": "premium",
+      "expectedTier": "economy",
+      "queryType": "simple",
+      "statusCode": 200,
+      "wallMs": 1097.4859230000002,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "premium",
+        "model": "OpenAI gpt-oss-120b",
+        "queryType": "simple",
+        "score": 14,
+        "reasons": [
+          "Pide un dato o una definición",
+          "Pide localizar un dato explícito",
+          "Delimita una respuesta puntual",
+          "La política calibrada asignó la menor pérdida esperada al nivel económico (0.14 unidades de penalización).",
+          "La estrategia fija dirige la consulta al nivel premium."
+        ],
+        "strategy": "premium",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "reasoning",
+          "similarity": 0.3898831719794913,
+          "margin": 0.05130553781287406,
+          "coverage": 1,
+          "recognized": 5,
+          "words": 5,
+          "scores": {
+            "simple": 0.33857763416661724,
+            "generation": 0.23842752165591757,
+            "reasoning": 0.3898831719794913
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "simple",
+          "probabilities": {
+            "economy": 0.9652877344983194,
+            "standard": 0.012122028833139143,
+            "premium": 0.02259023666854153
+          },
+          "expectedLoss": {
+            "economy": 0.13719524100898595,
+            "standard": 1.0104682078354024,
+            "premium": 2.9079852323280972
+          },
+          "signals": [
+            "Pide un dato o una definición",
+            "Pide localizar un dato explícito",
+            "Delimita una respuesta puntual"
+          ],
+          "confidence": 0.9652877344983194,
+          "score": 14
+        },
+        "costDecision": {
+          "minimumTier": "premium",
+          "selectedTier": "premium",
+          "estimatedInputTokens": 19,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 256,
+              "quotedMaxUsd": 0.00006258
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": false,
+              "maxOutputTokens": 640,
+              "quotedMaxUsd": 0.00019333000000000002
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 640,
+              "quotedMaxUsd": 0.00038685
+            }
+          ],
+          "estimatedInputTokenLimit": 576,
+          "checkedMaxUsd": 0.0004704,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-120b-1:0",
+        "answer": "km",
+        "inputTokens": 146,
+        "outputTokens": 16,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.0000315,
+        "baselineUsd": 0.0000315,
+        "savingsUsd": 0,
+        "savingsPct": 0,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 640,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "8f1066e5-3855-4708-a70d-6faf57f9a635",
+        "latencyMs": 263.65,
+        "expectedTier": "economy",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 1,
+      "controls": [
+        {
+          "name": "Símbolo exacto",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "strategy": "adaptive",
+      "expectedTier": "economy",
+      "queryType": "simple",
+      "statusCode": 200,
+      "wallMs": 1175.340338,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "economy",
+        "model": "Amazon Nova Lite",
+        "queryType": "simple",
+        "score": 14,
+        "reasons": [
+          "Pide un dato o una definición",
+          "Pide localizar un dato explícito",
+          "Delimita una respuesta puntual",
+          "La política calibrada asignó la menor pérdida esperada al nivel económico (0.14 unidades de penalización).",
+          "Puntaje 14/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "reasoning",
+          "similarity": 0.3898831719794913,
+          "margin": 0.05130553781287406,
+          "coverage": 1,
+          "recognized": 5,
+          "words": 5,
+          "scores": {
+            "simple": 0.33857763416661724,
+            "generation": 0.23842752165591757,
+            "reasoning": 0.3898831719794913
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "simple",
+          "probabilities": {
+            "economy": 0.9652877344983194,
+            "standard": 0.012122028833139143,
+            "premium": 0.02259023666854153
+          },
+          "expectedLoss": {
+            "economy": 0.13719524100898595,
+            "standard": 1.0104682078354024,
+            "premium": 2.9079852323280972
+          },
+          "signals": [
+            "Pide un dato o una definición",
+            "Pide localizar un dato explícito",
+            "Delimita una respuesta puntual"
+          ],
+          "confidence": 0.9652877344983194,
+          "score": 14
+        },
+        "costDecision": {
+          "minimumTier": "economy",
+          "selectedTier": "economy",
+          "estimatedInputTokens": 19,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": true,
+              "maxOutputTokens": 256,
+              "quotedMaxUsd": 0.00006258
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 640,
+              "quotedMaxUsd": 0.00019333000000000002
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 640,
+              "quotedMaxUsd": 0.00038685
+            }
+          ],
+          "estimatedInputTokenLimit": 576,
+          "checkedMaxUsd": 0.000096,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "amazon.nova-lite-v1:0",
+        "answer": "km\n\nEl uso de «km» como abreviatura de «kilómetro» es estándar en sistemas métricos y está reconocido globalmente en contextos académicos, científicos y cotidianos.",
+        "inputTokens": 73,
+        "outputTokens": 42,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.00001446,
+        "baselineUsd": 0.00003615,
+        "savingsUsd": 0.000021689999999999997,
+        "savingsPct": 60,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 256,
+          "thinkingLevel": null
+        },
+        "providerCalls": 1,
+        "requestId": "1a6819d4-7fbb-476c-a32e-518288af383a",
+        "latencyMs": 423.29,
+        "expectedTier": "economy",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 0.08,
+      "controls": [
+        {
+          "name": "Símbolo exacto",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "strategy": "adaptive",
+      "expectedTier": "standard",
+      "queryType": "generation",
+      "statusCode": 200,
+      "wallMs": 1241.7584180000013,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "standard",
+        "model": "OpenAI gpt-oss-20b",
+        "queryType": "generation",
+        "score": 43,
+        "reasons": [
+          "Especifica formato o audiencia de un entregable",
+          "La política calibrada asignó la menor pérdida esperada al nivel intermedio (0.33 unidades de penalización).",
+          "Puntaje 43/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "simple",
+          "similarity": 0.5680442871678755,
+          "margin": 0.01220781667639792,
+          "coverage": 1,
+          "recognized": 8,
+          "words": 8,
+          "scores": {
+            "simple": 0.5680442871678755,
+            "generation": 0.5558364704914776,
+            "reasoning": 0.46819859391056057
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "generation",
+          "probabilities": {
+            "economy": 0.26476072039036896,
+            "standard": 0.7023850354431158,
+            "premium": 0.032854244166515216
+          },
+          "expectedLoss": {
+            "economy": 1.5690412917188077,
+            "standard": 0.3304692087233994,
+            "premium": 1.4966671966142227
+          },
+          "signals": [
+            "Especifica formato o audiencia de un entregable"
+          ],
+          "confidence": 0.7023850354431158,
+          "score": 43
+        },
+        "costDecision": {
+          "minimumTier": "standard",
+          "selectedTier": "standard",
+          "estimatedInputTokens": 31,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 768,
+              "quotedMaxUsd": 0.00018618
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.00046297
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.0009262499999999999
+            }
+          ],
+          "estimatedInputTokenLimit": 627,
+          "checkedMaxUsd": 0.0005046899999999999,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-20b-1:0",
+        "answer": "Sería cordial: **«¿Podrías enviar el acta a Nora antes del jueves?»**",
+        "inputTokens": 157,
+        "outputTokens": 43,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.00002389,
+        "baselineUsd": 0.00004935,
+        "savingsUsd": 0.00002546,
+        "savingsPct": 51.59067882472138,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 1536,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "ea238244-455a-4dba-af9b-b3fff51dd80c",
+        "latencyMs": 321.09,
+        "expectedTier": "standard",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 0.6666666666666666,
+      "controls": [
+        {
+          "name": "Mantiene Nora",
+          "passed": true
+        },
+        {
+          "name": "Conserva antes del jueves",
+          "passed": true
+        },
+        {
+          "name": "Cortesía",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "strategy": "premium",
+      "expectedTier": "standard",
+      "queryType": "generation",
+      "statusCode": 200,
+      "wallMs": 1191.2264959999993,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "premium",
+        "model": "OpenAI gpt-oss-120b",
+        "queryType": "generation",
+        "score": 43,
+        "reasons": [
+          "Especifica formato o audiencia de un entregable",
+          "La política calibrada asignó la menor pérdida esperada al nivel intermedio (0.33 unidades de penalización).",
+          "La estrategia fija dirige la consulta al nivel premium."
+        ],
+        "strategy": "premium",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "simple",
+          "similarity": 0.5680442871678755,
+          "margin": 0.01220781667639792,
+          "coverage": 1,
+          "recognized": 8,
+          "words": 8,
+          "scores": {
+            "simple": 0.5680442871678755,
+            "generation": 0.5558364704914776,
+            "reasoning": 0.46819859391056057
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "generation",
+          "probabilities": {
+            "economy": 0.26476072039036896,
+            "standard": 0.7023850354431158,
+            "premium": 0.032854244166515216
+          },
+          "expectedLoss": {
+            "economy": 1.5690412917188077,
+            "standard": 0.3304692087233994,
+            "premium": 1.4966671966142227
+          },
+          "signals": [
+            "Especifica formato o audiencia de un entregable"
+          ],
+          "confidence": 0.7023850354431158,
+          "score": 43
+        },
+        "costDecision": {
+          "minimumTier": "premium",
+          "selectedTier": "premium",
+          "estimatedInputTokens": 31,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 768,
+              "quotedMaxUsd": 0.00018618
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": false,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.00046297
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.0009262499999999999
+            }
+          ],
+          "estimatedInputTokenLimit": 627,
+          "checkedMaxUsd": 0.0010156499999999999,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-120b-1:0",
+        "answer": "**Respuesta:**  \nPor favor, envía el acta a Nora antes del jueves.",
+        "inputTokens": 157,
+        "outputTokens": 32,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.00004275,
+        "baselineUsd": 0.00004275,
+        "savingsUsd": 0,
+        "savingsPct": 0,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 1536,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "e8784a74-3a30-41f3-90ba-f715865ca1ca",
+        "latencyMs": 415.17,
+        "expectedTier": "standard",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 0.9523809523809523,
+      "controls": [
+        {
+          "name": "Mantiene Nora",
+          "passed": true
+        },
+        {
+          "name": "Conserva antes del jueves",
+          "passed": true
+        },
+        {
+          "name": "Cortesía",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "strategy": "premium",
+      "expectedTier": "premium",
+      "queryType": "reasoning",
+      "statusCode": 200,
+      "wallMs": 1966.0212570000003,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "premium",
+        "model": "OpenAI gpt-oss-120b",
+        "queryType": "reasoning",
+        "score": 79,
+        "reasons": [
+          "Pide una elección o justificación",
+          "La política calibrada asignó la menor pérdida esperada al nivel premium (0.32 unidades de penalización).",
+          "La estrategia fija dirige la consulta al nivel premium."
+        ],
+        "strategy": "premium",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "reasoning",
+          "similarity": 0.47216564447510917,
+          "margin": 0.10327168835426709,
+          "coverage": 1,
+          "recognized": 16,
+          "words": 16,
+          "scores": {
+            "simple": 0.3688939561208421,
+            "generation": 0.3552714522689516,
+            "reasoning": 0.47216564447510917
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "reasoning",
+          "probabilities": {
+            "economy": 0.08620094744388931,
+            "standard": 0.06539553099299879,
+            "premium": 0.8484035215631118
+          },
+          "expectedLoss": {
+            "economy": 4.372808669801557,
+            "standard": 1.783007990570113,
+            "premium": 0.32399837332466674
+          },
+          "signals": [
+            "Pide una elección o justificación"
+          ],
+          "confidence": 0.8484035215631118,
+          "score": 79
+        },
+        "costDecision": {
+          "minimumTier": "premium",
+          "selectedTier": "premium",
+          "estimatedInputTokens": 38,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 768,
+              "quotedMaxUsd": 0.00018659999999999998
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": false,
+              "maxOutputTokens": 3072,
+              "quotedMaxUsd": 0.0009242599999999999
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 3072,
+              "quotedMaxUsd": 0.0018489
+            }
+          ],
+          "estimatedInputTokenLimit": 654,
+          "checkedMaxUsd": 0.0019412999999999998,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-120b-1:0",
+        "answer": "**Respuesta**  \nNo caben los 9 equipos nuevos. Faltan **2 puertos**.\n\n**Cálculo**  \n- Puertos totales: 48  \n- Ocupados: 41 → Puertos libres = 48 − 41 = **7**  \n- Equipos a conectar: 9 → Necesitan 9 puertos  \n\nNecesidad adicional = 9 − 7 = **2** puertos.\n\n**Supuestos y datos faltantes**  \n- Se asume que cada equipo necesita un puerto único y que no se pueden compartir puertos ni usar hubs.  \n- No se consideran posibles puertos temporales, reconfiguraciones o dispositivos de expansión; si existieran, el cálculo cambiaría.",
+        "inputTokens": 172,
+        "outputTokens": 196,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.00014340000000000002,
+        "baselineUsd": 0.00014340000000000002,
+        "savingsUsd": 0,
+        "savingsPct": 0,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 3072,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "5c435acd-981c-4166-a11a-c32a344b3cf1",
+        "latencyMs": 1165.66,
+        "expectedTier": "premium",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 0.11904761904761904,
+      "controls": [
+        {
+          "name": "Siete libres",
+          "passed": true
+        },
+        {
+          "name": "Déficit de dos",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "strategy": "adaptive",
+      "expectedTier": "premium",
+      "queryType": "reasoning",
+      "statusCode": 200,
+      "wallMs": 1738.3220850000016,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "premium",
+        "model": "OpenAI gpt-oss-120b",
+        "queryType": "reasoning",
+        "score": 79,
+        "reasons": [
+          "Pide una elección o justificación",
+          "La política calibrada asignó la menor pérdida esperada al nivel premium (0.32 unidades de penalización).",
+          "Puntaje 79/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "reasoning",
+          "similarity": 0.47216564447510917,
+          "margin": 0.10327168835426709,
+          "coverage": 1,
+          "recognized": 16,
+          "words": 16,
+          "scores": {
+            "simple": 0.3688939561208421,
+            "generation": 0.3552714522689516,
+            "reasoning": 0.47216564447510917
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "reasoning",
+          "probabilities": {
+            "economy": 0.08620094744388931,
+            "standard": 0.06539553099299879,
+            "premium": 0.8484035215631118
+          },
+          "expectedLoss": {
+            "economy": 4.372808669801557,
+            "standard": 1.783007990570113,
+            "premium": 0.32399837332466674
+          },
+          "signals": [
+            "Pide una elección o justificación"
+          ],
+          "confidence": 0.8484035215631118,
+          "score": 79
+        },
+        "costDecision": {
+          "minimumTier": "premium",
+          "selectedTier": "premium",
+          "estimatedInputTokens": 38,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 768,
+              "quotedMaxUsd": 0.00018659999999999998
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": false,
+              "maxOutputTokens": 3072,
+              "quotedMaxUsd": 0.0009242599999999999
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 3072,
+              "quotedMaxUsd": 0.0018489
+            }
+          ],
+          "estimatedInputTokenLimit": 654,
+          "checkedMaxUsd": 0.0019412999999999998,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-120b-1:0",
+        "answer": "**Respuesta:** No caben; faltan **2 puertos**.\n\n**Cálculo**  \n- Puertos totales: 48  \n- Puertos ya ocupados: 41  \n- Puertos libres actuales = 48 − 41 = **7**  \n- Equipos nuevos que se quieren conectar: 9  \n- Puertos necesarios adicionales = 9 − 7 = **2**  \n\n**Justificación concisa:** Con 7 puertos libres y 9 equipos a conectar, se requieren 2 puertos más para atender la demanda.  \n\n**Supuestos y datos faltantes**  \n- Se asume que cada equipo necesita un puerto exclusivo.  \n- No se consideran posibles soluciones como hub/switch, reubicación de equipos o uso de puertos dinámicos.",
+        "inputTokens": 172,
+        "outputTokens": 216,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.0001554,
+        "baselineUsd": 0.0001554,
+        "savingsUsd": 0,
+        "savingsPct": 0,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 3072,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "185c53ff-1ac8-480e-a5ad-1a10ce3cf088",
+        "latencyMs": 1000.93,
+        "expectedTier": "premium",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 0.12903225806451613,
+      "controls": [
+        {
+          "name": "Siete libres",
+          "passed": true
+        },
+        {
+          "name": "Déficit de dos",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "strategy": "adaptive",
+      "expectedTier": "economy",
+      "queryType": "simple",
+      "statusCode": 200,
+      "wallMs": 1478.8799350000008,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "economy",
+        "model": "Amazon Nova Lite",
+        "queryType": "simple",
+        "score": 13,
+        "reasons": [
+          "Pide un dato o una definición",
+          "Pide localizar un dato explícito",
+          "Delimita una respuesta puntual",
+          "La política calibrada asignó la menor pérdida esperada al nivel económico (0.08 unidades de penalización).",
+          "Puntaje 13/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "simple",
+          "similarity": 0.5135382777716231,
+          "margin": 0.17485748100079862,
+          "coverage": 1,
+          "recognized": 6,
+          "words": 6,
+          "scores": {
+            "simple": 0.5135382777716231,
+            "generation": 0.33868079677082447,
+            "reasoning": 0.32908148330254716
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "simple",
+          "probabilities": {
+            "economy": 0.9772880279607413,
+            "standard": 0.010120584356375091,
+            "premium": 0.012591387682883554
+          },
+          "expectedLoss": {
+            "economy": 0.08319810712716795,
+            "standard": 1.0024708033265084,
+            "premium": 2.941984668238599
+          },
+          "signals": [
+            "Pide un dato o una definición",
+            "Pide localizar un dato explícito",
+            "Delimita una respuesta puntual"
+          ],
+          "confidence": 0.9772880279607413,
+          "score": 13
+        },
+        "costDecision": {
+          "minimumTier": "economy",
+          "selectedTier": "economy",
+          "estimatedInputTokens": 28,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": true,
+              "maxOutputTokens": 256,
+              "quotedMaxUsd": 0.00006311999999999999
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 640,
+              "quotedMaxUsd": 0.00019396000000000002
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 640,
+              "quotedMaxUsd": 0.0003882
+            }
+          ],
+          "estimatedInputTokenLimit": 614,
+          "checkedMaxUsd": 0.00009828,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "amazon.nova-lite-v1:0",
+        "answer": "La responsable es Irene.\n\nLa información del ticket especifica \"responsable: Irene\", lo cual indica que Irene es la persona asignada con la responsabilidad en este contexto.\n\nNo hay más detalles adicionales sobre Irene, como su rol específico o la naturaleza de la responsabilidad, solo el nombre se proporciona en el ticket.",
+        "inputTokens": 84,
+        "outputTokens": 64,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.000020399999999999998,
+        "baselineUsd": 0.000051,
+        "savingsUsd": 0.0000306,
+        "savingsPct": 59.99999999999999,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 256,
+          "thinkingLevel": null
+        },
+        "providerCalls": 1,
+        "requestId": "3335d69e-5e69-4c93-9ce2-85c6a8fcc7ca",
+        "latencyMs": 713.22,
+        "expectedTier": "economy",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 0.038461538461538464,
+      "controls": [
+        {
+          "name": "Solo Irene",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "strategy": "premium",
+      "expectedTier": "economy",
+      "queryType": "simple",
+      "statusCode": 200,
+      "wallMs": 1082.232726000002,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "premium",
+        "model": "OpenAI gpt-oss-120b",
+        "queryType": "simple",
+        "score": 13,
+        "reasons": [
+          "Pide un dato o una definición",
+          "Pide localizar un dato explícito",
+          "Delimita una respuesta puntual",
+          "La política calibrada asignó la menor pérdida esperada al nivel económico (0.08 unidades de penalización).",
+          "La estrategia fija dirige la consulta al nivel premium."
+        ],
+        "strategy": "premium",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "simple",
+          "similarity": 0.5135382777716231,
+          "margin": 0.17485748100079862,
+          "coverage": 1,
+          "recognized": 6,
+          "words": 6,
+          "scores": {
+            "simple": 0.5135382777716231,
+            "generation": 0.33868079677082447,
+            "reasoning": 0.32908148330254716
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "simple",
+          "probabilities": {
+            "economy": 0.9772880279607413,
+            "standard": 0.010120584356375091,
+            "premium": 0.012591387682883554
+          },
+          "expectedLoss": {
+            "economy": 0.08319810712716795,
+            "standard": 1.0024708033265084,
+            "premium": 2.941984668238599
+          },
+          "signals": [
+            "Pide un dato o una definición",
+            "Pide localizar un dato explícito",
+            "Delimita una respuesta puntual"
+          ],
+          "confidence": 0.9772880279607413,
+          "score": 13
+        },
+        "costDecision": {
+          "minimumTier": "premium",
+          "selectedTier": "premium",
+          "estimatedInputTokens": 28,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 256,
+              "quotedMaxUsd": 0.00006311999999999999
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": false,
+              "maxOutputTokens": 640,
+              "quotedMaxUsd": 0.00019396000000000002
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 640,
+              "quotedMaxUsd": 0.0003882
+            }
+          ],
+          "estimatedInputTokenLimit": 614,
+          "checkedMaxUsd": 0.0004761,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-120b-1:0",
+        "answer": "Irene.",
+        "inputTokens": 155,
+        "outputTokens": 17,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.00003345,
+        "baselineUsd": 0.00003345,
+        "savingsUsd": 0,
+        "savingsPct": 0,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 640,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "80ab343f-8f35-4bcb-92a5-66947e41917f",
+        "latencyMs": 243.97,
+        "expectedTier": "economy",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 1,
+      "controls": [
+        {
+          "name": "Solo Irene",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "strategy": "premium",
+      "expectedTier": "standard",
+      "queryType": "generation",
+      "statusCode": 200,
+      "wallMs": 1192.8375120000019,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "premium",
+        "model": "OpenAI gpt-oss-120b",
+        "queryType": "generation",
+        "score": 52,
+        "reasons": [
+          "Solicita transformar texto o datos",
+          "La política calibrada asignó la menor pérdida esperada al nivel intermedio (0.22 unidades de penalización).",
+          "La estrategia fija dirige la consulta al nivel premium."
+        ],
+        "strategy": "premium",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "reasoning",
+          "similarity": 0.3083565542716046,
+          "margin": 0.06930364619380869,
+          "coverage": 1,
+          "recognized": 3,
+          "words": 3,
+          "scores": {
+            "simple": 0.2390529080777959,
+            "generation": 0.21243206781964624,
+            "reasoning": 0.3083565542716046
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "generation",
+          "probabilities": {
+            "economy": 0.07568657876464051,
+            "standard": 0.8508476555111467,
+            "premium": 0.07346576572421272
+          },
+          "expectedLoss": {
+            "economy": 2.069024139643357,
+            "standard": 0.22261811021306593,
+            "premium": 1.0779073918050681
+          },
+          "signals": [
+            "Solicita transformar texto o datos"
+          ],
+          "confidence": 0.8508476555111467,
+          "score": 52
+        },
+        "costDecision": {
+          "minimumTier": "premium",
+          "selectedTier": "premium",
+          "estimatedInputTokens": 30,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 768,
+              "quotedMaxUsd": 0.00018612000000000001
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": false,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.0004629
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.0009260999999999999
+            }
+          ],
+          "estimatedInputTokenLimit": 623,
+          "checkedMaxUsd": 0.00101505,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-120b-1:0",
+        "answer": "**Translation:** “The backup completed at 06:10.”",
+        "inputTokens": 159,
+        "outputTokens": 36,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.000045449999999999993,
+        "baselineUsd": 0.000045449999999999993,
+        "savingsUsd": 0,
+        "savingsPct": 0,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 1536,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "95e15fe9-7c01-47de-af06-39a92be00e10",
+        "latencyMs": 395.38,
+        "expectedTier": "standard",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 0.7692307692307693,
+      "controls": [
+        {
+          "name": "Traduce copia de seguridad",
+          "passed": true
+        },
+        {
+          "name": "Expresa terminación",
+          "passed": true
+        },
+        {
+          "name": "Hora exacta",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "strategy": "adaptive",
+      "expectedTier": "standard",
+      "queryType": "generation",
+      "statusCode": 200,
+      "wallMs": 1175.6873950000008,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "standard",
+        "model": "OpenAI gpt-oss-20b",
+        "queryType": "generation",
+        "score": 52,
+        "reasons": [
+          "Solicita transformar texto o datos",
+          "La política calibrada asignó la menor pérdida esperada al nivel intermedio (0.22 unidades de penalización).",
+          "Puntaje 52/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "reasoning",
+          "similarity": 0.3083565542716046,
+          "margin": 0.06930364619380869,
+          "coverage": 1,
+          "recognized": 3,
+          "words": 3,
+          "scores": {
+            "simple": 0.2390529080777959,
+            "generation": 0.21243206781964624,
+            "reasoning": 0.3083565542716046
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "generation",
+          "probabilities": {
+            "economy": 0.07568657876464051,
+            "standard": 0.8508476555111467,
+            "premium": 0.07346576572421272
+          },
+          "expectedLoss": {
+            "economy": 2.069024139643357,
+            "standard": 0.22261811021306593,
+            "premium": 1.0779073918050681
+          },
+          "signals": [
+            "Solicita transformar texto o datos"
+          ],
+          "confidence": 0.8508476555111467,
+          "score": 52
+        },
+        "costDecision": {
+          "minimumTier": "standard",
+          "selectedTier": "standard",
+          "estimatedInputTokens": 30,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 768,
+              "quotedMaxUsd": 0.00018612000000000001
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.0004629
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.0009260999999999999
+            }
+          ],
+          "estimatedInputTokenLimit": 623,
+          "checkedMaxUsd": 0.00050441,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-20b-1:0",
+        "answer": "The backup finished at 06:10.",
+        "inputTokens": 159,
+        "outputTokens": 39,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.00002283,
+        "baselineUsd": 0.00004725,
+        "savingsUsd": 0.000024420000000000003,
+        "savingsPct": 51.682539682539684,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 1536,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "e0908209-7dc9-4070-89f7-73c4880e192e",
+        "latencyMs": 274.14,
+        "expectedTier": "standard",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 1,
+      "controls": [
+        {
+          "name": "Traduce copia de seguridad",
+          "passed": true
+        },
+        {
+          "name": "Expresa terminación",
+          "passed": true
+        },
+        {
+          "name": "Hora exacta",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "strategy": "adaptive",
+      "expectedTier": "premium",
+      "queryType": "reasoning",
+      "statusCode": 200,
+      "wallMs": 2125.404869000002,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "premium",
+        "model": "OpenAI gpt-oss-120b",
+        "queryType": "reasoning",
+        "score": 84,
+        "reasons": [
+          "Pide una elección o justificación",
+          "La política calibrada asignó la menor pérdida esperada al nivel premium (0.16 unidades de penalización).",
+          "Puntaje 84/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "simple",
+          "similarity": 0.6291037061730729,
+          "margin": 0.006019495217375104,
+          "coverage": 0.8636363636363636,
+          "recognized": 19,
+          "words": 22,
+          "scores": {
+            "simple": 0.6291037061730729,
+            "generation": 0.45278069253792036,
+            "reasoning": 0.6230842109556978
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "reasoning",
+          "probabilities": {
+            "economy": 0.04381545241107858,
+            "standard": 0.02432850737696909,
+            "premium": 0.9318560402119525
+          },
+          "expectedLoss": {
+            "economy": 4.7079372158137005,
+            "standard": 1.9075275328349834,
+            "premium": 0.15577486461020482
+          },
+          "signals": [
+            "Pide una elección o justificación"
+          ],
+          "confidence": 0.9318560402119525,
+          "score": 84
+        },
+        "costDecision": {
+          "minimumTier": "premium",
+          "selectedTier": "premium",
+          "estimatedInputTokens": 54,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 768,
+              "quotedMaxUsd": 0.00018756
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": false,
+              "maxOutputTokens": 3072,
+              "quotedMaxUsd": 0.0009253799999999998
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 3072,
+              "quotedMaxUsd": 0.0018512999999999997
+            }
+          ],
+          "estimatedInputTokenLimit": 716,
+          "checkedMaxUsd": 0.0019505999999999998,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-120b-1:0",
+        "answer": "**Recomendación:** Elegir el trayecto **Sur**.\n\n**Razón de descarte del otro trayecto:**  \n- **Norte** cumple con la disponibilidad (99,95 % ≥ 99,9 %) pero su tiempo de respuesta es de **90 ms**, que supera el límite máximo permitido de **80 ms**. Por ello no satisface el requisito de latencia y queda descartado.  \n\n**Supuestos y datos faltantes:**  \n- Se asume que los valores de disponibilidad y latencia son promedios estables y representativos.  \n- No se consideran otros factores (costo, distancia física, congestión variable, etc.) porque no fueron especificados.  \n\nCon los criterios dados, el trayecto Sur es el único que cumple **ambas** exigencias (≥ 99,9 % de disponibilidad y ≤ 80 ms de latencia).",
+        "inputTokens": 192,
+        "outputTokens": 275,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.00019380000000000002,
+        "baselineUsd": 0.00019380000000000002,
+        "savingsUsd": 0,
+        "savingsPct": 0,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 3072,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "34f3119d-ea8f-4164-97dc-bd48da40bc9c",
+        "latencyMs": 1335.42,
+        "expectedTier": "premium",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 0.1889763779527559,
+      "controls": [
+        {
+          "name": "Menciona trayecto Sur",
+          "passed": true
+        },
+        {
+          "name": "Reconoce 70 ms",
+          "passed": false
+        },
+        {
+          "name": "Reconoce 90 ms",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "strategy": "premium",
+      "expectedTier": "premium",
+      "queryType": "reasoning",
+      "statusCode": 200,
+      "wallMs": 2237.008833,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "premium",
+        "model": "OpenAI gpt-oss-120b",
+        "queryType": "reasoning",
+        "score": 84,
+        "reasons": [
+          "Pide una elección o justificación",
+          "La política calibrada asignó la menor pérdida esperada al nivel premium (0.16 unidades de penalización).",
+          "La estrategia fija dirige la consulta al nivel premium."
+        ],
+        "strategy": "premium",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "simple",
+          "similarity": 0.6291037061730729,
+          "margin": 0.006019495217375104,
+          "coverage": 0.8636363636363636,
+          "recognized": 19,
+          "words": 22,
+          "scores": {
+            "simple": 0.6291037061730729,
+            "generation": 0.45278069253792036,
+            "reasoning": 0.6230842109556978
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "reasoning",
+          "probabilities": {
+            "economy": 0.04381545241107858,
+            "standard": 0.02432850737696909,
+            "premium": 0.9318560402119525
+          },
+          "expectedLoss": {
+            "economy": 4.7079372158137005,
+            "standard": 1.9075275328349834,
+            "premium": 0.15577486461020482
+          },
+          "signals": [
+            "Pide una elección o justificación"
+          ],
+          "confidence": 0.9318560402119525,
+          "score": 84
+        },
+        "costDecision": {
+          "minimumTier": "premium",
+          "selectedTier": "premium",
+          "estimatedInputTokens": 54,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 768,
+              "quotedMaxUsd": 0.00018756
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": false,
+              "maxOutputTokens": 3072,
+              "quotedMaxUsd": 0.0009253799999999998
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 3072,
+              "quotedMaxUsd": 0.0018512999999999997
+            }
+          ],
+          "estimatedInputTokenLimit": 716,
+          "checkedMaxUsd": 0.0019505999999999998,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-120b-1:0",
+        "answer": "**Recomendación:** elegir el trayecto **Sur**.  \n\n**Condición que descarta al trayecto Norte:** **latencia**.  \n- Norte cumple el requisito de disponibilidad (99,95 % ≥ 99,9 %) pero su tiempo de respuesta es de **90 ms**, superior al límite máximo permitido de **80 ms**.  \n- Sur cumple ambos requisitos: disponibilidad de **99,92 %** (≥ 99,9 %) y latencia de **70 ms** (≤ 80 ms).\n\n**Justificación concisa**  \nEl criterio más restrictivo es la latencia (≤ 80 ms). Como Norte no la cumple, queda excluido, mientras que Sur satisface simultáneamente disponibilidad y latencia, por lo que es la única opción viable.  \n\n**Supuestos y datos faltantes**  \n- Se asume que no existen otros factores relevantes (costo, seguridad, capacidad, etc.).  \n- No se cuenta con datos sobre variabilidad de latencia o disponibilidad en diferentes horarios; se evalúan los valores promedio proporcionados.",
+        "inputTokens": 192,
+        "outputTokens": 319,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.00022019999999999999,
+        "baselineUsd": 0.00022019999999999999,
+        "savingsUsd": 0,
+        "savingsPct": 0,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 3072,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "3e1db8d1-9a56-45f0-8175-067b7ba9d5c3",
+        "latencyMs": 1491.65,
+        "expectedTier": "premium",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 0.16216216216216217,
+      "controls": [
+        {
+          "name": "Menciona trayecto Sur",
+          "passed": true
+        },
+        {
+          "name": "Reconoce 70 ms",
+          "passed": true
+        },
+        {
+          "name": "Reconoce 90 ms",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "strategy": "premium",
+      "expectedTier": "economy",
+      "queryType": "simple",
+      "statusCode": 200,
+      "wallMs": 959.4634330000008,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "premium",
+        "model": "OpenAI gpt-oss-120b",
+        "queryType": "simple",
+        "score": 19,
+        "reasons": [
+          "Pide localizar un dato explícito",
+          "Delimita una respuesta puntual",
+          "La política calibrada asignó la menor pérdida esperada al nivel económico (0.46 unidades de penalización).",
+          "La estrategia fija dirige la consulta al nivel premium."
+        ],
+        "strategy": "premium",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "simple",
+          "similarity": 0.4628709044044342,
+          "margin": 0.11314060610966764,
+          "coverage": 1,
+          "recognized": 10,
+          "words": 10,
+          "scores": {
+            "simple": 0.4628709044044342,
+            "generation": 0.29296756429856063,
+            "reasoning": 0.34973029829476654
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "simple",
+          "probabilities": {
+            "economy": 0.8925823079307209,
+            "standard": 0.026127662111395385,
+            "premium": 0.08129002995788372
+          },
+          "expectedLoss": {
+            "economy": 0.45870547401220935,
+            "standard": 1.0551623678464883,
+            "premium": 2.703874585903558
+          },
+          "signals": [
+            "Pide localizar un dato explícito",
+            "Delimita una respuesta puntual"
+          ],
+          "confidence": 0.8925823079307209,
+          "score": 19
+        },
+        "costDecision": {
+          "minimumTier": "premium",
+          "selectedTier": "premium",
+          "estimatedInputTokens": 34,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 256,
+              "quotedMaxUsd": 0.00006348
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": false,
+              "maxOutputTokens": 640,
+              "quotedMaxUsd": 0.00019438
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 640,
+              "quotedMaxUsd": 0.0003891
+            }
+          ],
+          "estimatedInputTokenLimit": 637,
+          "checkedMaxUsd": 0.00047955000000000003,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-120b-1:0",
+        "answer": "3",
+        "inputTokens": 167,
+        "outputTokens": 13,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.00003285,
+        "baselineUsd": 0.00003285,
+        "savingsUsd": 0,
+        "savingsPct": 0,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 640,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "d3d3c09e-d9b4-4b31-8987-6d88ed6f29ae",
+        "latencyMs": 204.06,
+        "expectedTier": "economy",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 1,
+      "controls": [
+        {
+          "name": "Piso exacto",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "strategy": "adaptive",
+      "expectedTier": "economy",
+      "queryType": "simple",
+      "statusCode": 200,
+      "wallMs": 1482.7150970000002,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "economy",
+        "model": "Amazon Nova Lite",
+        "queryType": "simple",
+        "score": 19,
+        "reasons": [
+          "Pide localizar un dato explícito",
+          "Delimita una respuesta puntual",
+          "La política calibrada asignó la menor pérdida esperada al nivel económico (0.46 unidades de penalización).",
+          "Puntaje 19/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "simple",
+          "similarity": 0.4628709044044342,
+          "margin": 0.11314060610966764,
+          "coverage": 1,
+          "recognized": 10,
+          "words": 10,
+          "scores": {
+            "simple": 0.4628709044044342,
+            "generation": 0.29296756429856063,
+            "reasoning": 0.34973029829476654
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "simple",
+          "probabilities": {
+            "economy": 0.8925823079307209,
+            "standard": 0.026127662111395385,
+            "premium": 0.08129002995788372
+          },
+          "expectedLoss": {
+            "economy": 0.45870547401220935,
+            "standard": 1.0551623678464883,
+            "premium": 2.703874585903558
+          },
+          "signals": [
+            "Pide localizar un dato explícito",
+            "Delimita una respuesta puntual"
+          ],
+          "confidence": 0.8925823079307209,
+          "score": 19
+        },
+        "costDecision": {
+          "minimumTier": "economy",
+          "selectedTier": "economy",
+          "estimatedInputTokens": 34,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": true,
+              "maxOutputTokens": 256,
+              "quotedMaxUsd": 0.00006348
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 640,
+              "quotedMaxUsd": 0.00019438
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 640,
+              "quotedMaxUsd": 0.0003891
+            }
+          ],
+          "estimatedInputTokenLimit": 637,
+          "checkedMaxUsd": 0.00009965999999999999,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "amazon.nova-lite-v1:0",
+        "answer": "El piso inmediatamente anterior al 4 es el 3.\n\nLa escalera de este edificio tiene pisos numerados 1, 2, 3 y 4. El piso inmediatamente anterior al 4 es el que está justo por debajo en la secuencia numérica.\n\nSupuestos: La numeración de los pisos sigue un orden consecutivo y ascendente. No hay pisos faltantes entre los pisos numerados.\n\nDatos faltantes: No hay información sobre si hay algún piso sin numerar o pisos fuera de la secuencia dada.",
+        "inputTokens": 95,
+        "outputTokens": 113,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.00003282,
+        "baselineUsd": 0.00008205,
+        "savingsUsd": 0.00004923,
+        "savingsPct": 60,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 256,
+          "thinkingLevel": null
+        },
+        "providerCalls": 1,
+        "requestId": "dad721ca-51bd-45cd-9555-735976173411",
+        "latencyMs": 745.07,
+        "expectedTier": "economy",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 0.02531645569620253,
+      "controls": [
+        {
+          "name": "Piso exacto",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "strategy": "adaptive",
+      "expectedTier": "standard",
+      "queryType": "generation",
+      "statusCode": 200,
+      "wallMs": 1181.9986519999984,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "standard",
+        "model": "OpenAI gpt-oss-20b",
+        "queryType": "generation",
+        "score": 52,
+        "reasons": [
+          "Especifica formato o audiencia de un entregable",
+          "Solicita transformar texto o datos",
+          "La política calibrada asignó la menor pérdida esperada al nivel intermedio (0.02 unidades de penalización).",
+          "Puntaje 52/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "generation",
+          "similarity": 0.5779985024357116,
+          "margin": 0.041738890164785714,
+          "coverage": 1,
+          "recognized": 9,
+          "words": 9,
+          "scores": {
+            "simple": 0.5362596122709259,
+            "generation": 0.5779985024357116,
+            "reasoning": 0.38737690350507126
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "generation",
+          "probabilities": {
+            "economy": 0.011146017519015866,
+            "standard": 0.9861868847880718,
+            "premium": 0.0026670976929121636
+          },
+          "expectedLoss": {
+            "economy": 1.9857092580407045,
+            "standard": 0.016480212904840193,
+            "premium": 1.0196249373451194
+          },
+          "signals": [
+            "Especifica formato o audiencia de un entregable",
+            "Solicita transformar texto o datos"
+          ],
+          "confidence": 0.9861868847880718,
+          "score": 52
+        },
+        "costDecision": {
+          "minimumTier": "standard",
+          "selectedTier": "standard",
+          "estimatedInputTokens": 35,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 768,
+              "quotedMaxUsd": 0.00018642
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.00046324999999999996
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.0009268499999999999
+            }
+          ],
+          "estimatedInputTokenLimit": 642,
+          "checkedMaxUsd": 0.00050574,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-20b-1:0",
+        "answer": "**Laboratorio de redes cierra 7 julio**\n\n*(Titulo breve que mantiene la fecha y el lugar.)*",
+        "inputTokens": 160,
+        "outputTokens": 45,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.000024700000000000004,
+        "baselineUsd": 0.000051,
+        "savingsUsd": 0.000026299999999999996,
+        "savingsPct": 51.56862745098039,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 1536,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "bd999b9e-5847-4b1e-8691-2a33db320dbc",
+        "latencyMs": 368.4,
+        "expectedTier": "standard",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 0.4166666666666667,
+      "controls": [
+        {
+          "name": "Laboratorio de redes",
+          "passed": true
+        },
+        {
+          "name": "Fecha 7 de julio",
+          "passed": false
+        },
+        {
+          "name": "Comunica cierre",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "strategy": "premium",
+      "expectedTier": "standard",
+      "queryType": "generation",
+      "statusCode": 200,
+      "wallMs": 1216.6903639999982,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "premium",
+        "model": "OpenAI gpt-oss-120b",
+        "queryType": "generation",
+        "score": 52,
+        "reasons": [
+          "Especifica formato o audiencia de un entregable",
+          "Solicita transformar texto o datos",
+          "La política calibrada asignó la menor pérdida esperada al nivel intermedio (0.02 unidades de penalización).",
+          "La estrategia fija dirige la consulta al nivel premium."
+        ],
+        "strategy": "premium",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "generation",
+          "similarity": 0.5779985024357116,
+          "margin": 0.041738890164785714,
+          "coverage": 1,
+          "recognized": 9,
+          "words": 9,
+          "scores": {
+            "simple": 0.5362596122709259,
+            "generation": 0.5779985024357116,
+            "reasoning": 0.38737690350507126
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "generation",
+          "probabilities": {
+            "economy": 0.011146017519015866,
+            "standard": 0.9861868847880718,
+            "premium": 0.0026670976929121636
+          },
+          "expectedLoss": {
+            "economy": 1.9857092580407045,
+            "standard": 0.016480212904840193,
+            "premium": 1.0196249373451194
+          },
+          "signals": [
+            "Especifica formato o audiencia de un entregable",
+            "Solicita transformar texto o datos"
+          ],
+          "confidence": 0.9861868847880718,
+          "score": 52
+        },
+        "costDecision": {
+          "minimumTier": "premium",
+          "selectedTier": "premium",
+          "estimatedInputTokens": 35,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 768,
+              "quotedMaxUsd": 0.00018642
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": false,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.00046324999999999996
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.0009268499999999999
+            }
+          ],
+          "estimatedInputTokenLimit": 642,
+          "checkedMaxUsd": 0.0010179,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-120b-1:0",
+        "answer": "**Asunto:** Cierre del Laboratorio de Redes – 7 de julio.",
+        "inputTokens": 160,
+        "outputTokens": 41,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.000048599999999999995,
+        "baselineUsd": 0.000048599999999999995,
+        "savingsUsd": 0,
+        "savingsPct": 0,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 1536,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "62dce00e-ad3a-4fa0-bd99-58dda7d05770",
+        "latencyMs": 429.09,
+        "expectedTier": "standard",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 0.8888888888888888,
+      "controls": [
+        {
+          "name": "Laboratorio de redes",
+          "passed": true
+        },
+        {
+          "name": "Fecha 7 de julio",
+          "passed": true
+        },
+        {
+          "name": "Comunica cierre",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "strategy": "premium",
+      "expectedTier": "premium",
+      "queryType": "reasoning",
+      "statusCode": 200,
+      "wallMs": 2062.831454000003,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "premium",
+        "model": "OpenAI gpt-oss-120b",
+        "queryType": "generation",
+        "score": 36,
+        "reasons": [
+          "Pide calcular, dimensionar o verificar capacidad",
+          "La política calibrada asignó la menor pérdida esperada al nivel intermedio (1.15 unidades de penalización).",
+          "La estrategia fija dirige la consulta al nivel premium."
+        ],
+        "strategy": "premium",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "reasoning",
+          "similarity": 0.33581856766829216,
+          "margin": 0.009261237053271476,
+          "coverage": 1,
+          "recognized": 17,
+          "words": 17,
+          "scores": {
+            "simple": 0.3265573306150207,
+            "generation": 0.3152393049970884,
+            "reasoning": 0.33581856766829216
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "generation",
+          "probabilities": {
+            "economy": 0.6316321420008766,
+            "standard": 0.1072569174522933,
+            "premium": 0.26111094054683015
+          },
+          "expectedLoss": {
+            "economy": 1.5200685376387373,
+            "standard": 1.1538540230945369,
+            "premium": 2.002153343454923
+          },
+          "signals": [
+            "Pide calcular, dimensionar o verificar capacidad"
+          ],
+          "confidence": 0.1072569174522933,
+          "score": 36
+        },
+        "costDecision": {
+          "minimumTier": "premium",
+          "selectedTier": "premium",
+          "estimatedInputTokens": 45,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 768,
+              "quotedMaxUsd": 0.00018701999999999998
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": false,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.0004639499999999999
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.0009283499999999999
+            }
+          ],
+          "estimatedInputTokenLimit": 684,
+          "checkedMaxUsd": 0.0010241999999999999,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-120b-1:0",
+        "answer": "**Respuesta**  \n- **SLA cumplido:** No.  \n- **Duración total de la caída:** 45 min.  \n- **Exceso respecto al tolerado:** 15 min (el SLA permite solo 30 min).  \n\n**Justificación**  \n- La caída comenzó a las 09:50 y finalizó a las 10:35.  \n- Tiempo transcurrido = 10:35 – 09:50 = **45 min**.  \n- El SLA permite **máximo 30 min** de indisponibilidad.  \n- 45 min – 30 min = **15 min** de exceso, por lo que el SLA no se cumple.  \n\n**Supuestos y datos faltantes**  \n- Se asume que el periodo entre 09:50 y 10:35 fue continuo e ininterrumpido.  \n- No se dispone de información sobre posibles períodos parciales de disponibilidad dentro del intervalo.",
+        "inputTokens": 179,
+        "outputTokens": 254,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.00017925,
+        "baselineUsd": 0.00017925,
+        "savingsUsd": 0,
+        "savingsPct": 0,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 1536,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "19eb5bd8-f9b0-4660-ab04-944ca3251c25",
+        "latencyMs": 1308.73,
+        "expectedTier": "premium",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 0.10526315789473684,
+      "controls": [
+        {
+          "name": "Duración 45 minutos",
+          "passed": true
+        },
+        {
+          "name": "Exceso 15 minutos",
+          "passed": true
+        },
+        {
+          "name": "Indica incumplimiento",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "strategy": "adaptive",
+      "expectedTier": "premium",
+      "queryType": "reasoning",
+      "statusCode": 200,
+      "wallMs": 1274.286377999997,
+      "execution": {
+        "version": "$LATEST",
+        "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+      },
+      "body": {
+        "tier": "standard",
+        "model": "OpenAI gpt-oss-20b",
+        "queryType": "generation",
+        "score": 36,
+        "reasons": [
+          "Pide calcular, dimensionar o verificar capacidad",
+          "La política calibrada asignó la menor pérdida esperada al nivel intermedio (1.15 unidades de penalización).",
+          "Puntaje 36/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "balanced",
+        "semanticEvidence": {
+          "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+          "candidate": "reasoning",
+          "similarity": 0.33581856766829216,
+          "margin": 0.009261237053271476,
+          "coverage": 1,
+          "recognized": 17,
+          "words": 17,
+          "scores": {
+            "simple": 0.3265573306150207,
+            "generation": 0.3152393049970884,
+            "reasoning": 0.33581856766829216
+          },
+          "applied": true
+        },
+        "balancedEvidence": {
+          "policy": "balanced-v4",
+          "candidate": "generation",
+          "probabilities": {
+            "economy": 0.6316321420008766,
+            "standard": 0.1072569174522933,
+            "premium": 0.26111094054683015
+          },
+          "expectedLoss": {
+            "economy": 1.5200685376387373,
+            "standard": 1.1538540230945369,
+            "premium": 2.002153343454923
+          },
+          "signals": [
+            "Pide calcular, dimensionar o verificar capacidad"
+          ],
+          "confidence": 0.1072569174522933,
+          "score": 36
+        },
+        "costDecision": {
+          "minimumTier": "standard",
+          "selectedTier": "standard",
+          "estimatedInputTokens": 45,
+          "basis": "estimated-input-and-output-limit",
+          "candidates": [
+            {
+              "tier": "economy",
+              "modelId": "amazon.nova-lite-v1:0",
+              "eligible": false,
+              "maxOutputTokens": 768,
+              "quotedMaxUsd": 0.00018701999999999998
+            },
+            {
+              "tier": "standard",
+              "modelId": "openai.gpt-oss-20b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.0004639499999999999
+            },
+            {
+              "tier": "premium",
+              "modelId": "openai.gpt-oss-120b-1:0",
+              "eligible": true,
+              "maxOutputTokens": 1536,
+              "quotedMaxUsd": 0.0009283499999999999
+            }
+          ],
+          "estimatedInputTokenLimit": 684,
+          "checkedMaxUsd": 0.00050868,
+          "feeCapUsd": 0.0025
+        },
+        "mode": "live",
+        "provider": "bedrock",
+        "modelId": "openai.gpt-oss-20b-1:0",
+        "answer": "No se cumplió el SLA.  \nEl servicio estuvo caído 45 minutos, lo que excede los 30 minutos permitidos en el SLA en **15 minutos**.  \n\n**Duración total de la caída**: 45 minutos.",
+        "inputTokens": 179,
+        "outputTokens": 117,
+        "cachedInputTokens": 0,
+        "tokenSource": "provider",
+        "costUsd": 0.00004763,
+        "baselineUsd": 0.00009705,
+        "savingsUsd": 0.00004942,
+        "savingsPct": 50.922205048943844,
+        "partial": false,
+        "generationPolicy": {
+          "maxOutputTokens": 1536,
+          "thinkingLevel": "low"
+        },
+        "providerCalls": 1,
+        "requestId": "d1d91ea6-35fe-49c3-b547-3de1108784c2",
+        "latencyMs": 516.62,
+        "expectedTier": "premium",
+        "costBasis": "catalog-estimate",
+        "cacheStatus": "off",
+        "billedUsd": null
+      },
+      "rougeLF1": 0.27906976744186046,
+      "controls": [
+        {
+          "name": "Duración 45 minutos",
+          "passed": true
+        },
+        {
+          "name": "Exceso 15 minutos",
+          "passed": true
+        },
+        {
+          "name": "Indica incumplimiento",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "completePairIds": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+  ],
+  "adaptive": {
+    "completed": 12,
+    "attempted": 12,
+    "correct": 11,
+    "accuracy": 0.9166666666666666,
+    "costUsd": 0.0007114900000000001,
+    "usdPer1k": 0.05929083333333334,
+    "meanLatencyMs": 655.12,
+    "meanLatencyByTypeMs": {
+      "simple": 765.5575,
+      "generation": 332.83,
+      "reasoning": 866.9725
+    },
+    "meanRougeL": 0.339624472205389,
+    "controlsPassed": 21,
+    "controlCount": 27,
+    "partial": 0
+  },
+  "premium": {
+    "completed": 12,
+    "attempted": 12,
+    "correct": 4,
+    "accuracy": 0.3333333333333333,
+    "costUsd": 0.0009475499999999999,
+    "usdPer1k": 0.07896249999999999,
+    "meanLatencyMs": 612.4766666666668,
+    "meanLatencyByTypeMs": {
+      "simple": 286.415,
+      "generation": 398.3675,
+      "reasoning": 1152.6475
+    },
+    "meanRougeL": 0.686882298724404,
+    "controlsPassed": 26,
+    "controlCount": 27,
+    "partial": 0
+  },
+  "savingPercent": 24.912669516120513,
+  "routingEfficiencyScore": 39.177807098342825,
+  "load": {
+    "concurrency": 3,
+    "seconds": 19.286426237,
+    "throughput": 0.622199253119203,
+    "executionStreams": [
+      "2026/12/05/[$LATEST]cc2b9156c1d44b5a9e5a416dbefd94c6",
+      "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354",
+      "2026/12/05/[$LATEST]aeee256484334b8fa7461836509ae250"
+    ],
+    "metrics": {
+      "completed": 12,
+      "attempted": 12,
+      "correct": 11,
+      "accuracy": 0.9166666666666666,
+      "costUsd": 0.00068119,
+      "usdPer1k": 0.05676583333333334,
+      "meanLatencyMs": 863.5866666666667,
+      "meanLatencyByTypeMs": {
+        "simple": 997.3874999999999,
+        "generation": 315.8675,
+        "reasoning": 1277.5049999999999
+      },
+      "meanRougeL": 0.36270164890454676,
+      "controlsPassed": 22,
+      "controlCount": 27,
+      "partial": 0
+    },
+    "rows": [
+      {
+        "id": "P01",
+        "strategy": "adaptive",
+        "expectedTier": "economy",
+        "queryType": "simple",
+        "statusCode": 200,
+        "wallMs": 5760.285067999997,
+        "execution": {
+          "version": "$LATEST",
+          "stream": "2026/12/05/[$LATEST]cc2b9156c1d44b5a9e5a416dbefd94c6"
+        },
+        "body": {
+          "tier": "economy",
+          "model": "Amazon Nova Lite",
+          "queryType": "simple",
+          "score": 18,
+          "reasons": [
+            "Delimita una respuesta puntual",
+            "La política calibrada asignó la menor pérdida esperada al nivel económico (0.39 unidades de penalización).",
+            "Puntaje 18/100. Intermedio desde 35 y premium desde 70."
+          ],
+          "strategy": "adaptive",
+          "classifier": "balanced",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.45529034189019113,
+            "margin": 0.05524602108347709,
+            "coverage": 0.9,
+            "recognized": 9,
+            "words": 10,
+            "scores": {
+              "simple": 0.45529034189019113,
+              "generation": 0.39848384440430085,
+              "reasoning": 0.40004432080671404
+            },
+            "applied": true
+          },
+          "balancedEvidence": {
+            "policy": "balanced-v4",
+            "candidate": "simple",
+            "probabilities": {
+              "economy": 0.888942918985404,
+              "standard": 0.056654964406990714,
+              "premium": 0.05440211660760514
+            },
+            "expectedLoss": {
+              "economy": 0.38532051185200716,
+              "standard": 0.9977471522006143,
+              "premium": 2.723483721363203
+            },
+            "signals": [
+              "Delimita una respuesta puntual"
+            ],
+            "confidence": 0.888942918985404,
+            "score": 18
+          },
+          "costDecision": {
+            "minimumTier": "economy",
+            "selectedTier": "economy",
+            "estimatedInputTokens": 23,
+            "basis": "estimated-input-and-output-limit",
+            "candidates": [
+              {
+                "tier": "economy",
+                "modelId": "amazon.nova-lite-v1:0",
+                "eligible": true,
+                "maxOutputTokens": 256,
+                "quotedMaxUsd": 0.00006282
+              },
+              {
+                "tier": "standard",
+                "modelId": "openai.gpt-oss-20b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 640,
+                "quotedMaxUsd": 0.00019361
+              },
+              {
+                "tier": "premium",
+                "modelId": "openai.gpt-oss-120b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 640,
+                "quotedMaxUsd": 0.00038745
+              }
+            ],
+            "estimatedInputTokenLimit": 592,
+            "checkedMaxUsd": 0.00009696,
+            "feeCapUsd": 0.0025
+          },
+          "mode": "live",
+          "provider": "bedrock",
+          "modelId": "amazon.nova-lite-v1:0",
+          "answer": "443\n\nEste número de puerto es estándar para el protocolo HTTPS, que es la versión segura de HTTP. HTTPS utiliza TLS/SSL para encriptar los datos que se transmiten entre el servidor y el cliente. El uso del puerto 443 garantiza que las comunicaciones sean seguras.  \n\nSupongo que la pregunta se refiere al puerto TCP estándar para HTTPS, pero no se menciona el contexto de la pregunta ni se especifica si se refiere a configuraciones personalizadas o entornos específicos.",
+          "inputTokens": 76,
+          "outputTokens": 104,
+          "cachedInputTokens": 0,
+          "tokenSource": "provider",
+          "costUsd": 0.00002952,
+          "baselineUsd": 0.00007379999999999999,
+          "savingsUsd": 0.00004427999999999999,
+          "savingsPct": 59.99999999999999,
+          "partial": false,
+          "generationPolicy": {
+            "maxOutputTokens": 256,
+            "thinkingLevel": null
+          },
+          "providerCalls": 1,
+          "requestId": "2caad1ce-ce57-430f-a03c-ee47d52e2830",
+          "latencyMs": 2119.7,
+          "expectedTier": "economy",
+          "costBasis": "catalog-estimate",
+          "cacheStatus": "off",
+          "billedUsd": null
+        },
+        "rougeLF1": 0.025,
+        "controls": [
+          {
+            "name": "Puerto exacto",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "id": "P02",
+        "strategy": "adaptive",
+        "expectedTier": "standard",
+        "queryType": "generation",
+        "statusCode": 200,
+        "wallMs": 2965.2412849999964,
+        "execution": {
+          "version": "$LATEST",
+          "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+        },
+        "body": {
+          "tier": "standard",
+          "model": "OpenAI gpt-oss-20b",
+          "queryType": "generation",
+          "score": 50,
+          "reasons": [
+            "Especifica formato o audiencia de un entregable",
+            "La política calibrada asignó la menor pérdida esperada al nivel intermedio (0.12 unidades de penalización).",
+            "Puntaje 50/100. Intermedio desde 35 y premium desde 70."
+          ],
+          "strategy": "adaptive",
+          "classifier": "balanced",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.48858702467860526,
+            "margin": 0.16867340293430327,
+            "coverage": 1,
+            "recognized": 11,
+            "words": 11,
+            "scores": {
+              "simple": 0.31102285017252373,
+              "generation": 0.48858702467860526,
+              "reasoning": 0.319913621744302
+            },
+            "applied": true
+          },
+          "balancedEvidence": {
+            "policy": "balanced-v4",
+            "candidate": "generation",
+            "probabilities": {
+              "economy": 0.06830238860257506,
+              "standard": 0.9081003703084596,
+              "premium": 0.02359724108896551
+            },
+            "expectedLoss": {
+              "economy": 1.9341869460617467,
+              "standard": 0.11549687078050608,
+              "premium": 1.1130075361161849
+            },
+            "signals": [
+              "Especifica formato o audiencia de un entregable"
+            ],
+            "confidence": 0.9081003703084596,
+            "score": 50
+          },
+          "costDecision": {
+            "minimumTier": "standard",
+            "selectedTier": "standard",
+            "estimatedInputTokens": 30,
+            "basis": "estimated-input-and-output-limit",
+            "candidates": [
+              {
+                "tier": "economy",
+                "modelId": "amazon.nova-lite-v1:0",
+                "eligible": false,
+                "maxOutputTokens": 768,
+                "quotedMaxUsd": 0.00018612000000000001
+              },
+              {
+                "tier": "standard",
+                "modelId": "openai.gpt-oss-20b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 1536,
+                "quotedMaxUsd": 0.0004629
+              },
+              {
+                "tier": "premium",
+                "modelId": "openai.gpt-oss-120b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 1536,
+                "quotedMaxUsd": 0.0009260999999999999
+              }
+            ],
+            "estimatedInputTokenLimit": 619,
+            "checkedMaxUsd": 0.00050413,
+            "feeCapUsd": 0.0025
+          },
+          "mode": "live",
+          "provider": "bedrock",
+          "modelId": "openai.gpt-oss-20b-1:0",
+          "answer": "La impresora del piso 3 volverá a funcionar a las 11:20.",
+          "inputTokens": 159,
+          "outputTokens": 31,
+          "cachedInputTokens": 0,
+          "tokenSource": "provider",
+          "costUsd": 0.00002043,
+          "baselineUsd": 0.000042449999999999995,
+          "savingsUsd": 0.000022019999999999996,
+          "savingsPct": 51.87279151943462,
+          "partial": false,
+          "generationPolicy": {
+            "maxOutputTokens": 1536,
+            "thinkingLevel": "low"
+          },
+          "providerCalls": 1,
+          "requestId": "447a5760-be63-429f-b6bf-985c53f32440",
+          "latencyMs": 279.96,
+          "expectedTier": "standard",
+          "costBasis": "catalog-estimate",
+          "cacheStatus": "off",
+          "billedUsd": null
+        },
+        "rougeLF1": 1,
+        "controls": [
+          {
+            "name": "Menciona impresora",
+            "passed": true
+          },
+          {
+            "name": "Conserva piso 3",
+            "passed": true
+          },
+          {
+            "name": "Conserva hora 11:20",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "P03",
+        "strategy": "adaptive",
+        "expectedTier": "premium",
+        "queryType": "reasoning",
+        "statusCode": 200,
+        "wallMs": 3688.4795440000016,
+        "execution": {
+          "version": "$LATEST",
+          "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+        },
+        "body": {
+          "tier": "premium",
+          "model": "OpenAI gpt-oss-120b",
+          "queryType": "reasoning",
+          "score": 88,
+          "reasons": [
+            "Pide localizar un dato explícito",
+            "Especifica formato o audiencia de un entregable",
+            "Pide una elección o justificación",
+            "La política calibrada asignó la menor pérdida esperada al nivel premium (0.02 unidades de penalización).",
+            "Puntaje 88/100. Intermedio desde 35 y premium desde 70."
+          ],
+          "strategy": "adaptive",
+          "classifier": "balanced",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.6374472056855547,
+            "margin": 0.08457599260924176,
+            "coverage": 1,
+            "recognized": 21,
+            "words": 21,
+            "scores": {
+              "simple": 0.5528712130763129,
+              "generation": 0.3267387466469386,
+              "reasoning": 0.6374472056855547
+            },
+            "applied": true
+          },
+          "balancedEvidence": {
+            "policy": "balanced-v4",
+            "candidate": "reasoning",
+            "probabilities": {
+              "economy": 0.005825950982258213,
+              "standard": 0.0009685162258531057,
+              "premium": 0.9932055327918887
+            },
+            "expectedLoss": {
+              "economy": 4.9679646964111495,
+              "standard": 1.9922370165660357,
+              "premium": 0.018446369172627746
+            },
+            "signals": [
+              "Pide localizar un dato explícito",
+              "Especifica formato o audiencia de un entregable",
+              "Pide una elección o justificación",
+              "Relaciona restricciones, alternativas o dependencias",
+              "Pide calcular, dimensionar o verificar capacidad"
+            ],
+            "confidence": 0.9932055327918887,
+            "score": 88
+          },
+          "costDecision": {
+            "minimumTier": "premium",
+            "selectedTier": "premium",
+            "estimatedInputTokens": 48,
+            "basis": "estimated-input-and-output-limit",
+            "candidates": [
+              {
+                "tier": "economy",
+                "modelId": "amazon.nova-lite-v1:0",
+                "eligible": false,
+                "maxOutputTokens": 768,
+                "quotedMaxUsd": 0.0001872
+              },
+              {
+                "tier": "standard",
+                "modelId": "openai.gpt-oss-20b-1:0",
+                "eligible": false,
+                "maxOutputTokens": 3072,
+                "quotedMaxUsd": 0.00092496
+              },
+              {
+                "tier": "premium",
+                "modelId": "openai.gpt-oss-120b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 3072,
+                "quotedMaxUsd": 0.0018503999999999999
+              }
+            ],
+            "estimatedInputTokenLimit": 693,
+            "checkedMaxUsd": 0.00194715,
+            "feeCapUsd": 0.0025
+          },
+          "mode": "live",
+          "provider": "bedrock",
+          "modelId": "openai.gpt-oss-120b-1:0",
+          "answer": "**Respuesta:** El plan Beta conviene; ahorra 20 soles al mes.\n\n**Cálculo en una oración:** Alfa cuesta 15 soles × 6 incidencias = 90 soles, mientras que Beta cuesta 70 soles; por lo tanto, Beta es 20 soles más barato.",
+          "inputTokens": 175,
+          "outputTokens": 114,
+          "cachedInputTokens": 0,
+          "tokenSource": "provider",
+          "costUsd": 0.00009465,
+          "baselineUsd": 0.00009465,
+          "savingsUsd": 0,
+          "savingsPct": 0,
+          "partial": false,
+          "generationPolicy": {
+            "maxOutputTokens": 3072,
+            "thinkingLevel": "low"
+          },
+          "providerCalls": 1,
+          "requestId": "ce2ffdf6-1e06-42c0-a00c-3c12758f33f9",
+          "latencyMs": 701.63,
+          "expectedTier": "premium",
+          "costBasis": "catalog-estimate",
+          "cacheStatus": "off",
+          "billedUsd": null
+        },
+        "rougeLF1": 0.3076923076923077,
+        "controls": [
+          {
+            "name": "Identifica Beta",
+            "passed": true
+          },
+          {
+            "name": "Calcula 90 soles",
+            "passed": true
+          },
+          {
+            "name": "Calcula 20 soles de diferencia",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "P04",
+        "strategy": "adaptive",
+        "expectedTier": "economy",
+        "queryType": "simple",
+        "statusCode": 200,
+        "wallMs": 3317.828308999997,
+        "execution": {
+          "version": "$LATEST",
+          "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+        },
+        "body": {
+          "tier": "economy",
+          "model": "Amazon Nova Lite",
+          "queryType": "simple",
+          "score": 14,
+          "reasons": [
+            "Pide un dato o una definición",
+            "Pide localizar un dato explícito",
+            "Delimita una respuesta puntual",
+            "La política calibrada asignó la menor pérdida esperada al nivel económico (0.14 unidades de penalización).",
+            "Puntaje 14/100. Intermedio desde 35 y premium desde 70."
+          ],
+          "strategy": "adaptive",
+          "classifier": "balanced",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.3898831719794913,
+            "margin": 0.05130553781287406,
+            "coverage": 1,
+            "recognized": 5,
+            "words": 5,
+            "scores": {
+              "simple": 0.33857763416661724,
+              "generation": 0.23842752165591757,
+              "reasoning": 0.3898831719794913
+            },
+            "applied": true
+          },
+          "balancedEvidence": {
+            "policy": "balanced-v4",
+            "candidate": "simple",
+            "probabilities": {
+              "economy": 0.9652877344983194,
+              "standard": 0.012122028833139143,
+              "premium": 0.02259023666854153
+            },
+            "expectedLoss": {
+              "economy": 0.13719524100898595,
+              "standard": 1.0104682078354024,
+              "premium": 2.9079852323280972
+            },
+            "signals": [
+              "Pide un dato o una definición",
+              "Pide localizar un dato explícito",
+              "Delimita una respuesta puntual"
+            ],
+            "confidence": 0.9652877344983194,
+            "score": 14
+          },
+          "costDecision": {
+            "minimumTier": "economy",
+            "selectedTier": "economy",
+            "estimatedInputTokens": 19,
+            "basis": "estimated-input-and-output-limit",
+            "candidates": [
+              {
+                "tier": "economy",
+                "modelId": "amazon.nova-lite-v1:0",
+                "eligible": true,
+                "maxOutputTokens": 256,
+                "quotedMaxUsd": 0.00006258
+              },
+              {
+                "tier": "standard",
+                "modelId": "openai.gpt-oss-20b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 640,
+                "quotedMaxUsd": 0.00019333000000000002
+              },
+              {
+                "tier": "premium",
+                "modelId": "openai.gpt-oss-120b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 640,
+                "quotedMaxUsd": 0.00038685
+              }
+            ],
+            "estimatedInputTokenLimit": 576,
+            "checkedMaxUsd": 0.000096,
+            "feeCapUsd": 0.0025
+          },
+          "mode": "live",
+          "provider": "bedrock",
+          "modelId": "amazon.nova-lite-v1:0",
+          "answer": "km\n\nSin más detalles adicionales, se puede asumir que se refiere a la abreviatura en español estándar.",
+          "inputTokens": 73,
+          "outputTokens": 23,
+          "cachedInputTokens": 0,
+          "tokenSource": "provider",
+          "costUsd": 0.000009899999999999998,
+          "baselineUsd": 0.00002475,
+          "savingsUsd": 0.00001485,
+          "savingsPct": 60,
+          "partial": false,
+          "generationPolicy": {
+            "maxOutputTokens": 256,
+            "thinkingLevel": null
+          },
+          "providerCalls": 1,
+          "requestId": "5312492d-bac9-4be1-8921-37fd6b9e6b90",
+          "latencyMs": 394.6,
+          "expectedTier": "economy",
+          "costBasis": "catalog-estimate",
+          "cacheStatus": "off",
+          "billedUsd": null
+        },
+        "rougeLF1": 0.1111111111111111,
+        "controls": [
+          {
+            "name": "Símbolo exacto",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "id": "P05",
+        "strategy": "adaptive",
+        "expectedTier": "standard",
+        "queryType": "generation",
+        "statusCode": 200,
+        "wallMs": 2999.897939000002,
+        "execution": {
+          "version": "$LATEST",
+          "stream": "2026/12/05/[$LATEST]cc2b9156c1d44b5a9e5a416dbefd94c6"
+        },
+        "body": {
+          "tier": "standard",
+          "model": "OpenAI gpt-oss-20b",
+          "queryType": "generation",
+          "score": 43,
+          "reasons": [
+            "Especifica formato o audiencia de un entregable",
+            "La política calibrada asignó la menor pérdida esperada al nivel intermedio (0.33 unidades de penalización).",
+            "Puntaje 43/100. Intermedio desde 35 y premium desde 70."
+          ],
+          "strategy": "adaptive",
+          "classifier": "balanced",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.5680442871678755,
+            "margin": 0.01220781667639792,
+            "coverage": 1,
+            "recognized": 8,
+            "words": 8,
+            "scores": {
+              "simple": 0.5680442871678755,
+              "generation": 0.5558364704914776,
+              "reasoning": 0.46819859391056057
+            },
+            "applied": true
+          },
+          "balancedEvidence": {
+            "policy": "balanced-v4",
+            "candidate": "generation",
+            "probabilities": {
+              "economy": 0.26476072039036896,
+              "standard": 0.7023850354431158,
+              "premium": 0.032854244166515216
+            },
+            "expectedLoss": {
+              "economy": 1.5690412917188077,
+              "standard": 0.3304692087233994,
+              "premium": 1.4966671966142227
+            },
+            "signals": [
+              "Especifica formato o audiencia de un entregable"
+            ],
+            "confidence": 0.7023850354431158,
+            "score": 43
+          },
+          "costDecision": {
+            "minimumTier": "standard",
+            "selectedTier": "standard",
+            "estimatedInputTokens": 31,
+            "basis": "estimated-input-and-output-limit",
+            "candidates": [
+              {
+                "tier": "economy",
+                "modelId": "amazon.nova-lite-v1:0",
+                "eligible": false,
+                "maxOutputTokens": 768,
+                "quotedMaxUsd": 0.00018618
+              },
+              {
+                "tier": "standard",
+                "modelId": "openai.gpt-oss-20b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 1536,
+                "quotedMaxUsd": 0.00046297
+              },
+              {
+                "tier": "premium",
+                "modelId": "openai.gpt-oss-120b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 1536,
+                "quotedMaxUsd": 0.0009262499999999999
+              }
+            ],
+            "estimatedInputTokenLimit": 627,
+            "checkedMaxUsd": 0.0005046899999999999,
+            "feeCapUsd": 0.0025
+          },
+          "mode": "live",
+          "provider": "bedrock",
+          "modelId": "openai.gpt-oss-20b-1:0",
+          "answer": "Por favor, envía el acta a Nora antes del jueves.",
+          "inputTokens": 157,
+          "outputTokens": 29,
+          "cachedInputTokens": 0,
+          "tokenSource": "provider",
+          "costUsd": 0.000019689999999999996,
+          "baselineUsd": 0.000040950000000000006,
+          "savingsUsd": 0.00002126000000000001,
+          "savingsPct": 51.91697191697194,
+          "partial": false,
+          "generationPolicy": {
+            "maxOutputTokens": 1536,
+            "thinkingLevel": "low"
+          },
+          "providerCalls": 1,
+          "requestId": "9cac603c-9e06-435b-b4a2-07ffcd6eb5b7",
+          "latencyMs": 251.24,
+          "expectedTier": "standard",
+          "costBasis": "catalog-estimate",
+          "cacheStatus": "off",
+          "billedUsd": null
+        },
+        "rougeLF1": 1,
+        "controls": [
+          {
+            "name": "Mantiene Nora",
+            "passed": true
+          },
+          {
+            "name": "Conserva antes del jueves",
+            "passed": true
+          },
+          {
+            "name": "Cortesía",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "P06",
+        "strategy": "adaptive",
+        "expectedTier": "premium",
+        "queryType": "reasoning",
+        "statusCode": 200,
+        "wallMs": 5752.695488999998,
+        "execution": {
+          "version": "$LATEST",
+          "stream": "2026/12/05/[$LATEST]aeee256484334b8fa7461836509ae250"
+        },
+        "body": {
+          "tier": "premium",
+          "model": "OpenAI gpt-oss-120b",
+          "queryType": "reasoning",
+          "score": 79,
+          "reasons": [
+            "Pide una elección o justificación",
+            "La política calibrada asignó la menor pérdida esperada al nivel premium (0.32 unidades de penalización).",
+            "Puntaje 79/100. Intermedio desde 35 y premium desde 70."
+          ],
+          "strategy": "adaptive",
+          "classifier": "balanced",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.47216564447510917,
+            "margin": 0.10327168835426709,
+            "coverage": 1,
+            "recognized": 16,
+            "words": 16,
+            "scores": {
+              "simple": 0.3688939561208421,
+              "generation": 0.3552714522689516,
+              "reasoning": 0.47216564447510917
+            },
+            "applied": true
+          },
+          "balancedEvidence": {
+            "policy": "balanced-v4",
+            "candidate": "reasoning",
+            "probabilities": {
+              "economy": 0.08620094744388931,
+              "standard": 0.06539553099299879,
+              "premium": 0.8484035215631118
+            },
+            "expectedLoss": {
+              "economy": 4.372808669801557,
+              "standard": 1.783007990570113,
+              "premium": 0.32399837332466674
+            },
+            "signals": [
+              "Pide una elección o justificación"
+            ],
+            "confidence": 0.8484035215631118,
+            "score": 79
+          },
+          "costDecision": {
+            "minimumTier": "premium",
+            "selectedTier": "premium",
+            "estimatedInputTokens": 38,
+            "basis": "estimated-input-and-output-limit",
+            "candidates": [
+              {
+                "tier": "economy",
+                "modelId": "amazon.nova-lite-v1:0",
+                "eligible": false,
+                "maxOutputTokens": 768,
+                "quotedMaxUsd": 0.00018659999999999998
+              },
+              {
+                "tier": "standard",
+                "modelId": "openai.gpt-oss-20b-1:0",
+                "eligible": false,
+                "maxOutputTokens": 3072,
+                "quotedMaxUsd": 0.0009242599999999999
+              },
+              {
+                "tier": "premium",
+                "modelId": "openai.gpt-oss-120b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 3072,
+                "quotedMaxUsd": 0.0018489
+              }
+            ],
+            "estimatedInputTokenLimit": 654,
+            "checkedMaxUsd": 0.0019412999999999998,
+            "feeCapUsd": 0.0025
+          },
+          "mode": "live",
+          "provider": "bedrock",
+          "modelId": "openai.gpt-oss-120b-1:0",
+          "answer": "**Respuesta:** No caben los 9 equipos; faltan 2 puertos.\n\n**Justificación:**  \n- Puertos totales: 48  \n- Puertos ya ocupados: 41  \n- Puertos libres = 48 − 41 = **7**  \n\nPara conectar 9 equipos se necesitarían 9 puertos libres. Como solo hay 7 libres, la diferencia es:\n\n9 − 7 = **2** puertos insuficientes.\n\n**Supuestos y datos faltantes:**  \n- Se asume que cada equipo requiere un puerto único.  \n- No se consideró la posibilidad de usar hubs, switchs u otra infraestructura para expandir la capacidad.  \n- No se cuenta con información sobre posibles puertos reservados o en mantenimiento.",
+          "inputTokens": 172,
+          "outputTokens": 205,
+          "cachedInputTokens": 0,
+          "tokenSource": "provider",
+          "costUsd": 0.0001488,
+          "baselineUsd": 0.0001488,
+          "savingsUsd": 0,
+          "savingsPct": 0,
+          "partial": false,
+          "generationPolicy": {
+            "maxOutputTokens": 3072,
+            "thinkingLevel": "low"
+          },
+          "providerCalls": 1,
+          "requestId": "b7b30347-1842-4826-b480-3ba3773b1056",
+          "latencyMs": 2520.43,
+          "expectedTier": "premium",
+          "costBasis": "catalog-estimate",
+          "cacheStatus": "off",
+          "billedUsd": null
+        },
+        "rougeLF1": 0.125,
+        "controls": [
+          {
+            "name": "Siete libres",
+            "passed": true
+          },
+          {
+            "name": "Déficit de dos",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "P07",
+        "strategy": "adaptive",
+        "expectedTier": "economy",
+        "queryType": "simple",
+        "statusCode": 200,
+        "wallMs": 3343.9198350000006,
+        "execution": {
+          "version": "$LATEST",
+          "stream": "2026/12/05/[$LATEST]aeee256484334b8fa7461836509ae250"
+        },
+        "body": {
+          "tier": "economy",
+          "model": "Amazon Nova Lite",
+          "queryType": "simple",
+          "score": 13,
+          "reasons": [
+            "Pide un dato o una definición",
+            "Pide localizar un dato explícito",
+            "Delimita una respuesta puntual",
+            "La política calibrada asignó la menor pérdida esperada al nivel económico (0.08 unidades de penalización).",
+            "Puntaje 13/100. Intermedio desde 35 y premium desde 70."
+          ],
+          "strategy": "adaptive",
+          "classifier": "balanced",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.5135382777716231,
+            "margin": 0.17485748100079862,
+            "coverage": 1,
+            "recognized": 6,
+            "words": 6,
+            "scores": {
+              "simple": 0.5135382777716231,
+              "generation": 0.33868079677082447,
+              "reasoning": 0.32908148330254716
+            },
+            "applied": true
+          },
+          "balancedEvidence": {
+            "policy": "balanced-v4",
+            "candidate": "simple",
+            "probabilities": {
+              "economy": 0.9772880279607413,
+              "standard": 0.010120584356375091,
+              "premium": 0.012591387682883554
+            },
+            "expectedLoss": {
+              "economy": 0.08319810712716795,
+              "standard": 1.0024708033265084,
+              "premium": 2.941984668238599
+            },
+            "signals": [
+              "Pide un dato o una definición",
+              "Pide localizar un dato explícito",
+              "Delimita una respuesta puntual"
+            ],
+            "confidence": 0.9772880279607413,
+            "score": 13
+          },
+          "costDecision": {
+            "minimumTier": "economy",
+            "selectedTier": "economy",
+            "estimatedInputTokens": 28,
+            "basis": "estimated-input-and-output-limit",
+            "candidates": [
+              {
+                "tier": "economy",
+                "modelId": "amazon.nova-lite-v1:0",
+                "eligible": true,
+                "maxOutputTokens": 256,
+                "quotedMaxUsd": 0.00006311999999999999
+              },
+              {
+                "tier": "standard",
+                "modelId": "openai.gpt-oss-20b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 640,
+                "quotedMaxUsd": 0.00019396000000000002
+              },
+              {
+                "tier": "premium",
+                "modelId": "openai.gpt-oss-120b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 640,
+                "quotedMaxUsd": 0.0003882
+              }
+            ],
+            "estimatedInputTokenLimit": 614,
+            "checkedMaxUsd": 0.00009828,
+            "feeCapUsd": 0.0025
+          },
+          "mode": "live",
+          "provider": "bedrock",
+          "modelId": "amazon.nova-lite-v1:0",
+          "answer": "La responsable es Irene.\n\nLa información en el ticket claramente indica «responsable: Irene», lo que significa que Irene es la persona encargada de la tarea o responsabilidad mencionada.\n\nSupuestos:\n- El ticket es legible y se entiende correctamente.\n- No hay errores tipográficos en el nombre.\n\nDatos faltantes:\n- Información adicional sobre la tarea o responsabilidad de Irene.\n- Contexto completo del ticket (por ejemplo, fecha, tipo de evento, etc.).",
+          "inputTokens": 84,
+          "outputTokens": 97,
+          "cachedInputTokens": 0,
+          "tokenSource": "provider",
+          "costUsd": 0.000028319999999999997,
+          "baselineUsd": 0.0000708,
+          "savingsUsd": 0.00004248,
+          "savingsPct": 60,
+          "partial": false,
+          "generationPolicy": {
+            "maxOutputTokens": 256,
+            "thinkingLevel": null
+          },
+          "providerCalls": 1,
+          "requestId": "a49ae300-03d6-4a93-920f-e32eebfb03ef",
+          "latencyMs": 718.02,
+          "expectedTier": "economy",
+          "costBasis": "catalog-estimate",
+          "cacheStatus": "off",
+          "billedUsd": null
+        },
+        "rougeLF1": 0.029850746268656716,
+        "controls": [
+          {
+            "name": "Solo Irene",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "id": "P08",
+        "strategy": "adaptive",
+        "expectedTier": "standard",
+        "queryType": "generation",
+        "statusCode": 200,
+        "wallMs": 3251.456315000003,
+        "execution": {
+          "version": "$LATEST",
+          "stream": "2026/12/05/[$LATEST]cc2b9156c1d44b5a9e5a416dbefd94c6"
+        },
+        "body": {
+          "tier": "standard",
+          "model": "OpenAI gpt-oss-20b",
+          "queryType": "generation",
+          "score": 52,
+          "reasons": [
+            "Solicita transformar texto o datos",
+            "La política calibrada asignó la menor pérdida esperada al nivel intermedio (0.22 unidades de penalización).",
+            "Puntaje 52/100. Intermedio desde 35 y premium desde 70."
+          ],
+          "strategy": "adaptive",
+          "classifier": "balanced",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.3083565542716046,
+            "margin": 0.06930364619380869,
+            "coverage": 1,
+            "recognized": 3,
+            "words": 3,
+            "scores": {
+              "simple": 0.2390529080777959,
+              "generation": 0.21243206781964624,
+              "reasoning": 0.3083565542716046
+            },
+            "applied": true
+          },
+          "balancedEvidence": {
+            "policy": "balanced-v4",
+            "candidate": "generation",
+            "probabilities": {
+              "economy": 0.07568657876464051,
+              "standard": 0.8508476555111467,
+              "premium": 0.07346576572421272
+            },
+            "expectedLoss": {
+              "economy": 2.069024139643357,
+              "standard": 0.22261811021306593,
+              "premium": 1.0779073918050681
+            },
+            "signals": [
+              "Solicita transformar texto o datos"
+            ],
+            "confidence": 0.8508476555111467,
+            "score": 52
+          },
+          "costDecision": {
+            "minimumTier": "standard",
+            "selectedTier": "standard",
+            "estimatedInputTokens": 30,
+            "basis": "estimated-input-and-output-limit",
+            "candidates": [
+              {
+                "tier": "economy",
+                "modelId": "amazon.nova-lite-v1:0",
+                "eligible": false,
+                "maxOutputTokens": 768,
+                "quotedMaxUsd": 0.00018612000000000001
+              },
+              {
+                "tier": "standard",
+                "modelId": "openai.gpt-oss-20b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 1536,
+                "quotedMaxUsd": 0.0004629
+              },
+              {
+                "tier": "premium",
+                "modelId": "openai.gpt-oss-120b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 1536,
+                "quotedMaxUsd": 0.0009260999999999999
+              }
+            ],
+            "estimatedInputTokenLimit": 623,
+            "checkedMaxUsd": 0.00050441,
+            "feeCapUsd": 0.0025
+          },
+          "mode": "live",
+          "provider": "bedrock",
+          "modelId": "openai.gpt-oss-20b-1:0",
+          "answer": "The backup completed at 06:10.",
+          "inputTokens": 159,
+          "outputTokens": 39,
+          "cachedInputTokens": 0,
+          "tokenSource": "provider",
+          "costUsd": 0.00002283,
+          "baselineUsd": 0.00004725,
+          "savingsUsd": 0.000024420000000000003,
+          "savingsPct": 51.682539682539684,
+          "partial": false,
+          "generationPolicy": {
+            "maxOutputTokens": 1536,
+            "thinkingLevel": "low"
+          },
+          "providerCalls": 1,
+          "requestId": "72b2b0e8-515c-4f1b-ae0f-98b846ce62b5",
+          "latencyMs": 310.85,
+          "expectedTier": "standard",
+          "costBasis": "catalog-estimate",
+          "cacheStatus": "off",
+          "billedUsd": null
+        },
+        "rougeLF1": 0.8333333333333334,
+        "controls": [
+          {
+            "name": "Traduce copia de seguridad",
+            "passed": true
+          },
+          {
+            "name": "Expresa terminación",
+            "passed": true
+          },
+          {
+            "name": "Hora exacta",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "P09",
+        "strategy": "adaptive",
+        "expectedTier": "premium",
+        "queryType": "reasoning",
+        "statusCode": 200,
+        "wallMs": 4122.616447,
+        "execution": {
+          "version": "$LATEST",
+          "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+        },
+        "body": {
+          "tier": "premium",
+          "model": "OpenAI gpt-oss-120b",
+          "queryType": "reasoning",
+          "score": 84,
+          "reasons": [
+            "Pide una elección o justificación",
+            "La política calibrada asignó la menor pérdida esperada al nivel premium (0.16 unidades de penalización).",
+            "Puntaje 84/100. Intermedio desde 35 y premium desde 70."
+          ],
+          "strategy": "adaptive",
+          "classifier": "balanced",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.6291037061730729,
+            "margin": 0.006019495217375104,
+            "coverage": 0.8636363636363636,
+            "recognized": 19,
+            "words": 22,
+            "scores": {
+              "simple": 0.6291037061730729,
+              "generation": 0.45278069253792036,
+              "reasoning": 0.6230842109556978
+            },
+            "applied": true
+          },
+          "balancedEvidence": {
+            "policy": "balanced-v4",
+            "candidate": "reasoning",
+            "probabilities": {
+              "economy": 0.04381545241107858,
+              "standard": 0.02432850737696909,
+              "premium": 0.9318560402119525
+            },
+            "expectedLoss": {
+              "economy": 4.7079372158137005,
+              "standard": 1.9075275328349834,
+              "premium": 0.15577486461020482
+            },
+            "signals": [
+              "Pide una elección o justificación"
+            ],
+            "confidence": 0.9318560402119525,
+            "score": 84
+          },
+          "costDecision": {
+            "minimumTier": "premium",
+            "selectedTier": "premium",
+            "estimatedInputTokens": 54,
+            "basis": "estimated-input-and-output-limit",
+            "candidates": [
+              {
+                "tier": "economy",
+                "modelId": "amazon.nova-lite-v1:0",
+                "eligible": false,
+                "maxOutputTokens": 768,
+                "quotedMaxUsd": 0.00018756
+              },
+              {
+                "tier": "standard",
+                "modelId": "openai.gpt-oss-20b-1:0",
+                "eligible": false,
+                "maxOutputTokens": 3072,
+                "quotedMaxUsd": 0.0009253799999999998
+              },
+              {
+                "tier": "premium",
+                "modelId": "openai.gpt-oss-120b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 3072,
+                "quotedMaxUsd": 0.0018512999999999997
+              }
+            ],
+            "estimatedInputTokenLimit": 716,
+            "checkedMaxUsd": 0.0019505999999999998,
+            "feeCapUsd": 0.0025
+          },
+          "mode": "live",
+          "provider": "bedrock",
+          "modelId": "openai.gpt-oss-120b-1:0",
+          "answer": "**Recomendación:** Elegir el trayecto **Sur**.\n\n**Motivo de descarte del otro trayecto (Norte):**  \n- **Latencia:** Norte tiene 90 ms, que supera el límite máximo exigido de 80 ms. Aunque cumple con la disponibilidad (99,95 % ≥ 99,9 %), no satisface la condición de tiempo de respuesta, por lo que queda descartado.  \n\n**Suposiciones y datos faltantes:**  \n- Se asume que la disponibilidad y la latencia se mantienen constantes a lo largo del tiempo y que no existen otras restricciones (coste, capacidad, etc.).  \n- No se dispone de información sobre variaciones estacionales, picos de tráfico o posibles mejoras tecnológicas que pudieran reducir la latencia del trayecto Norte.  \n\nCon los requisitos actuales (≥ 99,9 % de disponibilidad y ≤ 80 ms de latencia), solo el trayecto Sur cumple ambas condiciones.",
+          "inputTokens": 192,
+          "outputTokens": 284,
+          "cachedInputTokens": 0,
+          "tokenSource": "provider",
+          "costUsd": 0.0001992,
+          "baselineUsd": 0.0001992,
+          "savingsUsd": 0,
+          "savingsPct": 0,
+          "partial": false,
+          "generationPolicy": {
+            "maxOutputTokens": 3072,
+            "thinkingLevel": "low"
+          },
+          "providerCalls": 1,
+          "requestId": "5270c4d2-8565-4cba-98fa-e7ed1a5dbe28",
+          "latencyMs": 1318.84,
+          "expectedTier": "premium",
+          "costBasis": "catalog-estimate",
+          "cacheStatus": "off",
+          "billedUsd": null
+        },
+        "rougeLF1": 0.14084507042253522,
+        "controls": [
+          {
+            "name": "Menciona trayecto Sur",
+            "passed": true
+          },
+          {
+            "name": "Reconoce 70 ms",
+            "passed": false
+          },
+          {
+            "name": "Reconoce 90 ms",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "P10",
+        "strategy": "adaptive",
+        "expectedTier": "economy",
+        "queryType": "simple",
+        "statusCode": 200,
+        "wallMs": 3639.6460439999937,
+        "execution": {
+          "version": "$LATEST",
+          "stream": "2026/12/05/[$LATEST]aeee256484334b8fa7461836509ae250"
+        },
+        "body": {
+          "tier": "economy",
+          "model": "Amazon Nova Lite",
+          "queryType": "simple",
+          "score": 19,
+          "reasons": [
+            "Pide localizar un dato explícito",
+            "Delimita una respuesta puntual",
+            "La política calibrada asignó la menor pérdida esperada al nivel económico (0.46 unidades de penalización).",
+            "Puntaje 19/100. Intermedio desde 35 y premium desde 70."
+          ],
+          "strategy": "adaptive",
+          "classifier": "balanced",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "simple",
+            "similarity": 0.4628709044044342,
+            "margin": 0.11314060610966764,
+            "coverage": 1,
+            "recognized": 10,
+            "words": 10,
+            "scores": {
+              "simple": 0.4628709044044342,
+              "generation": 0.29296756429856063,
+              "reasoning": 0.34973029829476654
+            },
+            "applied": true
+          },
+          "balancedEvidence": {
+            "policy": "balanced-v4",
+            "candidate": "simple",
+            "probabilities": {
+              "economy": 0.8925823079307209,
+              "standard": 0.026127662111395385,
+              "premium": 0.08129002995788372
+            },
+            "expectedLoss": {
+              "economy": 0.45870547401220935,
+              "standard": 1.0551623678464883,
+              "premium": 2.703874585903558
+            },
+            "signals": [
+              "Pide localizar un dato explícito",
+              "Delimita una respuesta puntual"
+            ],
+            "confidence": 0.8925823079307209,
+            "score": 19
+          },
+          "costDecision": {
+            "minimumTier": "economy",
+            "selectedTier": "economy",
+            "estimatedInputTokens": 34,
+            "basis": "estimated-input-and-output-limit",
+            "candidates": [
+              {
+                "tier": "economy",
+                "modelId": "amazon.nova-lite-v1:0",
+                "eligible": true,
+                "maxOutputTokens": 256,
+                "quotedMaxUsd": 0.00006348
+              },
+              {
+                "tier": "standard",
+                "modelId": "openai.gpt-oss-20b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 640,
+                "quotedMaxUsd": 0.00019438
+              },
+              {
+                "tier": "premium",
+                "modelId": "openai.gpt-oss-120b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 640,
+                "quotedMaxUsd": 0.0003891
+              }
+            ],
+            "estimatedInputTokenLimit": 637,
+            "checkedMaxUsd": 0.00009965999999999999,
+            "feeCapUsd": 0.0025
+          },
+          "mode": "live",
+          "provider": "bedrock",
+          "modelId": "amazon.nova-lite-v1:0",
+          "answer": "El piso inmediatamente anterior al 4 es el 3.\n\nLa escalera de pisos está numerada de forma consecutiva y ascendente, por lo tanto, el piso inmediatamente anterior al 4 es el 3.\n\nNo se requiere información adicional para resolver el problema. Este se basa únicamente en la secuencia numérica de los pisos.",
+          "inputTokens": 95,
+          "outputTokens": 68,
+          "cachedInputTokens": 0,
+          "tokenSource": "provider",
+          "costUsd": 0.00002202,
+          "baselineUsd": 0.000055049999999999996,
+          "savingsUsd": 0.00003303,
+          "savingsPct": 60,
+          "partial": false,
+          "generationPolicy": {
+            "maxOutputTokens": 256,
+            "thinkingLevel": null
+          },
+          "providerCalls": 1,
+          "requestId": "f2bc9352-b315-4864-8ba9-315c0ecab652",
+          "latencyMs": 757.23,
+          "expectedTier": "economy",
+          "costBasis": "catalog-estimate",
+          "cacheStatus": "off",
+          "billedUsd": null
+        },
+        "rougeLF1": 0.03773584905660377,
+        "controls": [
+          {
+            "name": "Piso exacto",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "id": "P11",
+        "strategy": "adaptive",
+        "expectedTier": "standard",
+        "queryType": "generation",
+        "statusCode": 200,
+        "wallMs": 3086.3063089999996,
+        "execution": {
+          "version": "$LATEST",
+          "stream": "2026/12/05/[$LATEST]30c06922730d433aa3a0a5c051deb354"
+        },
+        "body": {
+          "tier": "standard",
+          "model": "OpenAI gpt-oss-20b",
+          "queryType": "generation",
+          "score": 52,
+          "reasons": [
+            "Especifica formato o audiencia de un entregable",
+            "Solicita transformar texto o datos",
+            "La política calibrada asignó la menor pérdida esperada al nivel intermedio (0.02 unidades de penalización).",
+            "Puntaje 52/100. Intermedio desde 35 y premium desde 70."
+          ],
+          "strategy": "adaptive",
+          "classifier": "balanced",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "generation",
+            "similarity": 0.5779985024357116,
+            "margin": 0.041738890164785714,
+            "coverage": 1,
+            "recognized": 9,
+            "words": 9,
+            "scores": {
+              "simple": 0.5362596122709259,
+              "generation": 0.5779985024357116,
+              "reasoning": 0.38737690350507126
+            },
+            "applied": true
+          },
+          "balancedEvidence": {
+            "policy": "balanced-v4",
+            "candidate": "generation",
+            "probabilities": {
+              "economy": 0.011146017519015866,
+              "standard": 0.9861868847880718,
+              "premium": 0.0026670976929121636
+            },
+            "expectedLoss": {
+              "economy": 1.9857092580407045,
+              "standard": 0.016480212904840193,
+              "premium": 1.0196249373451194
+            },
+            "signals": [
+              "Especifica formato o audiencia de un entregable",
+              "Solicita transformar texto o datos"
+            ],
+            "confidence": 0.9861868847880718,
+            "score": 52
+          },
+          "costDecision": {
+            "minimumTier": "standard",
+            "selectedTier": "standard",
+            "estimatedInputTokens": 35,
+            "basis": "estimated-input-and-output-limit",
+            "candidates": [
+              {
+                "tier": "economy",
+                "modelId": "amazon.nova-lite-v1:0",
+                "eligible": false,
+                "maxOutputTokens": 768,
+                "quotedMaxUsd": 0.00018642
+              },
+              {
+                "tier": "standard",
+                "modelId": "openai.gpt-oss-20b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 1536,
+                "quotedMaxUsd": 0.00046324999999999996
+              },
+              {
+                "tier": "premium",
+                "modelId": "openai.gpt-oss-120b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 1536,
+                "quotedMaxUsd": 0.0009268499999999999
+              }
+            ],
+            "estimatedInputTokenLimit": 642,
+            "checkedMaxUsd": 0.00050574,
+            "feeCapUsd": 0.0025
+          },
+          "mode": "live",
+          "provider": "bedrock",
+          "modelId": "openai.gpt-oss-20b-1:0",
+          "answer": "**Objeto:** Laboratorio de redes cerrado 7 / 7\n\n*El laboratorio de redes permanecerá inactivo el 7 de julio.*",
+          "inputTokens": 160,
+          "outputTokens": 79,
+          "cachedInputTokens": 0,
+          "tokenSource": "provider",
+          "costUsd": 0.0000349,
+          "baselineUsd": 0.0000714,
+          "savingsUsd": 0.0000365,
+          "savingsPct": 51.12044817927171,
+          "partial": false,
+          "generationPolicy": {
+            "maxOutputTokens": 1536,
+            "thinkingLevel": "low"
+          },
+          "providerCalls": 1,
+          "requestId": "3cbebec0-23a6-47a2-8e6e-e29e6a8fa432",
+          "latencyMs": 421.42,
+          "expectedTier": "standard",
+          "costBasis": "catalog-estimate",
+          "cacheStatus": "off",
+          "billedUsd": null
+        },
+        "rougeLF1": 0.5384615384615384,
+        "controls": [
+          {
+            "name": "Laboratorio de redes",
+            "passed": true
+          },
+          {
+            "name": "Fecha 7 de julio",
+            "passed": true
+          },
+          {
+            "name": "Comunica cierre",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "P12",
+        "strategy": "adaptive",
+        "expectedTier": "premium",
+        "queryType": "reasoning",
+        "statusCode": 200,
+        "wallMs": 3524.2330509999956,
+        "execution": {
+          "version": "$LATEST",
+          "stream": "2026/12/05/[$LATEST]cc2b9156c1d44b5a9e5a416dbefd94c6"
+        },
+        "body": {
+          "tier": "standard",
+          "model": "OpenAI gpt-oss-20b",
+          "queryType": "generation",
+          "score": 36,
+          "reasons": [
+            "Pide calcular, dimensionar o verificar capacidad",
+            "La política calibrada asignó la menor pérdida esperada al nivel intermedio (1.15 unidades de penalización).",
+            "Puntaje 36/100. Intermedio desde 35 y premium desde 70."
+          ],
+          "strategy": "adaptive",
+          "classifier": "balanced",
+          "semanticEvidence": {
+            "model": "minishlab/potion-multilingual-128M · Nexo ES/EN 48d",
+            "candidate": "reasoning",
+            "similarity": 0.33581856766829216,
+            "margin": 0.009261237053271476,
+            "coverage": 1,
+            "recognized": 17,
+            "words": 17,
+            "scores": {
+              "simple": 0.3265573306150207,
+              "generation": 0.3152393049970884,
+              "reasoning": 0.33581856766829216
+            },
+            "applied": true
+          },
+          "balancedEvidence": {
+            "policy": "balanced-v4",
+            "candidate": "generation",
+            "probabilities": {
+              "economy": 0.6316321420008766,
+              "standard": 0.1072569174522933,
+              "premium": 0.26111094054683015
+            },
+            "expectedLoss": {
+              "economy": 1.5200685376387373,
+              "standard": 1.1538540230945369,
+              "premium": 2.002153343454923
+            },
+            "signals": [
+              "Pide calcular, dimensionar o verificar capacidad"
+            ],
+            "confidence": 0.1072569174522933,
+            "score": 36
+          },
+          "costDecision": {
+            "minimumTier": "standard",
+            "selectedTier": "standard",
+            "estimatedInputTokens": 45,
+            "basis": "estimated-input-and-output-limit",
+            "candidates": [
+              {
+                "tier": "economy",
+                "modelId": "amazon.nova-lite-v1:0",
+                "eligible": false,
+                "maxOutputTokens": 768,
+                "quotedMaxUsd": 0.00018701999999999998
+              },
+              {
+                "tier": "standard",
+                "modelId": "openai.gpt-oss-20b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 1536,
+                "quotedMaxUsd": 0.0004639499999999999
+              },
+              {
+                "tier": "premium",
+                "modelId": "openai.gpt-oss-120b-1:0",
+                "eligible": true,
+                "maxOutputTokens": 1536,
+                "quotedMaxUsd": 0.0009283499999999999
+              }
+            ],
+            "estimatedInputTokenLimit": 684,
+            "checkedMaxUsd": 0.00050868,
+            "feeCapUsd": 0.0025
+          },
+          "mode": "live",
+          "provider": "bedrock",
+          "modelId": "openai.gpt-oss-20b-1:0",
+          "answer": "No, no se cumplió el SLA.  \n- **Duración total de la caída:** 45 min (de 09:50 a 10:35).  \n- **Exceso respecto al SLA (30 min permitidos):** 15 min.  \n\nPor lo tanto, el servicio permaneció fuera de línea 15 min más que el límite sostenido por el SLA.",
+          "inputTokens": 179,
+          "outputTokens": 128,
+          "cachedInputTokens": 0,
+          "tokenSource": "provider",
+          "costUsd": 0.00005093,
+          "baselineUsd": 0.00010364999999999999,
+          "savingsUsd": 0.00005271999999999998,
+          "savingsPct": 50.863482875060285,
+          "partial": false,
+          "generationPolicy": {
+            "maxOutputTokens": 1536,
+            "thinkingLevel": "low"
+          },
+          "providerCalls": 1,
+          "requestId": "49d5d4cd-3e0f-447e-b8b9-5d8c27a9569a",
+          "latencyMs": 569.12,
+          "expectedTier": "premium",
+          "costBasis": "catalog-estimate",
+          "cacheStatus": "off",
+          "billedUsd": null
+        },
+        "rougeLF1": 0.2033898305084746,
+        "controls": [
+          {
+            "name": "Duración 45 minutos",
+            "passed": true
+          },
+          {
+            "name": "Exceso 15 minutos",
+            "passed": true
+          },
+          {
+            "name": "Indica incumplimiento",
+            "passed": true
+          }
+        ]
+      }
+    ]
+  }
+}

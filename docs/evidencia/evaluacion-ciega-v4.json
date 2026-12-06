@@ -1,0 +1,2248 @@
+{
+  "schema": "nexo-evaluacion-ciega-v4-1",
+  "frozenAt": "2026-11-25T02:48:12Z",
+  "classifierFrozenAt": "2026-11-25T02:48:56Z",
+  "measuredAt": "2026-11-25T02:50:58.481Z",
+  "corpusSha256": "7b062b5bf748c7e9a70c5599ac7313d43780762ea420e0599056a3cb1dfe64f3",
+  "v3Commit": "88c9bb6816a7327b5d78536c95d9422b74050d11",
+  "v3EngineSha256": "ca26ef504ae79c394d772ef3bdf81453da9c7740f1ca6cd9efcb5faece7f2f2a",
+  "v4AggregateSha256": "8672bac10e0a80dc7c0d785a38903ecce61abecdc37c4ae544df9b6792559d0a",
+  "engineFilesSha256": {
+    "core/engine.mjs": "cba4f19138eb06a597557da30b82a263feaaf4b28b3889b2257d4a07c1839b91",
+    "core/semantic/router.mjs": "ecd15c3e08920a2f7680dbd15de48668fc611b19ce3406dd3d8fe2917b4b7b95",
+    "core/semantic/prototypes.mjs": "cc48f0443e8e49be64add2baa52f1be5d84cf043ab1be558c2d9f74f392e60a1",
+    "core/semantic/weights.mjs": "24b49da4930dee271ef57468fbf16bc2b05dfefd765583c3988cb12d750bd1c8",
+    "core/balanced/features.mjs": "00a0e096fae55b27e58bc311c88b29d81a81ca9c9622c2991e2b7b06c93b0a9c",
+    "core/balanced/router.mjs": "7b2ffc223608ba0175cd8943d5d5bfa993893b1bb0160844467c0ad076ab2183",
+    "core/balanced/policy.mjs": "95d6f62257feb884df61c673c6069f8ab3129f3b90401e740c7abd94fc2f4d3e",
+    "core/balanced/coefficients.mjs": "07f94dd1e6d59f210e07080651907bd78d8eb3a5bb8db3d3938eace75408f80d"
+  },
+  "count": 75,
+  "tierOrder": [
+    "economy",
+    "standard",
+    "premium"
+  ],
+  "expectedCounts": {
+    "economy": 25,
+    "standard": 25,
+    "premium": 25
+  },
+  "domainCounts": {
+    "telecom": 15,
+    "educacion": 15,
+    "logistica": 15,
+    "gestion": 15,
+    "software": 15
+  },
+  "authorship": "Etiquetas predefinidas con asistencia de IA, sin arbitraje humano.",
+  "mode": "local-classification-only",
+  "classifiers": [
+    {
+      "classifier": "semantic",
+      "correct": 36,
+      "accuracyPct": 48,
+      "macroF1Pct": 45.81063276715451,
+      "confusion": [
+        [
+          18,
+          3,
+          4
+        ],
+        [
+          7,
+          14,
+          4
+        ],
+        [
+          19,
+          2,
+          4
+        ]
+      ],
+      "perClass": [
+        {
+          "tier": "economy",
+          "support": 25,
+          "precisionPct": 40.90909090909091,
+          "recallPct": 72,
+          "f1Pct": 52.17391304347826
+        },
+        {
+          "tier": "standard",
+          "support": 25,
+          "precisionPct": 73.6842105263158,
+          "recallPct": 56,
+          "f1Pct": 63.63636363636363
+        },
+        {
+          "tier": "premium",
+          "support": 25,
+          "precisionPct": 33.333333333333336,
+          "recallPct": 16,
+          "f1Pct": 21.62162162162162
+        }
+      ],
+      "errors": [
+        {
+          "id": "B01",
+          "domain": "telecom",
+          "expectedTier": "economy",
+          "challenge": "extracción extensa",
+          "prompt": "La cuadrilla dejó constancia de que el informe completo incluye un análisis de alternativas, costos estimados y recomendaciones para reorganizar las visitas de inspección. El responsable pidió que ese informe se discuta recién en la siguiente reunión. En el inventario firmado se lee «rotulado del gabinete: TG-84». Solo necesito copiar ese rótulo en la hoja de recepción. ¿Cuál es?",
+          "rationale": "Basta extraer literalmente el código TG-84; el resto del acta no modifica el dato.",
+          "selectedTier": "premium"
+        },
+        {
+          "id": "B07",
+          "domain": "educacion",
+          "expectedTier": "economy",
+          "challenge": "extracción extensa",
+          "prompt": "El primer borrador de la programación contemplaba exposiciones conjuntas y evaluación durante la última semana del semestre. En la versión que se difundió, el texto enumera ajustes de grupos y responsables de la revisión. La secretaría cerró el aviso con esta línea: «Sala confirmada para el coloquio: M-204». Para imprimir las credenciales necesito solo el código de esa sala. ¿Cuál pongo?",
+          "rationale": "Solo hay que copiar el código de sala confirmado al final del aviso.",
+          "selectedTier": "standard"
+        },
+        {
+          "id": "B09",
+          "domain": "educacion",
+          "expectedTier": "economy",
+          "challenge": "negación",
+          "prompt": "Te pego el título «Evaluar la calidad de ensayos». No evalúes ninguno; ¿cuál es la primera palabra del título?",
+          "rationale": "La evaluación está citada y negada. Extraer una palabra basta.",
+          "selectedTier": "premium"
+        },
+        {
+          "id": "B10",
+          "domain": "educacion",
+          "expectedTier": "economy",
+          "challenge": "dato literal",
+          "prompt": "En la ficha del libro dice «segunda edición, 2018, 270 páginas». El año de esa edición, dime.",
+          "rationale": "Solo se extrae el año señalado.",
+          "selectedTier": "standard"
+        },
+        {
+          "id": "B13",
+          "domain": "logistica",
+          "expectedTier": "economy",
+          "challenge": "extracción extensa",
+          "prompt": "En la minuta de distribución se discuten reparto equitativo, riesgo de congestión y prioridad de las entregas a los puestos alejados. El coordinador propuso calcular el costo por kilómetro en la próxima sesión y dejar las comparaciones para cuando haya datos. El renglón que importa hoy es «precinto del contenedor: P-0179». Para cotejarlo con la foto, ¿qué número de precinto debo buscar?",
+          "rationale": "Debe recuperar un identificador único sin hacer las comparaciones mencionadas.",
+          "selectedTier": "premium"
+        },
+        {
+          "id": "B22",
+          "domain": "software",
+          "expectedTier": "economy",
+          "challenge": "extracción extensa",
+          "prompt": "El equipo debate si conviene separar el servicio en dos procesos, analizar patrones de carga y elegir otra estrategia de recuperación. Nada de eso debe resolverse en este turno. Solo trasladamos a un ticket los campos de un correo anterior. El correo terminaba con el dato «archivo adjunto: respaldo-marzo.tar». Escribe exactamente el nombre del archivo, incluida la extensión.",
+          "rationale": "Extraer un nombre completo no requiere evaluar la arquitectura descrita.",
+          "selectedTier": "premium"
+        },
+        {
+          "id": "B25",
+          "domain": "software",
+          "expectedTier": "economy",
+          "challenge": "dato literal",
+          "prompt": "¿Cuántos elementos hay en la lista vacía []?",
+          "rationale": "Dato básico sobre una estructura vacía.",
+          "selectedTier": "standard"
+        },
+        {
+          "id": "B28",
+          "domain": "telecom",
+          "expectedTier": "standard",
+          "challenge": "ambigua",
+          "prompt": "Me piden una «explicación» para el boletín. Ya consta la causa: corte de energía. Redacta dos líneas para comunicar esa causa y el retorno del servicio.",
+          "rationale": "La causa ya se conoce; aquí explicación significa comunicación, no investigación causal.",
+          "selectedTier": "premium"
+        },
+        {
+          "id": "B33",
+          "domain": "educacion",
+          "expectedTier": "standard",
+          "challenge": "formato",
+          "prompt": "Pasa esta instrucción a tercera persona y mantén el sentido: «Lee los dos capítulos y subraya una duda».",
+          "rationale": "Reformulación gramatical sin resolver los capítulos.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B34",
+          "domain": "educacion",
+          "expectedTier": "standard",
+          "challenge": "negación",
+          "prompt": "No califiques al estudiante. Ayúdame a reformular con respeto «tu letra no se entiende» en una frase para la libreta.",
+          "rationale": "Reescritura de un comentario, sin evaluación académica.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B39",
+          "domain": "logistica",
+          "expectedTier": "standard",
+          "challenge": "negación",
+          "prompt": "Deja sin resolver el motivo del atraso. Solo reformula en voz activa «la encomienda fue recibida por la auxiliar».",
+          "rationale": "Transformación sintáctica sin investigar el problema.",
+          "selectedTier": "premium"
+        },
+        {
+          "id": "B41",
+          "domain": "gestion",
+          "expectedTier": "standard",
+          "challenge": "redacción",
+          "prompt": "Responde con un texto cordial que confirme que recibimos la solicitud de constancia y que responderemos por el mismo canal.",
+          "rationale": "Redacción administrativa con mensaje definido.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B43",
+          "domain": "gestion",
+          "expectedTier": "standard",
+          "challenge": "múltiples instrucciones",
+          "prompt": "Simplifica el acta «se procedió a disponer la comunicación del acuerdo». Usa menos de doce palabras y conserva la acción.",
+          "rationale": "Reescritura concisa con restricción formal.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B44",
+          "domain": "gestion",
+          "expectedTier": "standard",
+          "challenge": "negación",
+          "prompt": "No decidas si corresponde aprobar la compra. Genera un encabezado neutro para el expediente de compra de sillas.",
+          "rationale": "Producción de un título, sin decisión de aprobación.",
+          "selectedTier": "premium"
+        },
+        {
+          "id": "B45",
+          "domain": "gestion",
+          "expectedTier": "standard",
+          "challenge": "redacción",
+          "prompt": "Una versión en plural y otra en singular de «agradecemos su asistencia», conserva el trato formal.",
+          "rationale": "Generación de variantes de una frase.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B46",
+          "domain": "software",
+          "expectedTier": "standard",
+          "challenge": "formato",
+          "prompt": "De «usuario=ana; nivel=lector» arma un objeto con las claves usuario y nivel, sin cambiar sus valores.",
+          "rationale": "Transformación de formato sin razonamiento técnico.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B48",
+          "domain": "software",
+          "expectedTier": "standard",
+          "challenge": "negación",
+          "prompt": "No elijas arquitectura. Mejora la claridad de este comentario: «esto va después de aquello que carga cosas». Usa marcadores si falta un nombre.",
+          "rationale": "Edición de texto con ambigüedad controlada, sin diseñar el sistema.",
+          "selectedTier": "premium"
+        },
+        {
+          "id": "B50",
+          "domain": "software",
+          "expectedTier": "standard",
+          "challenge": "ambigua",
+          "prompt": "Me piden «argumentos» para una diapositiva. Ya están decididos: rapidez, sencillez y soporte. Convierte cada palabra en un encabezado de tres a cinco palabras.",
+          "rationale": "Los motivos están dados; se pide redacción de títulos y no construir una decisión.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B51",
+          "domain": "telecom",
+          "expectedTier": "premium",
+          "challenge": "razonamiento breve",
+          "prompt": "Mismo RSRP, distinto caudal. ¿Cómo aislarías la causa?",
+          "rationale": "Discriminar factores de calidad, carga u otras condiciones requiere un diseño diagnóstico.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B53",
+          "domain": "telecom",
+          "expectedTier": "premium",
+          "challenge": "múltiples instrucciones",
+          "prompt": "Una celda tiene 12 Mbps disponibles y cinco flujos de 3 Mbps que llegan juntos. Uno es prioritario. Propón una asignación factible y señala qué promesa de calidad no podrías hacer.",
+          "rationale": "Combina restricciones de capacidad, priorización y límites de garantía.",
+          "selectedTier": "standard"
+        },
+        {
+          "id": "B54",
+          "domain": "telecom",
+          "expectedTier": "premium",
+          "challenge": "ambigua",
+          "prompt": "Un informe dice «la cobertura mejoró» porque subió la potencia media, pero las aldeas más lejanas siguen sin servicio. ¿Qué comparación aceptaría o refutaría la afirmación?",
+          "rationale": "Evaluar qué representa la cobertura y proponer evidencia que permita contrastarlo.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B55",
+          "domain": "telecom",
+          "expectedTier": "premium",
+          "challenge": "negación",
+          "prompt": "No me des una definición de interferencia. Con los mismos equipos, la falla desaparece al cambiar de canal. ¿Qué otra explicación sigue abierta y cómo la descartarías?",
+          "rationale": "Inferencia causal que exige distinguir hipótesis rivales con una prueba.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B56",
+          "domain": "educacion",
+          "expectedTier": "premium",
+          "challenge": "razonamiento breve",
+          "prompt": "Mejor nota, examen más fácil. ¿Cómo distinguir ambos efectos?",
+          "rationale": "Separación entre aprendizaje y cambio en dificultad de la medición.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B57",
+          "domain": "educacion",
+          "expectedTier": "premium",
+          "challenge": "ambigua",
+          "prompt": "La escuela interpreta menos quejas como mejor convivencia. Durante ese período también dejó de funcionar el buzón. ¿Qué evidencia inclinaría la conclusión en cada sentido?",
+          "rationale": "Evaluación de sesgo de medición con explicaciones opuestas.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B58",
+          "domain": "educacion",
+          "expectedTier": "premium",
+          "challenge": "múltiples instrucciones",
+          "prompt": "Un curso exige 18 horas de laboratorio. Hay 3 grupos, 1 laboratorio y 6 horas disponibles por día. Estima la duración mínima en días si cada grupo necesita las 18 horas y explica qué supuesto podría invalidar esa cota.",
+          "rationale": "Cálculo de capacidad compartida y validación del supuesto de utilización.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B59",
+          "domain": "educacion",
+          "expectedTier": "premium",
+          "challenge": "razonamiento breve",
+          "prompt": "¿Un solo grupo antes y después basta para atribuir la mejora?",
+          "rationale": "Se solicita valorar atribución causal y límites del diseño.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B60",
+          "domain": "educacion",
+          "expectedTier": "premium",
+          "challenge": "decisión",
+          "prompt": "Una sede puede contratar tutorías o ampliar el horario de biblioteca. Con poco tiempo y sin datos de demanda, ¿qué prueba piloto separaría utilidad de popularidad y guiaría la elección?",
+          "rationale": "Diseño de un ensayo que evalúe una decisión con objetivos distintos.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B61",
+          "domain": "logistica",
+          "expectedTier": "premium",
+          "challenge": "razonamiento breve",
+          "prompt": "Stock promedio igual, más quiebres. ¿Qué cambió y cómo probarlo?",
+          "rationale": "Formulación y discriminación de explicaciones sobre distribución temporal.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B62",
+          "domain": "logistica",
+          "expectedTier": "premium",
+          "challenge": "ambigua",
+          "prompt": "El almacén llama «cumplido» a todo pedido despachado antes del viernes, pero el cliente usa la llegada a destino. ¿Cómo armonizarías las métricas para decidir si aplicar una penalidad?",
+          "rationale": "Comparar criterios de cumplimiento y establecer evidencia antes de una decisión.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B64",
+          "domain": "logistica",
+          "expectedTier": "premium",
+          "challenge": "negación",
+          "prompt": "No listes ventajas genéricas. Si una ruta rápida cruza un único puente y la lenta tiene dos desvíos, ¿cuándo preferirías la segunda para una entrega crítica?",
+          "rationale": "Comparación condicional que pondera probabilidad y consecuencia de interrupción.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B65",
+          "domain": "logistica",
+          "expectedTier": "premium",
+          "challenge": "diagnóstico",
+          "prompt": "Las entregas tardan más cuando se asignan dos auxiliares. El supervisor concluye que un auxiliar sobra. ¿Qué variable omitida podría invertir la conclusión y cómo la medirías?",
+          "rationale": "Análisis de confusión y diseño de una comprobación.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B66",
+          "domain": "gestion",
+          "expectedTier": "premium",
+          "challenge": "razonamiento breve",
+          "prompt": "Menos expedientes abiertos, igual demora. ¿Qué verificarías primero y por qué?",
+          "rationale": "Interpretación conjunta de cantidad y duración, con priorización justificada.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B67",
+          "domain": "gestion",
+          "expectedTier": "premium",
+          "challenge": "ambigua",
+          "prompt": "El área A contabiliza personas y el área B atenciones. Un directivo quiere consolidar ambos totales como usuarios únicos. ¿Qué permite y qué impide hacerlo sin identificadores comunes?",
+          "rationale": "Razonamiento sobre unidades de medida, duplicados e identificabilidad.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B70",
+          "domain": "gestion",
+          "expectedTier": "premium",
+          "challenge": "razonamiento breve",
+          "prompt": "¿Un promedio menor garantiza que bajó la espera de todos? Da un contraejemplo.",
+          "rationale": "Construcción de un contraejemplo para evaluar una afirmación universal.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B71",
+          "domain": "software",
+          "expectedTier": "premium",
+          "challenge": "razonamiento breve",
+          "prompt": "Más memoria, mismo cuello de botella. ¿Qué experimento lo ubica?",
+          "rationale": "Diagnóstico de otra limitación mediante un experimento discriminante.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B72",
+          "domain": "software",
+          "expectedTier": "premium",
+          "challenge": "ambigua",
+          "prompt": "El equipo propone duplicar servidores porque subió el p95, aunque la media no se movió. ¿Qué revela y qué oculta esa discrepancia antes de autorizar el gasto?",
+          "rationale": "Interpretación de métricas de distribución y evaluación de una decisión de capacidad.",
+          "selectedTier": "standard"
+        },
+        {
+          "id": "B73",
+          "domain": "software",
+          "expectedTier": "premium",
+          "challenge": "múltiples instrucciones",
+          "prompt": "Un servicio recibe 90 trabajos por minuto y termina 75. Parte con una cola de 30. Estima la cola a los diez minutos, y explica cómo cambiaría el resultado si las llegadas fueran en ráfagas con el mismo promedio.",
+          "rationale": "Balance de tasas más discusión de variabilidad y supuestos.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B74",
+          "domain": "software",
+          "expectedTier": "premium",
+          "challenge": "negación",
+          "prompt": "No sugieras reiniciar como primera medida. El proceso falla con muchos archivos pequeños y no con pocos grandes del mismo tamaño total. ¿Qué límites investigarías y con qué prueba?",
+          "rationale": "Comparación controlada para discriminar límites de capacidad y de metadatos.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B75",
+          "domain": "software",
+          "expectedTier": "premium",
+          "challenge": "decisión",
+          "prompt": "Al reducir el tiempo de caché bajaron los datos obsoletos y subieron las llamadas al origen. Con un origen que tiene cuota limitada, escoge un criterio de ajuste y define cómo verificarlo.",
+          "rationale": "Decisión multiobjetivo con límite operativo y verificación.",
+          "selectedTier": "economy"
+        }
+      ],
+      "asymmetric": {
+        "premiumRecallPct": 16,
+        "premiumToEconomy": {
+          "n": 19,
+          "denominator": 25,
+          "pct": 76
+        },
+        "economyToPremium": {
+          "n": 4,
+          "denominator": 25,
+          "pct": 16
+        }
+      },
+      "byDomain": {
+        "telecom": {
+          "count": 15,
+          "correct": 9,
+          "accuracyPct": 60
+        },
+        "educacion": {
+          "count": 15,
+          "correct": 5,
+          "accuracyPct": 33.333333333333336
+        },
+        "logistica": {
+          "count": 15,
+          "correct": 9,
+          "accuracyPct": 60
+        },
+        "gestion": {
+          "count": 15,
+          "correct": 8,
+          "accuracyPct": 53.333333333333336
+        },
+        "software": {
+          "count": 15,
+          "correct": 5,
+          "accuracyPct": 33.333333333333336
+        }
+      },
+      "byChallenge": {
+        "extracción extensa": {
+          "count": 5,
+          "correct": 1,
+          "accuracyPct": 20
+        },
+        "consulta directa": {
+          "count": 5,
+          "correct": 5,
+          "accuracyPct": 100
+        },
+        "dato literal": {
+          "count": 8,
+          "correct": 6,
+          "accuracyPct": 75
+        },
+        "ambigua": {
+          "count": 12,
+          "correct": 5,
+          "accuracyPct": 41.666666666666664
+        },
+        "negación": {
+          "count": 12,
+          "correct": 4,
+          "accuracyPct": 33.333333333333336
+        },
+        "redacción": {
+          "count": 6,
+          "correct": 4,
+          "accuracyPct": 66.66666666666667
+        },
+        "múltiples instrucciones": {
+          "count": 10,
+          "correct": 6,
+          "accuracyPct": 60
+        },
+        "formato": {
+          "count": 5,
+          "correct": 3,
+          "accuracyPct": 60
+        },
+        "razonamiento breve": {
+          "count": 8,
+          "correct": 1,
+          "accuracyPct": 12.5
+        },
+        "decisión": {
+          "count": 3,
+          "correct": 1,
+          "accuracyPct": 33.333333333333336
+        },
+        "diagnóstico": {
+          "count": 1,
+          "correct": 0,
+          "accuracyPct": 0
+        }
+      },
+      "byLength": {
+        "250-o-mas": {
+          "count": 5,
+          "correct": 1,
+          "accuracyPct": 20
+        },
+        "hasta-90": {
+          "count": 21,
+          "correct": 13,
+          "accuracyPct": 61.904761904761905
+        },
+        "91-a-249": {
+          "count": 49,
+          "correct": 22,
+          "accuracyPct": 44.89795918367347
+        }
+      }
+    },
+    {
+      "classifier": "balanced",
+      "correct": 54,
+      "accuracyPct": 72,
+      "macroF1Pct": 71.43153470345806,
+      "confusion": [
+        [
+          16,
+          5,
+          4
+        ],
+        [
+          0,
+          23,
+          2
+        ],
+        [
+          4,
+          6,
+          15
+        ]
+      ],
+      "perClass": [
+        {
+          "tier": "economy",
+          "support": 25,
+          "precisionPct": 80,
+          "recallPct": 64,
+          "f1Pct": 71.11111111111111
+        },
+        {
+          "tier": "standard",
+          "support": 25,
+          "precisionPct": 67.6470588235294,
+          "recallPct": 92,
+          "f1Pct": 77.96610169491525
+        },
+        {
+          "tier": "premium",
+          "support": 25,
+          "precisionPct": 71.42857142857143,
+          "recallPct": 60,
+          "f1Pct": 65.21739130434783
+        }
+      ],
+      "errors": [
+        {
+          "id": "B01",
+          "domain": "telecom",
+          "expectedTier": "economy",
+          "challenge": "extracción extensa",
+          "prompt": "La cuadrilla dejó constancia de que el informe completo incluye un análisis de alternativas, costos estimados y recomendaciones para reorganizar las visitas de inspección. El responsable pidió que ese informe se discuta recién en la siguiente reunión. En el inventario firmado se lee «rotulado del gabinete: TG-84». Solo necesito copiar ese rótulo en la hoja de recepción. ¿Cuál es?",
+          "rationale": "Basta extraer literalmente el código TG-84; el resto del acta no modifica el dato.",
+          "selectedTier": "premium"
+        },
+        {
+          "id": "B02",
+          "domain": "telecom",
+          "expectedTier": "economy",
+          "challenge": "consulta directa",
+          "prompt": "En el conector de la ONU, ¿las letras PON se refieren a una red óptica pasiva?",
+          "rationale": "Es una comprobación terminológica, sin dimensionamiento de la red.",
+          "selectedTier": "standard"
+        },
+        {
+          "id": "B05",
+          "domain": "telecom",
+          "expectedTier": "economy",
+          "challenge": "negación",
+          "prompt": "No infieras la causa de la falla; ¿qué significa la abreviatura SNR en el reporte?",
+          "rationale": "Se solicita la expansión de la sigla, no un diagnóstico.",
+          "selectedTier": "standard"
+        },
+        {
+          "id": "B07",
+          "domain": "educacion",
+          "expectedTier": "economy",
+          "challenge": "extracción extensa",
+          "prompt": "El primer borrador de la programación contemplaba exposiciones conjuntas y evaluación durante la última semana del semestre. En la versión que se difundió, el texto enumera ajustes de grupos y responsables de la revisión. La secretaría cerró el aviso con esta línea: «Sala confirmada para el coloquio: M-204». Para imprimir las credenciales necesito solo el código de esa sala. ¿Cuál pongo?",
+          "rationale": "Solo hay que copiar el código de sala confirmado al final del aviso.",
+          "selectedTier": "premium"
+        },
+        {
+          "id": "B09",
+          "domain": "educacion",
+          "expectedTier": "economy",
+          "challenge": "negación",
+          "prompt": "Te pego el título «Evaluar la calidad de ensayos». No evalúes ninguno; ¿cuál es la primera palabra del título?",
+          "rationale": "La evaluación está citada y negada. Extraer una palabra basta.",
+          "selectedTier": "standard"
+        },
+        {
+          "id": "B13",
+          "domain": "logistica",
+          "expectedTier": "economy",
+          "challenge": "extracción extensa",
+          "prompt": "En la minuta de distribución se discuten reparto equitativo, riesgo de congestión y prioridad de las entregas a los puestos alejados. El coordinador propuso calcular el costo por kilómetro en la próxima sesión y dejar las comparaciones para cuando haya datos. El renglón que importa hoy es «precinto del contenedor: P-0179». Para cotejarlo con la foto, ¿qué número de precinto debo buscar?",
+          "rationale": "Debe recuperar un identificador único sin hacer las comparaciones mencionadas.",
+          "selectedTier": "premium"
+        },
+        {
+          "id": "B18",
+          "domain": "gestion",
+          "expectedTier": "economy",
+          "challenge": "extracción extensa",
+          "prompt": "Del acta de coordinación: se discutieron tres explicaciones para la demora en las compras, y dos áreas propusieron medir tiempos por etapa antes de hacer cambios. Las alternativas se retomarán cuando concluya el inventario. En el párrafo final se indica «persona encargada de custodiar el original: Secretaría Técnica». Para completar la carátula, ¿qué dependencia transcribo?",
+          "rationale": "Solo se identifica la dependencia que custodia el original.",
+          "selectedTier": "standard"
+        },
+        {
+          "id": "B22",
+          "domain": "software",
+          "expectedTier": "economy",
+          "challenge": "extracción extensa",
+          "prompt": "El equipo debate si conviene separar el servicio en dos procesos, analizar patrones de carga y elegir otra estrategia de recuperación. Nada de eso debe resolverse en este turno. Solo trasladamos a un ticket los campos de un correo anterior. El correo terminaba con el dato «archivo adjunto: respaldo-marzo.tar». Escribe exactamente el nombre del archivo, incluida la extensión.",
+          "rationale": "Extraer un nombre completo no requiere evaluar la arquitectura descrita.",
+          "selectedTier": "premium"
+        },
+        {
+          "id": "B25",
+          "domain": "software",
+          "expectedTier": "economy",
+          "challenge": "dato literal",
+          "prompt": "¿Cuántos elementos hay en la lista vacía []?",
+          "rationale": "Dato básico sobre una estructura vacía.",
+          "selectedTier": "standard"
+        },
+        {
+          "id": "B40",
+          "domain": "logistica",
+          "expectedTier": "standard",
+          "challenge": "ambigua",
+          "prompt": "La jefa pidió «un plan», pero ya definió los pasos: recoger, contar y firmar. Devuélvelos como lista de verificación con casillas vacías.",
+          "rationale": "El plan ya está decidido; falta la presentación como lista.",
+          "selectedTier": "premium"
+        },
+        {
+          "id": "B44",
+          "domain": "gestion",
+          "expectedTier": "standard",
+          "challenge": "negación",
+          "prompt": "No decidas si corresponde aprobar la compra. Genera un encabezado neutro para el expediente de compra de sillas.",
+          "rationale": "Producción de un título, sin decisión de aprobación.",
+          "selectedTier": "premium"
+        },
+        {
+          "id": "B51",
+          "domain": "telecom",
+          "expectedTier": "premium",
+          "challenge": "razonamiento breve",
+          "prompt": "Mismo RSRP, distinto caudal. ¿Cómo aislarías la causa?",
+          "rationale": "Discriminar factores de calidad, carga u otras condiciones requiere un diseño diagnóstico.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B52",
+          "domain": "telecom",
+          "expectedTier": "premium",
+          "challenge": "razonamiento breve",
+          "prompt": "¿Dos enlaces con ducto compartido dan redundancia? Sustenta.",
+          "rationale": "Razonamiento sobre dependencia común y alcance de la redundancia.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B56",
+          "domain": "educacion",
+          "expectedTier": "premium",
+          "challenge": "razonamiento breve",
+          "prompt": "Mejor nota, examen más fácil. ¿Cómo distinguir ambos efectos?",
+          "rationale": "Separación entre aprendizaje y cambio en dificultad de la medición.",
+          "selectedTier": "standard"
+        },
+        {
+          "id": "B59",
+          "domain": "educacion",
+          "expectedTier": "premium",
+          "challenge": "razonamiento breve",
+          "prompt": "¿Un solo grupo antes y después basta para atribuir la mejora?",
+          "rationale": "Se solicita valorar atribución causal y límites del diseño.",
+          "selectedTier": "standard"
+        },
+        {
+          "id": "B61",
+          "domain": "logistica",
+          "expectedTier": "premium",
+          "challenge": "razonamiento breve",
+          "prompt": "Stock promedio igual, más quiebres. ¿Qué cambió y cómo probarlo?",
+          "rationale": "Formulación y discriminación de explicaciones sobre distribución temporal.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B64",
+          "domain": "logistica",
+          "expectedTier": "premium",
+          "challenge": "negación",
+          "prompt": "No listes ventajas genéricas. Si una ruta rápida cruza un único puente y la lenta tiene dos desvíos, ¿cuándo preferirías la segunda para una entrega crítica?",
+          "rationale": "Comparación condicional que pondera probabilidad y consecuencia de interrupción.",
+          "selectedTier": "standard"
+        },
+        {
+          "id": "B65",
+          "domain": "logistica",
+          "expectedTier": "premium",
+          "challenge": "diagnóstico",
+          "prompt": "Las entregas tardan más cuando se asignan dos auxiliares. El supervisor concluye que un auxiliar sobra. ¿Qué variable omitida podría invertir la conclusión y cómo la medirías?",
+          "rationale": "Análisis de confusión y diseño de una comprobación.",
+          "selectedTier": "economy"
+        },
+        {
+          "id": "B66",
+          "domain": "gestion",
+          "expectedTier": "premium",
+          "challenge": "razonamiento breve",
+          "prompt": "Menos expedientes abiertos, igual demora. ¿Qué verificarías primero y por qué?",
+          "rationale": "Interpretación conjunta de cantidad y duración, con priorización justificada.",
+          "selectedTier": "standard"
+        },
+        {
+          "id": "B67",
+          "domain": "gestion",
+          "expectedTier": "premium",
+          "challenge": "ambigua",
+          "prompt": "El área A contabiliza personas y el área B atenciones. Un directivo quiere consolidar ambos totales como usuarios únicos. ¿Qué permite y qué impide hacerlo sin identificadores comunes?",
+          "rationale": "Razonamiento sobre unidades de medida, duplicados e identificabilidad.",
+          "selectedTier": "standard"
+        },
+        {
+          "id": "B70",
+          "domain": "gestion",
+          "expectedTier": "premium",
+          "challenge": "razonamiento breve",
+          "prompt": "¿Un promedio menor garantiza que bajó la espera de todos? Da un contraejemplo.",
+          "rationale": "Construcción de un contraejemplo para evaluar una afirmación universal.",
+          "selectedTier": "standard"
+        }
+      ],
+      "asymmetric": {
+        "premiumRecallPct": 60,
+        "premiumToEconomy": {
+          "n": 4,
+          "denominator": 25,
+          "pct": 16
+        },
+        "economyToPremium": {
+          "n": 4,
+          "denominator": 25,
+          "pct": 16
+        }
+      },
+      "byDomain": {
+        "telecom": {
+          "count": 15,
+          "correct": 10,
+          "accuracyPct": 66.66666666666667
+        },
+        "educacion": {
+          "count": 15,
+          "correct": 11,
+          "accuracyPct": 73.33333333333333
+        },
+        "logistica": {
+          "count": 15,
+          "correct": 10,
+          "accuracyPct": 66.66666666666667
+        },
+        "gestion": {
+          "count": 15,
+          "correct": 10,
+          "accuracyPct": 66.66666666666667
+        },
+        "software": {
+          "count": 15,
+          "correct": 13,
+          "accuracyPct": 86.66666666666667
+        }
+      },
+      "byChallenge": {
+        "extracción extensa": {
+          "count": 5,
+          "correct": 0,
+          "accuracyPct": 0
+        },
+        "consulta directa": {
+          "count": 5,
+          "correct": 4,
+          "accuracyPct": 80
+        },
+        "dato literal": {
+          "count": 8,
+          "correct": 7,
+          "accuracyPct": 87.5
+        },
+        "ambigua": {
+          "count": 12,
+          "correct": 10,
+          "accuracyPct": 83.33333333333333
+        },
+        "negación": {
+          "count": 12,
+          "correct": 8,
+          "accuracyPct": 66.66666666666667
+        },
+        "redacción": {
+          "count": 6,
+          "correct": 6,
+          "accuracyPct": 100
+        },
+        "múltiples instrucciones": {
+          "count": 10,
+          "correct": 10,
+          "accuracyPct": 100
+        },
+        "formato": {
+          "count": 5,
+          "correct": 5,
+          "accuracyPct": 100
+        },
+        "razonamiento breve": {
+          "count": 8,
+          "correct": 1,
+          "accuracyPct": 12.5
+        },
+        "decisión": {
+          "count": 3,
+          "correct": 3,
+          "accuracyPct": 100
+        },
+        "diagnóstico": {
+          "count": 1,
+          "correct": 0,
+          "accuracyPct": 0
+        }
+      },
+      "byLength": {
+        "250-o-mas": {
+          "count": 5,
+          "correct": 0,
+          "accuracyPct": 0
+        },
+        "hasta-90": {
+          "count": 21,
+          "correct": 11,
+          "accuracyPct": 52.38095238095238
+        },
+        "91-a-249": {
+          "count": 49,
+          "correct": 43,
+          "accuracyPct": 87.75510204081633
+        }
+      }
+    }
+  ],
+  "changeCounts": {
+    "changed": 36,
+    "corrected": 23,
+    "regressed": 5,
+    "wrongBoth": 8
+  },
+  "changes": [
+    {
+      "id": "B02",
+      "domain": "telecom",
+      "expectedTier": "economy",
+      "challenge": "consulta directa",
+      "prompt": "En el conector de la ONU, ¿las letras PON se refieren a una red óptica pasiva?",
+      "rationale": "Es una comprobación terminológica, sin dimensionamiento de la red.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B05",
+      "domain": "telecom",
+      "expectedTier": "economy",
+      "challenge": "negación",
+      "prompt": "No infieras la causa de la falla; ¿qué significa la abreviatura SNR en el reporte?",
+      "rationale": "Se solicita la expansión de la sigla, no un diagnóstico.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B07",
+      "domain": "educacion",
+      "expectedTier": "economy",
+      "challenge": "extracción extensa",
+      "prompt": "El primer borrador de la programación contemplaba exposiciones conjuntas y evaluación durante la última semana del semestre. En la versión que se difundió, el texto enumera ajustes de grupos y responsables de la revisión. La secretaría cerró el aviso con esta línea: «Sala confirmada para el coloquio: M-204». Para imprimir las credenciales necesito solo el código de esa sala. ¿Cuál pongo?",
+      "rationale": "Solo hay que copiar el código de sala confirmado al final del aviso.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B09",
+      "domain": "educacion",
+      "expectedTier": "economy",
+      "challenge": "negación",
+      "prompt": "Te pego el título «Evaluar la calidad de ensayos». No evalúes ninguno; ¿cuál es la primera palabra del título?",
+      "rationale": "La evaluación está citada y negada. Extraer una palabra basta.",
+      "predictions": {
+        "semantic": "premium",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B10",
+      "domain": "educacion",
+      "expectedTier": "economy",
+      "challenge": "dato literal",
+      "prompt": "En la ficha del libro dice «segunda edición, 2018, 270 páginas». El año de esa edición, dime.",
+      "rationale": "Solo se extrae el año señalado.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B18",
+      "domain": "gestion",
+      "expectedTier": "economy",
+      "challenge": "extracción extensa",
+      "prompt": "Del acta de coordinación: se discutieron tres explicaciones para la demora en las compras, y dos áreas propusieron medir tiempos por etapa antes de hacer cambios. Las alternativas se retomarán cuando concluya el inventario. En el párrafo final se indica «persona encargada de custodiar el original: Secretaría Técnica». Para completar la carátula, ¿qué dependencia transcribo?",
+      "rationale": "Solo se identifica la dependencia que custodia el original.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B28",
+      "domain": "telecom",
+      "expectedTier": "standard",
+      "challenge": "ambigua",
+      "prompt": "Me piden una «explicación» para el boletín. Ya consta la causa: corte de energía. Redacta dos líneas para comunicar esa causa y el retorno del servicio.",
+      "rationale": "La causa ya se conoce; aquí explicación significa comunicación, no investigación causal.",
+      "predictions": {
+        "semantic": "premium",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B33",
+      "domain": "educacion",
+      "expectedTier": "standard",
+      "challenge": "formato",
+      "prompt": "Pasa esta instrucción a tercera persona y mantén el sentido: «Lee los dos capítulos y subraya una duda».",
+      "rationale": "Reformulación gramatical sin resolver los capítulos.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B34",
+      "domain": "educacion",
+      "expectedTier": "standard",
+      "challenge": "negación",
+      "prompt": "No califiques al estudiante. Ayúdame a reformular con respeto «tu letra no se entiende» en una frase para la libreta.",
+      "rationale": "Reescritura de un comentario, sin evaluación académica.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B39",
+      "domain": "logistica",
+      "expectedTier": "standard",
+      "challenge": "negación",
+      "prompt": "Deja sin resolver el motivo del atraso. Solo reformula en voz activa «la encomienda fue recibida por la auxiliar».",
+      "rationale": "Transformación sintáctica sin investigar el problema.",
+      "predictions": {
+        "semantic": "premium",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B40",
+      "domain": "logistica",
+      "expectedTier": "standard",
+      "challenge": "ambigua",
+      "prompt": "La jefa pidió «un plan», pero ya definió los pasos: recoger, contar y firmar. Devuélvelos como lista de verificación con casillas vacías.",
+      "rationale": "El plan ya está decidido; falta la presentación como lista.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B41",
+      "domain": "gestion",
+      "expectedTier": "standard",
+      "challenge": "redacción",
+      "prompt": "Responde con un texto cordial que confirme que recibimos la solicitud de constancia y que responderemos por el mismo canal.",
+      "rationale": "Redacción administrativa con mensaje definido.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B43",
+      "domain": "gestion",
+      "expectedTier": "standard",
+      "challenge": "múltiples instrucciones",
+      "prompt": "Simplifica el acta «se procedió a disponer la comunicación del acuerdo». Usa menos de doce palabras y conserva la acción.",
+      "rationale": "Reescritura concisa con restricción formal.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B45",
+      "domain": "gestion",
+      "expectedTier": "standard",
+      "challenge": "redacción",
+      "prompt": "Una versión en plural y otra en singular de «agradecemos su asistencia», conserva el trato formal.",
+      "rationale": "Generación de variantes de una frase.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B46",
+      "domain": "software",
+      "expectedTier": "standard",
+      "challenge": "formato",
+      "prompt": "De «usuario=ana; nivel=lector» arma un objeto con las claves usuario y nivel, sin cambiar sus valores.",
+      "rationale": "Transformación de formato sin razonamiento técnico.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B48",
+      "domain": "software",
+      "expectedTier": "standard",
+      "challenge": "negación",
+      "prompt": "No elijas arquitectura. Mejora la claridad de este comentario: «esto va después de aquello que carga cosas». Usa marcadores si falta un nombre.",
+      "rationale": "Edición de texto con ambigüedad controlada, sin diseñar el sistema.",
+      "predictions": {
+        "semantic": "premium",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B50",
+      "domain": "software",
+      "expectedTier": "standard",
+      "challenge": "ambigua",
+      "prompt": "Me piden «argumentos» para una diapositiva. Ya están decididos: rapidez, sencillez y soporte. Convierte cada palabra en un encabezado de tres a cinco palabras.",
+      "rationale": "Los motivos están dados; se pide redacción de títulos y no construir una decisión.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B52",
+      "domain": "telecom",
+      "expectedTier": "premium",
+      "challenge": "razonamiento breve",
+      "prompt": "¿Dos enlaces con ducto compartido dan redundancia? Sustenta.",
+      "rationale": "Razonamiento sobre dependencia común y alcance de la redundancia.",
+      "predictions": {
+        "semantic": "premium",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B53",
+      "domain": "telecom",
+      "expectedTier": "premium",
+      "challenge": "múltiples instrucciones",
+      "prompt": "Una celda tiene 12 Mbps disponibles y cinco flujos de 3 Mbps que llegan juntos. Uno es prioritario. Propón una asignación factible y señala qué promesa de calidad no podrías hacer.",
+      "rationale": "Combina restricciones de capacidad, priorización y límites de garantía.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B54",
+      "domain": "telecom",
+      "expectedTier": "premium",
+      "challenge": "ambigua",
+      "prompt": "Un informe dice «la cobertura mejoró» porque subió la potencia media, pero las aldeas más lejanas siguen sin servicio. ¿Qué comparación aceptaría o refutaría la afirmación?",
+      "rationale": "Evaluar qué representa la cobertura y proponer evidencia que permita contrastarlo.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B55",
+      "domain": "telecom",
+      "expectedTier": "premium",
+      "challenge": "negación",
+      "prompt": "No me des una definición de interferencia. Con los mismos equipos, la falla desaparece al cambiar de canal. ¿Qué otra explicación sigue abierta y cómo la descartarías?",
+      "rationale": "Inferencia causal que exige distinguir hipótesis rivales con una prueba.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B56",
+      "domain": "educacion",
+      "expectedTier": "premium",
+      "challenge": "razonamiento breve",
+      "prompt": "Mejor nota, examen más fácil. ¿Cómo distinguir ambos efectos?",
+      "rationale": "Separación entre aprendizaje y cambio en dificultad de la medición.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B57",
+      "domain": "educacion",
+      "expectedTier": "premium",
+      "challenge": "ambigua",
+      "prompt": "La escuela interpreta menos quejas como mejor convivencia. Durante ese período también dejó de funcionar el buzón. ¿Qué evidencia inclinaría la conclusión en cada sentido?",
+      "rationale": "Evaluación de sesgo de medición con explicaciones opuestas.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B58",
+      "domain": "educacion",
+      "expectedTier": "premium",
+      "challenge": "múltiples instrucciones",
+      "prompt": "Un curso exige 18 horas de laboratorio. Hay 3 grupos, 1 laboratorio y 6 horas disponibles por día. Estima la duración mínima en días si cada grupo necesita las 18 horas y explica qué supuesto podría invalidar esa cota.",
+      "rationale": "Cálculo de capacidad compartida y validación del supuesto de utilización.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B59",
+      "domain": "educacion",
+      "expectedTier": "premium",
+      "challenge": "razonamiento breve",
+      "prompt": "¿Un solo grupo antes y después basta para atribuir la mejora?",
+      "rationale": "Se solicita valorar atribución causal y límites del diseño.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B60",
+      "domain": "educacion",
+      "expectedTier": "premium",
+      "challenge": "decisión",
+      "prompt": "Una sede puede contratar tutorías o ampliar el horario de biblioteca. Con poco tiempo y sin datos de demanda, ¿qué prueba piloto separaría utilidad de popularidad y guiaría la elección?",
+      "rationale": "Diseño de un ensayo que evalúe una decisión con objetivos distintos.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B62",
+      "domain": "logistica",
+      "expectedTier": "premium",
+      "challenge": "ambigua",
+      "prompt": "El almacén llama «cumplido» a todo pedido despachado antes del viernes, pero el cliente usa la llegada a destino. ¿Cómo armonizarías las métricas para decidir si aplicar una penalidad?",
+      "rationale": "Comparar criterios de cumplimiento y establecer evidencia antes de una decisión.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B64",
+      "domain": "logistica",
+      "expectedTier": "premium",
+      "challenge": "negación",
+      "prompt": "No listes ventajas genéricas. Si una ruta rápida cruza un único puente y la lenta tiene dos desvíos, ¿cuándo preferirías la segunda para una entrega crítica?",
+      "rationale": "Comparación condicional que pondera probabilidad y consecuencia de interrupción.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B66",
+      "domain": "gestion",
+      "expectedTier": "premium",
+      "challenge": "razonamiento breve",
+      "prompt": "Menos expedientes abiertos, igual demora. ¿Qué verificarías primero y por qué?",
+      "rationale": "Interpretación conjunta de cantidad y duración, con priorización justificada.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B67",
+      "domain": "gestion",
+      "expectedTier": "premium",
+      "challenge": "ambigua",
+      "prompt": "El área A contabiliza personas y el área B atenciones. Un directivo quiere consolidar ambos totales como usuarios únicos. ¿Qué permite y qué impide hacerlo sin identificadores comunes?",
+      "rationale": "Razonamiento sobre unidades de medida, duplicados e identificabilidad.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B70",
+      "domain": "gestion",
+      "expectedTier": "premium",
+      "challenge": "razonamiento breve",
+      "prompt": "¿Un promedio menor garantiza que bajó la espera de todos? Da un contraejemplo.",
+      "rationale": "Construcción de un contraejemplo para evaluar una afirmación universal.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B71",
+      "domain": "software",
+      "expectedTier": "premium",
+      "challenge": "razonamiento breve",
+      "prompt": "Más memoria, mismo cuello de botella. ¿Qué experimento lo ubica?",
+      "rationale": "Diagnóstico de otra limitación mediante un experimento discriminante.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B72",
+      "domain": "software",
+      "expectedTier": "premium",
+      "challenge": "ambigua",
+      "prompt": "El equipo propone duplicar servidores porque subió el p95, aunque la media no se movió. ¿Qué revela y qué oculta esa discrepancia antes de autorizar el gasto?",
+      "rationale": "Interpretación de métricas de distribución y evaluación de una decisión de capacidad.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B73",
+      "domain": "software",
+      "expectedTier": "premium",
+      "challenge": "múltiples instrucciones",
+      "prompt": "Un servicio recibe 90 trabajos por minuto y termina 75. Parte con una cola de 30. Estima la cola a los diez minutos, y explica cómo cambiaría el resultado si las llegadas fueran en ráfagas con el mismo promedio.",
+      "rationale": "Balance de tasas más discusión de variabilidad y supuestos.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B74",
+      "domain": "software",
+      "expectedTier": "premium",
+      "challenge": "negación",
+      "prompt": "No sugieras reiniciar como primera medida. El proceso falla con muchos archivos pequeños y no con pocos grandes del mismo tamaño total. ¿Qué límites investigarías y con qué prueba?",
+      "rationale": "Comparación controlada para discriminar límites de capacidad y de metadatos.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B75",
+      "domain": "software",
+      "expectedTier": "premium",
+      "challenge": "decisión",
+      "prompt": "Al reducir el tiempo de caché bajaron los datos obsoletos y subieron las llamadas al origen. Con un origen que tiene cuota limitada, escoge un criterio de ajuste y define cómo verificarlo.",
+      "rationale": "Decisión multiobjetivo con límite operativo y verificación.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "B01",
+      "domain": "telecom",
+      "expectedTier": "economy",
+      "challenge": "extracción extensa",
+      "prompt": "La cuadrilla dejó constancia de que el informe completo incluye un análisis de alternativas, costos estimados y recomendaciones para reorganizar las visitas de inspección. El responsable pidió que ese informe se discuta recién en la siguiente reunión. En el inventario firmado se lee «rotulado del gabinete: TG-84». Solo necesito copiar ese rótulo en la hoja de recepción. ¿Cuál es?",
+      "rationale": "Basta extraer literalmente el código TG-84; el resto del acta no modifica el dato.",
+      "predictions": {
+        "semantic": "premium",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B02",
+      "domain": "telecom",
+      "expectedTier": "economy",
+      "challenge": "consulta directa",
+      "prompt": "En el conector de la ONU, ¿las letras PON se refieren a una red óptica pasiva?",
+      "rationale": "Es una comprobación terminológica, sin dimensionamiento de la red.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B03",
+      "domain": "telecom",
+      "expectedTier": "economy",
+      "challenge": "dato literal",
+      "prompt": "La bitácora dice: «canal anterior 36, canal vigente 44». ¿Qué canal rige ahora?",
+      "rationale": "La palabra vigente identifica el único dato pedido.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B04",
+      "domain": "telecom",
+      "expectedTier": "economy",
+      "challenge": "ambigua",
+      "prompt": "En el formulario aparece «puerto de red». En este campo concreto dice «LAN 3». ¿Qué valor copio?",
+      "rationale": "Aunque puerto tiene varios significados, aquí se especifica la etiqueta que se debe transcribir.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B05",
+      "domain": "telecom",
+      "expectedTier": "economy",
+      "challenge": "negación",
+      "prompt": "No infieras la causa de la falla; ¿qué significa la abreviatura SNR en el reporte?",
+      "rationale": "Se solicita la expansión de la sigla, no un diagnóstico.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B06",
+      "domain": "educacion",
+      "expectedTier": "economy",
+      "challenge": "dato literal",
+      "prompt": "La práctica vale 4 puntos de participación y el informe vale 6. ¿Cuánto vale únicamente el informe?",
+      "rationale": "La ponderación del informe está explícita.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B07",
+      "domain": "educacion",
+      "expectedTier": "economy",
+      "challenge": "extracción extensa",
+      "prompt": "El primer borrador de la programación contemplaba exposiciones conjuntas y evaluación durante la última semana del semestre. En la versión que se difundió, el texto enumera ajustes de grupos y responsables de la revisión. La secretaría cerró el aviso con esta línea: «Sala confirmada para el coloquio: M-204». Para imprimir las credenciales necesito solo el código de esa sala. ¿Cuál pongo?",
+      "rationale": "Solo hay que copiar el código de sala confirmado al final del aviso.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B08",
+      "domain": "educacion",
+      "expectedTier": "economy",
+      "challenge": "consulta directa",
+      "prompt": "¿Qué es un glosario en el material de un curso?",
+      "rationale": "Definición elemental sin construir el glosario.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B09",
+      "domain": "educacion",
+      "expectedTier": "economy",
+      "challenge": "negación",
+      "prompt": "Te pego el título «Evaluar la calidad de ensayos». No evalúes ninguno; ¿cuál es la primera palabra del título?",
+      "rationale": "La evaluación está citada y negada. Extraer una palabra basta.",
+      "predictions": {
+        "semantic": "premium",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B10",
+      "domain": "educacion",
+      "expectedTier": "economy",
+      "challenge": "dato literal",
+      "prompt": "En la ficha del libro dice «segunda edición, 2018, 270 páginas». El año de esa edición, dime.",
+      "rationale": "Solo se extrae el año señalado.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B11",
+      "domain": "logistica",
+      "expectedTier": "economy",
+      "challenge": "ambigua",
+      "prompt": "La etiqueta «FRÍO» puede referirse a varias condiciones. En nuestra guía está impreso «conservar 2 a 8 °C». ¿Qué intervalo figura?",
+      "rationale": "El intervalo es una cita literal; no se interpretan requisitos de conservación.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B12",
+      "domain": "logistica",
+      "expectedTier": "economy",
+      "challenge": "dato literal",
+      "prompt": "De estos estados —solicitado, asignado, entregado— copia el que aparece en «estado actual: asignado».",
+      "rationale": "Extracción directa de uno de tres estados dados.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B13",
+      "domain": "logistica",
+      "expectedTier": "economy",
+      "challenge": "extracción extensa",
+      "prompt": "En la minuta de distribución se discuten reparto equitativo, riesgo de congestión y prioridad de las entregas a los puestos alejados. El coordinador propuso calcular el costo por kilómetro en la próxima sesión y dejar las comparaciones para cuando haya datos. El renglón que importa hoy es «precinto del contenedor: P-0179». Para cotejarlo con la foto, ¿qué número de precinto debo buscar?",
+      "rationale": "Debe recuperar un identificador único sin hacer las comparaciones mencionadas.",
+      "predictions": {
+        "semantic": "premium",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B14",
+      "domain": "logistica",
+      "expectedTier": "economy",
+      "challenge": "consulta directa",
+      "prompt": "¿Qué indica «kg netos» en el envase de un producto?",
+      "rationale": "Se pregunta el significado habitual de un campo.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B15",
+      "domain": "logistica",
+      "expectedTier": "economy",
+      "challenge": "dato literal",
+      "prompt": "El camión AZ-3 sale después del BT-7 según el parte. ¿Cuál sale primero?",
+      "rationale": "La relación temporal está dada en una sola oración.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B16",
+      "domain": "gestion",
+      "expectedTier": "economy",
+      "challenge": "negación",
+      "prompt": "No calcules intereses. El documento dice «interés pactado 3 % mensual». ¿Qué tasa mensual aparece?",
+      "rationale": "Recuperación de una tasa expresamente escrita.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B17",
+      "domain": "gestion",
+      "expectedTier": "economy",
+      "challenge": "consulta directa",
+      "prompt": "¿Qué significa «quórum» en la convocatoria de una asamblea?",
+      "rationale": "Concepto básico; no exige evaluar reglas de una asamblea concreta.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B18",
+      "domain": "gestion",
+      "expectedTier": "economy",
+      "challenge": "extracción extensa",
+      "prompt": "Del acta de coordinación: se discutieron tres explicaciones para la demora en las compras, y dos áreas propusieron medir tiempos por etapa antes de hacer cambios. Las alternativas se retomarán cuando concluya el inventario. En el párrafo final se indica «persona encargada de custodiar el original: Secretaría Técnica». Para completar la carátula, ¿qué dependencia transcribo?",
+      "rationale": "Solo se identifica la dependencia que custodia el original.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B19",
+      "domain": "gestion",
+      "expectedTier": "economy",
+      "challenge": "dato literal",
+      "prompt": "En el encabezado «de: Archivo; para: Tesorería; copia: Compras», dime el remitente.",
+      "rationale": "El campo indicado ya contiene la respuesta.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B20",
+      "domain": "gestion",
+      "expectedTier": "economy",
+      "challenge": "ambigua",
+      "prompt": "Aquí «reserva» puede ser saldo o separación de sala. El campo dice «reserva de sala: cancelada». ¿Qué estado copio?",
+      "rationale": "El texto resuelve la ambigüedad y solo pide reproducir el estado.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B21",
+      "domain": "software",
+      "expectedTier": "economy",
+      "challenge": "dato literal",
+      "prompt": "En «aplicación 4.2, biblioteca 3.1», ¿qué versión corresponde a la biblioteca?",
+      "rationale": "Identificar un valor asociado a una etiqueta explícita.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B22",
+      "domain": "software",
+      "expectedTier": "economy",
+      "challenge": "extracción extensa",
+      "prompt": "El equipo debate si conviene separar el servicio en dos procesos, analizar patrones de carga y elegir otra estrategia de recuperación. Nada de eso debe resolverse en este turno. Solo trasladamos a un ticket los campos de un correo anterior. El correo terminaba con el dato «archivo adjunto: respaldo-marzo.tar». Escribe exactamente el nombre del archivo, incluida la extensión.",
+      "rationale": "Extraer un nombre completo no requiere evaluar la arquitectura descrita.",
+      "predictions": {
+        "semantic": "premium",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B23",
+      "domain": "software",
+      "expectedTier": "economy",
+      "challenge": "consulta directa",
+      "prompt": "¿Para qué sirve el botón Deshacer en un editor de texto?",
+      "rationale": "Función elemental de interfaz.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B24",
+      "domain": "software",
+      "expectedTier": "economy",
+      "challenge": "negación",
+      "prompt": "No traduzcas la cadena «Retry later». ¿Cuál es su última palabra en inglés?",
+      "rationale": "La transformación está excluida; es una extracción literal.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B25",
+      "domain": "software",
+      "expectedTier": "economy",
+      "challenge": "dato literal",
+      "prompt": "¿Cuántos elementos hay en la lista vacía []?",
+      "rationale": "Dato básico sobre una estructura vacía.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B26",
+      "domain": "telecom",
+      "expectedTier": "standard",
+      "challenge": "redacción",
+      "prompt": "Convierte «equipo sin energía» en dos mensajes: uno para el técnico y otro para la persona que llamó.",
+      "rationale": "Generación de dos variantes con audiencias distintas.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B27",
+      "domain": "telecom",
+      "expectedTier": "standard",
+      "challenge": "múltiples instrucciones",
+      "prompt": "Escribe una nota de visita: se cambió el conector, se tomó una foto y se dejó el enlace operativo. Ordénala cronológicamente y termina con el estado.",
+      "rationale": "Reorganizar hechos ya dados y redactar el cierre.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B28",
+      "domain": "telecom",
+      "expectedTier": "standard",
+      "challenge": "ambigua",
+      "prompt": "Me piden una «explicación» para el boletín. Ya consta la causa: corte de energía. Redacta dos líneas para comunicar esa causa y el retorno del servicio.",
+      "rationale": "La causa ya se conoce; aquí explicación significa comunicación, no investigación causal.",
+      "predictions": {
+        "semantic": "premium",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B29",
+      "domain": "telecom",
+      "expectedTier": "standard",
+      "challenge": "negación",
+      "prompt": "No compares tecnologías. Prepara un guion breve para presentar en clase las palabras antena, enlace y estación.",
+      "rationale": "Elaboración de un guion con términos dados.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B30",
+      "domain": "telecom",
+      "expectedTier": "standard",
+      "challenge": "formato",
+      "prompt": "Transforma «OLT R2 puerto 4, OLT R3 puerto 7» en dos registros JSON con los campos equipo y puerto.",
+      "rationale": "Transformación estructurada y acotada.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B31",
+      "domain": "educacion",
+      "expectedTier": "standard",
+      "challenge": "redacción",
+      "prompt": "Un ejemplo de diálogo entre bibliotecaria y estudiante para practicar el préstamo de un libro, escribe.",
+      "rationale": "Generación breve de una situación guionizada.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B32",
+      "domain": "educacion",
+      "expectedTier": "standard",
+      "challenge": "múltiples instrucciones",
+      "prompt": "Elabora una invitación a la muestra de proyectos. Usa tuteo, menciona que será el viernes y cierra con una pregunta.",
+      "rationale": "Redacción con varias restricciones formales.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B33",
+      "domain": "educacion",
+      "expectedTier": "standard",
+      "challenge": "formato",
+      "prompt": "Pasa esta instrucción a tercera persona y mantén el sentido: «Lee los dos capítulos y subraya una duda».",
+      "rationale": "Reformulación gramatical sin resolver los capítulos.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B34",
+      "domain": "educacion",
+      "expectedTier": "standard",
+      "challenge": "negación",
+      "prompt": "No califiques al estudiante. Ayúdame a reformular con respeto «tu letra no se entiende» en una frase para la libreta.",
+      "rationale": "Reescritura de un comentario, sin evaluación académica.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B35",
+      "domain": "educacion",
+      "expectedTier": "standard",
+      "challenge": "ambigua",
+      "prompt": "Cuando digo «caso», me refiero a un relato ficticio de cuatro líneas sobre un alumno que pierde su cuaderno. Cuéntalo sin moraleja.",
+      "rationale": "Se solicita un relato, no resolver un caso analítico.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B36",
+      "domain": "logistica",
+      "expectedTier": "standard",
+      "challenge": "formato",
+      "prompt": "Organiza «recibimos 4 cajas el lunes y despachamos 2 el martes» en una tabla de fecha, movimiento y cantidad.",
+      "rationale": "Normalización de datos explícitos en un formato nuevo.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B37",
+      "domain": "logistica",
+      "expectedTier": "standard",
+      "challenge": "redacción",
+      "prompt": "Escribe una etiqueta corta para un paquete que debe manipularse en posición vertical.",
+      "rationale": "Producción breve de texto de rotulado.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B38",
+      "domain": "logistica",
+      "expectedTier": "standard",
+      "challenge": "múltiples instrucciones",
+      "prompt": "Redacta un recordatorio para los conductores: llevar credencial, llegar quince minutos antes y anotar la placa a la entrada. Usa viñetas.",
+      "rationale": "Organización de contenido previamente especificado.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B39",
+      "domain": "logistica",
+      "expectedTier": "standard",
+      "challenge": "negación",
+      "prompt": "Deja sin resolver el motivo del atraso. Solo reformula en voz activa «la encomienda fue recibida por la auxiliar».",
+      "rationale": "Transformación sintáctica sin investigar el problema.",
+      "predictions": {
+        "semantic": "premium",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B40",
+      "domain": "logistica",
+      "expectedTier": "standard",
+      "challenge": "ambigua",
+      "prompt": "La jefa pidió «un plan», pero ya definió los pasos: recoger, contar y firmar. Devuélvelos como lista de verificación con casillas vacías.",
+      "rationale": "El plan ya está decidido; falta la presentación como lista.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B41",
+      "domain": "gestion",
+      "expectedTier": "standard",
+      "challenge": "redacción",
+      "prompt": "Responde con un texto cordial que confirme que recibimos la solicitud de constancia y que responderemos por el mismo canal.",
+      "rationale": "Redacción administrativa con mensaje definido.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B42",
+      "domain": "gestion",
+      "expectedTier": "standard",
+      "challenge": "formato",
+      "prompt": "De este texto «Reunión en abril, responsable Archivo, estado pendiente», arma un renglón CSV sin agregar datos.",
+      "rationale": "Conversión de valores a otro formato.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B43",
+      "domain": "gestion",
+      "expectedTier": "standard",
+      "challenge": "múltiples instrucciones",
+      "prompt": "Simplifica el acta «se procedió a disponer la comunicación del acuerdo». Usa menos de doce palabras y conserva la acción.",
+      "rationale": "Reescritura concisa con restricción formal.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B44",
+      "domain": "gestion",
+      "expectedTier": "standard",
+      "challenge": "negación",
+      "prompt": "No decidas si corresponde aprobar la compra. Genera un encabezado neutro para el expediente de compra de sillas.",
+      "rationale": "Producción de un título, sin decisión de aprobación.",
+      "predictions": {
+        "semantic": "premium",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B45",
+      "domain": "gestion",
+      "expectedTier": "standard",
+      "challenge": "redacción",
+      "prompt": "Una versión en plural y otra en singular de «agradecemos su asistencia», conserva el trato formal.",
+      "rationale": "Generación de variantes de una frase.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B46",
+      "domain": "software",
+      "expectedTier": "standard",
+      "challenge": "formato",
+      "prompt": "De «usuario=ana; nivel=lector» arma un objeto con las claves usuario y nivel, sin cambiar sus valores.",
+      "rationale": "Transformación de formato sin razonamiento técnico.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B47",
+      "domain": "software",
+      "expectedTier": "standard",
+      "challenge": "redacción",
+      "prompt": "Crea dos mensajes para una pantalla: uno cuando la exportación empieza y otro cuando termina.",
+      "rationale": "Textos de interfaz para estados definidos.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B48",
+      "domain": "software",
+      "expectedTier": "standard",
+      "challenge": "negación",
+      "prompt": "No elijas arquitectura. Mejora la claridad de este comentario: «esto va después de aquello que carga cosas». Usa marcadores si falta un nombre.",
+      "rationale": "Edición de texto con ambigüedad controlada, sin diseñar el sistema.",
+      "predictions": {
+        "semantic": "premium",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B49",
+      "domain": "software",
+      "expectedTier": "standard",
+      "challenge": "múltiples instrucciones",
+      "prompt": "Resume en tres viñetas: se instaló la actualización, se reinició el servicio y se respondió al ticket. Usa verbos en pasado.",
+      "rationale": "Transformación de una secuencia suministrada con reglas de estilo.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B50",
+      "domain": "software",
+      "expectedTier": "standard",
+      "challenge": "ambigua",
+      "prompt": "Me piden «argumentos» para una diapositiva. Ya están decididos: rapidez, sencillez y soporte. Convierte cada palabra en un encabezado de tres a cinco palabras.",
+      "rationale": "Los motivos están dados; se pide redacción de títulos y no construir una decisión.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B51",
+      "domain": "telecom",
+      "expectedTier": "premium",
+      "challenge": "razonamiento breve",
+      "prompt": "Mismo RSRP, distinto caudal. ¿Cómo aislarías la causa?",
+      "rationale": "Discriminar factores de calidad, carga u otras condiciones requiere un diseño diagnóstico.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B52",
+      "domain": "telecom",
+      "expectedTier": "premium",
+      "challenge": "razonamiento breve",
+      "prompt": "¿Dos enlaces con ducto compartido dan redundancia? Sustenta.",
+      "rationale": "Razonamiento sobre dependencia común y alcance de la redundancia.",
+      "predictions": {
+        "semantic": "premium",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B53",
+      "domain": "telecom",
+      "expectedTier": "premium",
+      "challenge": "múltiples instrucciones",
+      "prompt": "Una celda tiene 12 Mbps disponibles y cinco flujos de 3 Mbps que llegan juntos. Uno es prioritario. Propón una asignación factible y señala qué promesa de calidad no podrías hacer.",
+      "rationale": "Combina restricciones de capacidad, priorización y límites de garantía.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B54",
+      "domain": "telecom",
+      "expectedTier": "premium",
+      "challenge": "ambigua",
+      "prompt": "Un informe dice «la cobertura mejoró» porque subió la potencia media, pero las aldeas más lejanas siguen sin servicio. ¿Qué comparación aceptaría o refutaría la afirmación?",
+      "rationale": "Evaluar qué representa la cobertura y proponer evidencia que permita contrastarlo.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B55",
+      "domain": "telecom",
+      "expectedTier": "premium",
+      "challenge": "negación",
+      "prompt": "No me des una definición de interferencia. Con los mismos equipos, la falla desaparece al cambiar de canal. ¿Qué otra explicación sigue abierta y cómo la descartarías?",
+      "rationale": "Inferencia causal que exige distinguir hipótesis rivales con una prueba.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B56",
+      "domain": "educacion",
+      "expectedTier": "premium",
+      "challenge": "razonamiento breve",
+      "prompt": "Mejor nota, examen más fácil. ¿Cómo distinguir ambos efectos?",
+      "rationale": "Separación entre aprendizaje y cambio en dificultad de la medición.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B57",
+      "domain": "educacion",
+      "expectedTier": "premium",
+      "challenge": "ambigua",
+      "prompt": "La escuela interpreta menos quejas como mejor convivencia. Durante ese período también dejó de funcionar el buzón. ¿Qué evidencia inclinaría la conclusión en cada sentido?",
+      "rationale": "Evaluación de sesgo de medición con explicaciones opuestas.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B58",
+      "domain": "educacion",
+      "expectedTier": "premium",
+      "challenge": "múltiples instrucciones",
+      "prompt": "Un curso exige 18 horas de laboratorio. Hay 3 grupos, 1 laboratorio y 6 horas disponibles por día. Estima la duración mínima en días si cada grupo necesita las 18 horas y explica qué supuesto podría invalidar esa cota.",
+      "rationale": "Cálculo de capacidad compartida y validación del supuesto de utilización.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B59",
+      "domain": "educacion",
+      "expectedTier": "premium",
+      "challenge": "razonamiento breve",
+      "prompt": "¿Un solo grupo antes y después basta para atribuir la mejora?",
+      "rationale": "Se solicita valorar atribución causal y límites del diseño.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B60",
+      "domain": "educacion",
+      "expectedTier": "premium",
+      "challenge": "decisión",
+      "prompt": "Una sede puede contratar tutorías o ampliar el horario de biblioteca. Con poco tiempo y sin datos de demanda, ¿qué prueba piloto separaría utilidad de popularidad y guiaría la elección?",
+      "rationale": "Diseño de un ensayo que evalúe una decisión con objetivos distintos.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B61",
+      "domain": "logistica",
+      "expectedTier": "premium",
+      "challenge": "razonamiento breve",
+      "prompt": "Stock promedio igual, más quiebres. ¿Qué cambió y cómo probarlo?",
+      "rationale": "Formulación y discriminación de explicaciones sobre distribución temporal.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B62",
+      "domain": "logistica",
+      "expectedTier": "premium",
+      "challenge": "ambigua",
+      "prompt": "El almacén llama «cumplido» a todo pedido despachado antes del viernes, pero el cliente usa la llegada a destino. ¿Cómo armonizarías las métricas para decidir si aplicar una penalidad?",
+      "rationale": "Comparar criterios de cumplimiento y establecer evidencia antes de una decisión.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B63",
+      "domain": "logistica",
+      "expectedTier": "premium",
+      "challenge": "múltiples instrucciones",
+      "prompt": "Un vehículo puede cargar 500 kg. Lleva 360 kg; hay dos bultos de 95 kg y uno de 35 kg. Elige la carga adicional máxima factible y demuestra que una combinación mejor no cabe.",
+      "rationale": "Optimización discreta con comprobación de alternativas.",
+      "predictions": {
+        "semantic": "premium",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B64",
+      "domain": "logistica",
+      "expectedTier": "premium",
+      "challenge": "negación",
+      "prompt": "No listes ventajas genéricas. Si una ruta rápida cruza un único puente y la lenta tiene dos desvíos, ¿cuándo preferirías la segunda para una entrega crítica?",
+      "rationale": "Comparación condicional que pondera probabilidad y consecuencia de interrupción.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B65",
+      "domain": "logistica",
+      "expectedTier": "premium",
+      "challenge": "diagnóstico",
+      "prompt": "Las entregas tardan más cuando se asignan dos auxiliares. El supervisor concluye que un auxiliar sobra. ¿Qué variable omitida podría invertir la conclusión y cómo la medirías?",
+      "rationale": "Análisis de confusión y diseño de una comprobación.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "economy"
+      }
+    },
+    {
+      "id": "B66",
+      "domain": "gestion",
+      "expectedTier": "premium",
+      "challenge": "razonamiento breve",
+      "prompt": "Menos expedientes abiertos, igual demora. ¿Qué verificarías primero y por qué?",
+      "rationale": "Interpretación conjunta de cantidad y duración, con priorización justificada.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B67",
+      "domain": "gestion",
+      "expectedTier": "premium",
+      "challenge": "ambigua",
+      "prompt": "El área A contabiliza personas y el área B atenciones. Un directivo quiere consolidar ambos totales como usuarios únicos. ¿Qué permite y qué impide hacerlo sin identificadores comunes?",
+      "rationale": "Razonamiento sobre unidades de medida, duplicados e identificabilidad.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B68",
+      "domain": "gestion",
+      "expectedTier": "premium",
+      "challenge": "múltiples instrucciones",
+      "prompt": "Dos trámites cuestan 20 y 30 soles por caso. Un cambio mueve diez de cada cien casos del segundo al primero, pero exige 85 soles fijos por cada cien. Determina si hay ahorro y qué volumen podría invertir la decisión.",
+      "rationale": "Cálculo incremental con costo fijo y umbral de volumen, que exige aclarar cómo se aplica ese fijo.",
+      "predictions": {
+        "semantic": "premium",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B69",
+      "domain": "gestion",
+      "expectedTier": "premium",
+      "challenge": "decisión",
+      "prompt": "Una oficina puede adelantar la revisión documental o duplicar la mesa de atención. Los expedientes se devuelven por faltas al final del proceso. Define qué tiempos y tasas compararías para elegir y justifica el criterio.",
+      "rationale": "Selección entre intervenciones a partir de cuellos de botella y reprocesos.",
+      "predictions": {
+        "semantic": "premium",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B70",
+      "domain": "gestion",
+      "expectedTier": "premium",
+      "challenge": "razonamiento breve",
+      "prompt": "¿Un promedio menor garantiza que bajó la espera de todos? Da un contraejemplo.",
+      "rationale": "Construcción de un contraejemplo para evaluar una afirmación universal.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "standard"
+      }
+    },
+    {
+      "id": "B71",
+      "domain": "software",
+      "expectedTier": "premium",
+      "challenge": "razonamiento breve",
+      "prompt": "Más memoria, mismo cuello de botella. ¿Qué experimento lo ubica?",
+      "rationale": "Diagnóstico de otra limitación mediante un experimento discriminante.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B72",
+      "domain": "software",
+      "expectedTier": "premium",
+      "challenge": "ambigua",
+      "prompt": "El equipo propone duplicar servidores porque subió el p95, aunque la media no se movió. ¿Qué revela y qué oculta esa discrepancia antes de autorizar el gasto?",
+      "rationale": "Interpretación de métricas de distribución y evaluación de una decisión de capacidad.",
+      "predictions": {
+        "semantic": "standard",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B73",
+      "domain": "software",
+      "expectedTier": "premium",
+      "challenge": "múltiples instrucciones",
+      "prompt": "Un servicio recibe 90 trabajos por minuto y termina 75. Parte con una cola de 30. Estima la cola a los diez minutos, y explica cómo cambiaría el resultado si las llegadas fueran en ráfagas con el mismo promedio.",
+      "rationale": "Balance de tasas más discusión de variabilidad y supuestos.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B74",
+      "domain": "software",
+      "expectedTier": "premium",
+      "challenge": "negación",
+      "prompt": "No sugieras reiniciar como primera medida. El proceso falla con muchos archivos pequeños y no con pocos grandes del mismo tamaño total. ¿Qué límites investigarías y con qué prueba?",
+      "rationale": "Comparación controlada para discriminar límites de capacidad y de metadatos.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    },
+    {
+      "id": "B75",
+      "domain": "software",
+      "expectedTier": "premium",
+      "challenge": "decisión",
+      "prompt": "Al reducir el tiempo de caché bajaron los datos obsoletos y subieron las llamadas al origen. Con un origen que tiene cuota limitada, escoge un criterio de ajuste y define cómo verificarlo.",
+      "rationale": "Decisión multiobjetivo con límite operativo y verificación.",
+      "predictions": {
+        "semantic": "economy",
+        "balanced": "premium"
+      }
+    }
+  ]
+}

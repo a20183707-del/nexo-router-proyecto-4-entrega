@@ -1,0 +1,114 @@
+name: Nexo AWS
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Desplegar la revisión verificada en el laboratorio AWS
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compilar y probar
+        run: |
+          set -o pipefail
+          mkdir -p reports
+          npm run build
+          npm test | tee reports/tests.tap
+          node infra/aws/evaluate.mjs > reports/plan.json
+          python3 infra/aws/package.py reports/lambda.zip
+          docker build -t nexo-router:ci .
+      - name: Comprobar la imagen construida
+        run: |
+          test "$(docker image inspect --format '{{.Config.User}}' nexo-router:ci)" = node
+          container=$(docker run --detach --network none nexo-router:ci)
+          trap 'docker rm -f "$container" >/dev/null' EXIT
+          docker exec -i "$container" node --input-type=module > reports/container-smoke.json <<'NODE'
+          const endpoint = 'http://127.0.0.1:8080';
+          let status;
+          for (let attempt = 0; attempt < 20; attempt += 1) {
+            status = await fetch(endpoint + '/api/status', { signal: AbortSignal.timeout(1500) }).catch(() => null);
+            if (status?.ok) break;
+            await new Promise(resolve => setTimeout(resolve, 250));
+          }
+          if (!status?.ok) throw new Error('El contenedor no respondió al estado.');
+          const response = await fetch(endpoint + '/api/route', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: '¿Qué es la latencia de un enlace?', mode: 'classify', classifier: 'balanced' }),
+            signal: AbortSignal.timeout(5000),
+          });
+          const route = await response.json();
+          if (!response.ok || route.tier !== 'economy' || route.providerCalls !== 0) {
+            throw new Error('La clasificación del contenedor no coincide con la esperada.');
+          }
+          console.log(JSON.stringify({ status: status.status, route }, null, 2));
+          NODE
+      - name: Escanear la imagen del router
+        run: |
+          archive=trivy_0.77.0_Linux-64bit.tar.gz
+          scratch=$(mktemp -d)
+          trap 'rm -rf -- "$scratch"' EXIT
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/$archive" \
+            --output "$scratch/$archive"
+          printf '%s  %s\n' c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6 "$scratch/$archive" | sha256sum --check
+          tar -xzf "$scratch/$archive" -C "$scratch" trivy
+          "$scratch/trivy" image --scanners vuln --severity HIGH,CRITICAL \
+            --format json --output reports/trivy.json --exit-code 1 nexo-router:ci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nexo-aws-verification
+          path: reports/
+          retention-days: 14
+
+  deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.deploy &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: nexo-aws-lab
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexo-aws-verification
+          path: infra/aws
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.NEXO_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-2
+      - name: Desplegar y comprobar la clasificación
+        run: |
+          bash infra/aws/deploy-existing.sh > aws-stack.json
+          node infra/aws/evaluate.mjs --classify-only > aws-acceptance.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nexo-aws-acceptance
+          path: |
+            aws-stack.json
+            aws-acceptance.json
+          retention-days: 14

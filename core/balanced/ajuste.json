@@ -1,0 +1,83 @@
+{
+  "policy": "balanced-v4",
+  "hyperparameters": {
+    "epochs": 700,
+    "learningRate": 0.25,
+    "l2": 0.012
+  },
+  "counts": [
+    24,
+    48,
+    54
+  ],
+  "corpusFingerprints": [
+    "0641761538ca66c65c71f9e6ac88e0fe15ffbf6ba64baa4b5e1d697fecf8b960",
+    "76add08d327e7189fa0daadf06f239638dd8977d09d4b9ae67327df2fbbb7e64",
+    "ae3ec7a129a1f94ef34be089c8e52cc1e7d189a7c83396f9cd0993b324ca6bd3"
+  ],
+  "heldOut": [
+    {
+      "omittedBank": "V1",
+      "count": 24,
+      "confusion": [
+        [
+          7,
+          1,
+          0
+        ],
+        [
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "omittedBank": "V2",
+      "count": 48,
+      "confusion": [
+        [
+          11,
+          5,
+          0
+        ],
+        [
+          0,
+          16,
+          0
+        ],
+        [
+          0,
+          2,
+          14
+        ]
+      ]
+    },
+    {
+      "omittedBank": "V3",
+      "count": 54,
+      "confusion": [
+        [
+          15,
+          2,
+          1
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ]
+    }
+  ]
+}

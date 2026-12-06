@@ -1,0 +1,14 @@
+.load-experiment {
+  margin-top: 1.5rem;
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+}
+.load-experiment h2 { margin: 0 0 .65rem; }
+.load-experiment p { line-height: 1.55; margin: .55rem 0 1rem; }
+.load-experiment [data-controls] { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem; margin: 1rem 0; }
+.load-experiment [data-controls] label { display: grid; gap: .375rem; }
+.load-experiment [data-progress]:empty { display: none; }
+.load-experiment [data-report] { overflow-x: auto; }
+.load-experiment small { display: block; margin-top: .8rem; color: #475569; line-height: 1.5; }
+.load-experiment table { border-collapse: collapse; width: 100%; text-align: left; }
+.load-experiment th, .load-experiment td { padding: .55rem .75rem; border-bottom: 1px solid #e2e8f0; }
+.load-experiment [hidden] { display: none; }

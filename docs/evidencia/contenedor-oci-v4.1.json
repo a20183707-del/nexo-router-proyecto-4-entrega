@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "candidate": "4.1.0",
+  "state": "measured",
+  "historicalEvidence": "contenedor-oci-v4.json",
+  "measurement": {
+    "sourceCommit": "af154db5e5339f225aeb7306dc89d8c424832572",
+    "dockerfileSha256": "9f423ceb2ab6fb506f89fad4c45887ee4c87e5ec5af20e10fa6d6331e6d1cd05",
+    "alpinePackageChecksums": {
+      "libcrypto3-3.5.9-r1.apk": "042026082cc9bc7872d1baa81755c50efa70b05f03b5369fdc5f0a1303009720",
+      "libssl3-3.5.9-r1.apk": "18c5778cbe52e1991303f8531970b05d4e6e036ea08349322f7422f42a689dc7",
+      "zlib-1.4-r0.apk": "7b05bc778b8b25cd880835b40114182bd4d1581717504d0129c810c0a14291cb"
+    },
+    "removedFromRuntime": [
+      "opt/yarn-v1.22.22",
+      "usr/lib/libz.so.1.3.2",
+      "usr/local/bin/corepack",
+      "usr/local/bin/npm",
+      "usr/local/bin/npx",
+      "usr/local/bin/yarn",
+      "usr/local/bin/yarnpkg",
+      "usr/local/lib/node_modules",
+      "var/log/apk.log"
+    ],
+    "sourceFiles": 208,
+    "sourceInventorySha256": "f5e994b52565ba32d56eaf56a029994e12a62ff0544a54a81787796920bc46e9",
+    "baseManifestDigest": "sha256:12f54cafa58d0e96554ae05871e29663ff7241836377dc9a7916449b8adb062c",
+    "baseLayers": [
+      "sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
+      "sha256:87aaee1f6667374a3b8e33a252954e01b1fac9749bb0c570022533b9120d13a1",
+      "sha256:e868d1035e5072f0e369d44b840e8532b9500f7cc74aa8c908ccd2e1b9898eb3",
+      "sha256:177fffbd7f516ce769745a38154a76ab1cc31d9f87f1c4ea5e448f6548fea4c4"
+    ],
+    "appLayerDigest": "sha256:d42e208db1925edbae3b8e353b6d46acb8a26b6778f8116034fdaa8121f9de7f",
+    "runtimeFileHashes": {
+      "core/arithmetic.mjs": "568b4ebea3c3780454e2ac0c873662f3a87623f6ecac0b62a116a22c4d5e1e98",
+      "core/balanced/ajuste.json": "5ceec07006faa9759a7324a205cf4ed0c706d2b53531ab49bd0121ddbebac29d",
+      "core/balanced/coefficients.mjs": "07f94dd1e6d59f210e07080651907bd78d8eb3a5bb8db3d3938eace75408f80d",
+      "core/balanced/congelacion.json": "2c165ca9668e189ed577ee205afe59db3fa3643fa42953f4368708e87d1b28fa",
+      "core/balanced/desarrollo.json": "7b867d74ed63fc55465e9c9cbf36086508cf407a553395578fe7ac1eb744d967",
+      "core/balanced/evaluate-development.mjs": "1871eb9d9a916323a264c070fe1000484f6ee592f1b6b5bf648be53673c575d2",
+      "core/balanced/features.mjs": "00a0e096fae55b27e58bc311c88b29d81a81ca9c9622c2991e2b7b06c93b0a9c",
+      "core/balanced/fit.mjs": "d5b50b216cd8b64086c3e047bc6befcad12ff98205e4e49ea72c3b6ac8f8b122",
+      "core/balanced/policy.mjs": "95d6f62257feb884df61c673c6069f8ab3129f3b90401e740c7abd94fc2f4d3e",
+      "core/balanced/protocolo.md": "418cc909ab1460ea3dee942134cbe7d13c828496908b2c408b6e00aa3ee4ea26",
+      "core/balanced/router.mjs": "7b2ffc223608ba0175cd8943d5d5bfa993893b1bb0160844467c0ad076ab2183",
+      "core/batch-data.mjs": "5e87a4e658032c80451a4ca35ceee57faef6c08491c35ab892272d1c80f9cce2",
+      "core/batch-review.mjs": "1d99f4e80e709c6cc4d41a684a0306e10464f63ccce78efa22900c2ce0aca5ae",
+      "core/batch-runner.mjs": "a9659639e6a2021e259beeb7f7c4e0d2943aaf2f4377b1f6f3c9738b969751e2",
+      "core/benchmark.mjs": "aef5ad1a2c05426814af1b62b90992498a38c2100fd25217a8705c66a099f912",
+      "core/cloud-evidence.mjs": "f51907ac791f52acee81805c997452b2df324e9281d14ecb2ce5d88df6d296da",
+      "core/corpus-ciego-v3.json": "cbad51774dcfd525f3ad08f8ac7f6e74a09d2202762980a7a278f5a996051a33",
+      "core/corpus-ciego-v4.json": "7b062b5bf748c7e9a70c5599ac7313d43780762ea420e0599056a3cb1dfe64f3",
+      "core/engine-v3.mjs": "ca26ef504ae79c394d772ef3bdf81453da9c7740f1ca6cd9efcb5faece7f2f2a",
+      "core/engine.mjs": "cba4f19138eb06a597557da30b82a263feaaf4b28b3889b2257d4a07c1839b91",
+      "core/holdout.mjs": "304c7c1eeb6b6542ec0bab0d2a6ff44709c607d28a95637333decb6ad6a8ea3d",
+      "core/observability.mjs": "b140011c258b5f7ab7746ef57dbe802a37fa424edf199d3be67c71d40fdfb4e9",
+      "core/semantic/LICENSE-MIT.txt": "b0214f148eceae739f916209e78cfe15712c4b810c8bc9d44b6c2d1d1616aab6",
+      "core/semantic/NOTICE.md": "c698be3b802c8980bb66649b61f283f17990f3d99c19613097c4560038514807",
+      "core/semantic/evaluacion-v3.json": "ffcd20c2e0c1a2abff39ca38575133f9f03664a1feb77b9a1fd2b6ef3139e347",
+      "core/semantic/evaluate.mjs": "4399e703338818779e204e940148702a3344901295807dbe3c67946debfdbaeb",
+      "core/semantic/prepare.py": "e10200d0d3446d6590ae8bb4b0d6915b5c5bc4d1ae7584931c9ebe1f3d9b1e94",
+      "core/semantic/prototypes.mjs": "cc48f0443e8e49be64add2baa52f1be5d84cf043ab1be558c2d9f74f392e60a1",
+      "core/semantic/router.mjs": "ecd15c3e08920a2f7680dbd15de48668fc611b19ce3406dd3d8fe2917b4b7b95",
+      "core/semantic/weights.mjs": "24b49da4930dee271ef57468fbf16bc2b05dfefd765583c3988cb12d750bd1c8",
+      "core/support.mjs": "c3fddbac39dbaee8607832f8782379d7899316dbe19b438fc1fbb03c9cd1e651",
+      "dist/.openai/hosting.json": "ec178b84f1b7705beb9eb1b8055580e12e6b1c724a6d3f493644242aab2d5ca0",
+      "dist/downloads/nexo-router-v1.zip": "d05cefa611639f3afa45150125dbe3c5d23fc3d73aa416f8f0ae8fa6b6d36c75",
+      "dist/downloads/nexo-router-v2.zip": "62872f83bd283ce59dd026fcadba1054462495b109b3faf8baf109dfdf4fd1d5",
+      "dist/downloads/nexo-router-v3.zip": "55a6eac701eaf456eef989dac13276c50072e8c732ac561ea81e0d43e10fc356",
+      "dist/downloads/nexo-router-v4.1.zip": "2b63801401b90d100df9b5ca3e023660ac2a65744dd30481620f9c25efac510f",
+      "dist/downloads/nexo-router-v4.zip": "3067774907ae9a44c410e05ad3ae9da061653b37d9642edda7ba6d890527ff1a",
+      "dist/server/index.js": "c4999ee291e9e025ebba8af7a302d144183bbcd9294e1bd6eedc161bcecb0145",
+      "package.json": "b030f7b7689fa743f7bbeb20bfe6d5bfdbf2320fd8c3937038a00de40c3e4ffe",
+      "server/api.mjs": "85b41297b981b3dd250e936eb469aa746bcad2f88d567ce3d525efd6758046d9",
+      "server/node.mjs": "9d666c7fcb98bbc1d2fb935bcc824323b1d114ca3c11ba4828837ad48ed24810",
+      "server/ollama-node.mjs": "8679ba8191b6521bd449fb025ff2bfa589b12f180f4404efe93a65f35eb71cd7",
+      "server/request-cache.mjs": "d10728feda407f3d39f5df9335cf29bda37792222d068035bbc49fc0f6b9f608"
+    },
+    "imageManifestDigest": "sha256:ef7ff17b236b2441e412fd7aea81f0f0d00c60aa661d8dfa47526597cfab6ad4",
+    "configDigest": "sha256:c4ef0f0d1a32080e3bf93cb98cd0c17824e85ead7b5d6cdf799a7791f03f8c0b",
+    "platform": "linux/amd64",
+    "user": "node",
+    "tests": {
+      "tests": 211,
+      "pass": 199,
+      "fail": 0,
+      "skipped": 12
+    },
+    "httpSmoke": {
+      "uid": 1000,
+      "node": "v22.23.5",
+      "home": 200,
+      "status": 200,
+      "route": 200,
+      "mode": "demo",
+      "tier": "economy",
+      "liveAvailable": false
+    },
+    "skippedTestGroups": {
+      "shellLabTestsRequiringBashAndUtilities": 11,
+      "optionalDomWithRealOllama": 1
+    }
+  },
+  "reproduced": {
+    "secondManifestDigest": "sha256:ef7ff17b236b2441e412fd7aea81f0f0d00c60aa661d8dfa47526597cfab6ad4",
+    "sourceInventoryMatched": true,
+    "runtimeFileHashesMatched": true
+  },
+  "scanner": {
+    "name": "Trivy",
+    "version": "0.76.2",
+    "binaryArchiveSha256": "bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf",
+    "dbOciManifestDigest": "sha256:86758336fa72ef6a8cd46d78c353fbb74be1974d76bb443522e077f1216491ff",
+    "dbLayerDigest": "sha256:ab70cdcfc1865b9c643b75a60b173fa8e5474e1237fec666184c3a7dc5b88204",
+    "dbUpdatedAt": "2026-11-25T01:10:40.560736298Z",
+    "scanners": [
+      "vuln"
+    ],
+    "packageTypes": [
+      "os",
+      "library"
+    ],
+    "recordedAt": "2026-11-24T22:22:38.73836829-05:00",
+    "os": {
+      "Family": "alpine",
+      "Name": "3.24.4"
+    },
+    "fullReportSha256": "a833b4828bba8cd5dc07883bffe4275c8db3bde223bd8486a745a2f7b7bf4066",
+    "configDigestAgrees": true,
+    "targets": {
+      "alpine": {
+        "packages": 19,
+        "findings": 0
+      },
+      "node-pkg": {
+        "packages": 1,
+        "findings": 0
+      }
+    },
+    "findingsBySeverity": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "UNKNOWN": 0
+    },
+    "findings": 0,
+    "packages": [
+      {
+        "type": "alpine",
+        "name": "alpine-baselayout",
+        "version": "3.7.2-r1"
+      },
+      {
+        "type": "alpine",
+        "name": "alpine-baselayout-data",
+        "version": "3.7.2-r1"
+      },
+      {
+        "type": "alpine",
+        "name": "alpine-keys",
+        "version": "2.6-r0"
+      },
+      {
+        "type": "alpine",
+        "name": "alpine-release",
+        "version": "3.24.4-r0"
+      },
+      {
+        "type": "alpine",
+        "name": "apk-tools",
+        "version": "3.0.9-r0"
+      },
+      {
+        "type": "alpine",
+        "name": "busybox",
+        "version": "1.37.0-r31"
+      },
+      {
+        "type": "alpine",
+        "name": "busybox-binsh",
+        "version": "1.37.0-r31"
+      },
+      {
+        "type": "alpine",
+        "name": "ca-certificates-bundle",
+        "version": "20261020-r0"
+      },
+      {
+        "type": "alpine",
+        "name": "libapk",
+        "version": "3.0.9-r0"
+      },
+      {
+        "type": "alpine",
+        "name": "libatomic",
+        "version": "15.2.0-r5"
+      },
+      {
+        "type": "alpine",
+        "name": "libcrypto3",
+        "version": "3.5.9-r1"
+      },
+      {
+        "type": "alpine",
+        "name": "libgcc",
+        "version": "15.2.0-r5"
+      },
+      {
+        "type": "alpine",
+        "name": "libssl3",
+        "version": "3.5.9-r1"
+      },
+      {
+        "type": "alpine",
+        "name": "libstdc++",
+        "version": "15.2.0-r5"
+      },
+      {
+        "type": "alpine",
+        "name": "musl",
+        "version": "1.2.6-r3"
+      },
+      {
+        "type": "alpine",
+        "name": "musl-utils",
+        "version": "1.2.6-r3"
+      },
+      {
+        "type": "alpine",
+        "name": "scanelf",
+        "version": "1.3.9-r1"
+      },
+      {
+        "type": "alpine",
+        "name": "ssl_client",
+        "version": "1.37.0-r31"
+      },
+      {
+        "type": "alpine",
+        "name": "zlib",
+        "version": "1.4-r0"
+      },
+      {
+        "type": "node-pkg",
+        "name": "nexo-router-lab",
+        "version": "4.1.0"
+      }
+    ]
+  },
+  "scope": [
+    "Build and tests executed in official Alpine/Node; final OCI assembled without a Docker daemon.",
+    "Effective filesystem scanned from the OCI image layout with the recorded vulnerability database.",
+    "Cloud Run and Vertex not invoked.",
+    "This commit contains the runtime and provisional documentation. Updating the final report changes the embedded source ZIP and the digest of a later rebuild."
+  ]
+}

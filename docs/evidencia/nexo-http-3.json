@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "kind": "router-http-load",
+  "timestamp": "2026-11-25T01:14:36.906Z",
+  "mode": "demo",
+  "strategy": "adaptive",
+  "requests": 24,
+  "concurrency": 3,
+  "peakInFlight": 3,
+  "successful": 24,
+  "errors": 0,
+  "elapsedMs": 33.36236100000001,
+  "throughputRps": 719.3735479332531,
+  "p50RttMs": 3.1081509999999923,
+  "p95RttMs": 8.859159999999989,
+  "byTier": {
+    "economy": {
+      "count": 8,
+      "meanRttMs": 4.039959625000003
+    },
+    "standard": {
+      "count": 8,
+      "meanRttMs": 3.9410241249999984
+    },
+    "premium": {
+      "count": 8,
+      "meanRttMs": 3.959463249999999
+    }
+  },
+  "method": "24 solicitudes HTTP de demostración. RTT desde el envío hasta la lectura de la respuesta. Percentiles por rango más próximo sobre éxitos. Rendimiento = éxitos / duración de la tanda. Sin inferencia ni medición directa de réplicas.",
+  "queries": [
+    "¿Qué es la latencia en una red?",
+    "Redacta un aviso de mantenimiento de la red para los usuarios.",
+    "Compara fibra y radioenlace para conectar dos sedes rurales y justifica la elección."
+  ],
+  "samples": [
+    {
+      "request": 1,
+      "case": 1,
+      "status": 200,
+      "tier": "economy",
+      "requestId": "ae64bd45-19eb-4c20-8fc2-185e57d5289c",
+      "error": null,
+      "rttMs": 6.72749300000001
+    },
+    {
+      "request": 2,
+      "case": 2,
+      "status": 200,
+      "tier": "standard",
+      "requestId": "4eacc9e1-6c87-4e2c-980e-70f7b3727db8",
+      "error": null,
+      "rttMs": 8.859159999999989
+    },
+    {
+      "request": 3,
+      "case": 3,
+      "status": 200,
+      "tier": "premium",
+      "requestId": "af42cd72-36c3-464c-a4cc-87150cce941f",
+      "error": null,
+      "rttMs": 10.144530000000003
+    },
+    {
+      "request": 4,
+      "case": 1,
+      "status": 200,
+      "tier": "economy",
+      "requestId": "21a8bcf8-566a-44cc-8c7d-ed8b74c20a4e",
+      "error": null,
+      "rttMs": 6.715806000000001
+    },
+    {
+      "request": 5,
+      "case": 2,
+      "status": 200,
+      "tier": "standard",
+      "requestId": "9dcddf27-0846-489c-8343-2fb9d6106ce0",
+      "error": null,
+      "rttMs": 4.856199000000004
+    },
+    {
+      "request": 6,
+      "case": 3,
+      "status": 200,
+      "tier": "premium",
+      "requestId": "e4f99852-f108-47c4-8a0e-e372df7da1f7",
+      "error": null,
+      "rttMs": 4.5644690000000026
+    },
+    {
+      "request": 7,
+      "case": 1,
+      "status": 200,
+      "tier": "economy",
+      "requestId": "ba09cdc4-dd0b-4917-9f3f-cbbb68cc1e19",
+      "error": null,
+      "rttMs": 3.9984440000000063
+    },
+    {
+      "request": 8,
+      "case": 2,
+      "status": 200,
+      "tier": "standard",
+      "requestId": "4d768bb7-83cc-4d46-a5e8-2bd7b2087b3e",
+      "error": null,
+      "rttMs": 3.2146720000000073
+    },
+    {
+      "request": 9,
+      "case": 3,
+      "status": 200,
+      "tier": "premium",
+      "requestId": "bf255d9e-3038-4d64-bcf1-0236656d1106",
+      "error": null,
+      "rttMs": 3.2841069999999917
+    },
+    {
+      "request": 10,
+      "case": 1,
+      "status": 200,
+      "tier": "economy",
+      "requestId": "fe9f0eef-6db6-44f6-90d9-1c5acccb1da3",
+      "error": null,
+      "rttMs": 2.9577139999999957
+    },
+    {
+      "request": 11,
+      "case": 2,
+      "status": 200,
+      "tier": "standard",
+      "requestId": "1c15915e-4f05-40ff-8db1-628d2ad2c8a8",
+      "error": null,
+      "rttMs": 3.1081509999999923
+    },
+    {
+      "request": 12,
+      "case": 3,
+      "status": 200,
+      "tier": "premium",
+      "requestId": "061de093-1b32-4113-84fa-6cf50fa575cb",
+      "error": null,
+      "rttMs": 2.2928699999999935
+    },
+    {
+      "request": 13,
+      "case": 1,
+      "status": 200,
+      "tier": "economy",
+      "requestId": "7c98b8eb-b70f-4833-9c62-a22ac08fb995",
+      "error": null,
+      "rttMs": 2.4835780000000085
+    },
+    {
+      "request": 14,
+      "case": 2,
+      "status": 200,
+      "tier": "standard",
+      "requestId": "7be77be0-638e-4c16-a21a-78bd63e78a5c",
+      "error": null,
+      "rttMs": 2.784481999999997
+    },
+    {
+      "request": 15,
+      "case": 3,
+      "status": 200,
+      "tier": "premium",
+      "requestId": "8b3ec7e2-f1e9-4ac2-9dcc-f69a867a13df",
+      "error": null,
+      "rttMs": 2.8975930000000005
+    },
+    {
+      "request": 16,
+      "case": 1,
+      "status": 200,
+      "tier": "economy",
+      "requestId": "056fb694-747c-45ca-ab09-11885be6e116",
+      "error": null,
+      "rttMs": 3.0407689999999974
+    },
+    {
+      "request": 17,
+      "case": 2,
+      "status": 200,
+      "tier": "standard",
+      "requestId": "a7755358-79b7-4d92-8d22-e06956b5a06c",
+      "error": null,
+      "rttMs": 2.935551000000004
+    },
+    {
+      "request": 18,
+      "case": 3,
+      "status": 200,
+      "tier": "premium",
+      "requestId": "07c83a31-bf79-44e7-9214-c710ef1df5d3",
+      "error": null,
+      "rttMs": 2.994569999999996
+    },
+    {
+      "request": 19,
+      "case": 1,
+      "status": 200,
+      "tier": "economy",
+      "requestId": "37fef116-9b80-4dcf-82b1-53dca52fcf1a",
+      "error": null,
+      "rttMs": 2.936702000000011
+    },
+    {
+      "request": 20,
+      "case": 2,
+      "status": 200,
+      "tier": "standard",
+      "requestId": "4667b1f8-1990-4221-8fcf-bec2040017af",
+      "error": null,
+      "rttMs": 3.7887580000000014
+    },
+    {
+      "request": 21,
+      "case": 3,
+      "status": 200,
+      "tier": "premium",
+      "requestId": "a30ccc08-4b2c-47a3-b8ff-ccc19cda693c",
+      "error": null,
+      "rttMs": 3.7039299999999997
+    },
+    {
+      "request": 22,
+      "case": 1,
+      "status": 200,
+      "tier": "economy",
+      "requestId": "ecb423d1-9c5c-433b-aa84-c12a1cbd1157",
+      "error": null,
+      "rttMs": 3.4591709999999978
+    },
+    {
+      "request": 23,
+      "case": 2,
+      "status": 200,
+      "tier": "standard",
+      "requestId": "287e73b7-b5d1-4e9b-ac03-9ad0adba070d",
+      "error": null,
+      "rttMs": 1.9812199999999933
+    },
+    {
+      "request": 24,
+      "case": 3,
+      "status": 200,
+      "tier": "premium",
+      "requestId": "38c1ec9a-3d59-496a-921a-8b0d2b6c357a",
+      "error": null,
+      "rttMs": 1.793637000000004
+    }
+  ],
+  "origin": "http://127.0.0.1:39995"
+}

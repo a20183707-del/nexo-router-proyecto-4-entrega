@@ -1,0 +1,157 @@
+name: Nexo Router CI/CD
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_vertex_acceptance:
+        description: Ejecutar seis generaciones de aceptación en el servicio de laboratorio desplegado
+        type: boolean
+        default: false
+        required: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pruebas y reporte reproducible
+        run: |
+          mkdir -p reports
+          node scripts/build.mjs
+          node --test tests/*.test.mjs | tee reports/tests.tap
+          node scripts/benchmark.mjs > reports/benchmark.json
+      - name: Validar configuración Cloud Run sin desplegar
+        env:
+          GCP_PROJECT_ID: nexo-ci-test
+          GCP_REGION: us-central1
+          RUNTIME_SERVICE_ACCOUNT: ci@nexo-ci-test.iam.gserviceaccount.com
+          IMAGE: registry.invalid/nexo@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+          ROUTER_LIVE_CATALOG: '{"economy":{"id":"gemini-ci-lite","inputRate":0.1,"outputRate":0.2},"standard":{"id":"gemini-ci-med","inputRate":0.2,"outputRate":0.4},"premium":{"id":"gemini-ci-pro","inputRate":1,"outputRate":2}}'
+        run: bash infra/deploy-cloud-run.sh --check
+      - name: Construir la imagen
+        run: docker build -t nexo-router:ci .
+      - name: Verificar API y medir concurrencia en Docker
+        run: |
+          docker run -d --rm --name nexo-ci -p 127.0.0.1:18080:8080 nexo-router:ci
+          trap 'docker stop nexo-ci >/dev/null' EXIT
+          curl --retry 12 --retry-connrefused --retry-delay 1 --fail --silent --show-error \
+            http://127.0.0.1:18080/api/status > reports/status.json
+          node infra/smoke.mjs http://127.0.0.1:18080 > reports/smoke.json
+          node scripts/load.mjs --url http://127.0.0.1:18080 --concurrency 3 > reports/http.json
+      - name: Analizar vulnerabilidades de la imagen
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: nexo-router:ci
+          format: json
+          output: reports/trivy.json
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+      - name: Conservar evidencias de CI
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: reports/
+          retention-days: 14
+      - name: Empaquetar la misma imagen analizada
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.ENABLE_GCP_DEPLOY == 'true'
+        run: docker save nexo-router:ci | gzip -1 > /tmp/nexo-image.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.ENABLE_GCP_DEPLOY == 'true'
+        with:
+          name: image
+          path: /tmp/nexo-image.tar.gz
+          retention-days: 1
+
+  deploy:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.ENABLE_GCP_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: nexo-router-gcp-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    timeout-minutes: 15
+    env:
+      GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      GCP_REGION: ${{ vars.GCP_REGION }}
+      AR_REPOSITORY: ${{ vars.AR_REPOSITORY }}
+      CLOUD_RUN_SERVICE: nexo-router
+      RUNTIME_SERVICE_ACCOUNT: ${{ vars.RUNTIME_SERVICE_ACCOUNT }}
+      ROUTER_LIVE_CATALOG: ${{ vars.ROUTER_LIVE_CATALOG }}
+      VERTEX_LOCATION: ${{ vars.VERTEX_LOCATION }}
+      MIN_INSTANCES: ${{ vars.MIN_INSTANCES }}
+      MAX_INSTANCES: ${{ vars.MAX_INSTANCES }}
+      INSTANCE_CONCURRENCY: ${{ vars.INSTANCE_CONCURRENCY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: image
+          path: /tmp/nexo-image
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: ${{ vars.DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Publicar por digest y desplegar revisión privada
+        id: deploy
+        run: |
+          : "${AR_REPOSITORY:?Se requiere AR_REPOSITORY}"
+          destination="$GCP_REGION-docker.pkg.dev/$GCP_PROJECT_ID/$AR_REPOSITORY/nexo-router"
+          gcloud auth configure-docker "$GCP_REGION-docker.pkg.dev" --quiet
+          docker load --input /tmp/nexo-image/nexo-image.tar.gz
+          docker tag nexo-router:ci "$destination:$GITHUB_SHA"
+          docker push "$destination:$GITHUB_SHA"
+          IMAGE=$(docker inspect --format '{{index .RepoDigests 0}}' "$destination:$GITHUB_SHA")
+          export IMAGE
+          bash infra/deploy-cloud-run.sh
+          url=$(gcloud run services describe "$CLOUD_RUN_SERVICE" --region "$GCP_REGION" --project "$GCP_PROJECT_ID" --format='value(status.url)')
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Identidad temporal de invocación
+        uses: google-github-actions/auth@v3
+        id: invoker
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: ${{ vars.DEPLOY_SERVICE_ACCOUNT }}
+          token_format: id_token
+          id_token_audience: ${{ steps.deploy.outputs.url }}
+          id_token_include_email: true
+      - name: Verificar la revisión desplegada
+        env:
+          ROUTER_ID_TOKEN: ${{ steps.invoker.outputs.id_token }}
+          ROUTER_URL: ${{ steps.deploy.outputs.url }}
+        run: node infra/smoke.mjs "$ROUTER_URL" --require-live-config
+
+      - name: Ejecutar comparación de modelos de Vertex en el laboratorio
+        if: github.event_name == 'workflow_dispatch' && inputs.run_vertex_acceptance
+        env:
+          ROUTER_ID_TOKEN: ${{ steps.invoker.outputs.id_token }}
+          ROUTER_URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          mkdir -p reports
+          node scripts/acceptance-live.mjs --execute --url "$ROUTER_URL" --max-usd 0.30 > reports/vertex.json
+      - name: Conservar el resultado de la aceptación de Vertex
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.run_vertex_acceptance
+        uses: actions/upload-artifact@v4
+        with:
+          name: vertex-acceptance
+          path: reports/vertex.json
+          if-no-files-found: ignore
+          retention-days: 14

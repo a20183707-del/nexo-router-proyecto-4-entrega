@@ -1,0 +1,820 @@
+{
+  "scope": "Desarrollo con 126 consultas ya conocidas y empleadas para ajustar los coeficientes V4. No es validación ciega. La proyección monetaria usa tarifas históricas, entrada estimada y 128 tokens de salida comunes. El sobrecosto suma solo excesos positivos contra el nivel esperado.",
+  "tierOrder": [
+    "economy",
+    "standard",
+    "premium"
+  ],
+  "outputTokens": 128,
+  "development": [
+    {
+      "group": "V1",
+      "cases": 24,
+      "results": {
+        "semantic": {
+          "correct": 24,
+          "accuracyPct": 100,
+          "macroF1Pct": 100,
+          "confusion": [
+            [
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              8
+            ]
+          ],
+          "perClass": [
+            {
+              "tier": "economy",
+              "support": 8,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            },
+            {
+              "tier": "standard",
+              "support": 8,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            },
+            {
+              "tier": "premium",
+              "support": 8,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            }
+          ],
+          "errors": [],
+          "overrouted": 0,
+          "underrouted": 0,
+          "premiumToEconomy": 0,
+          "totalPenalty": 0,
+          "meanPenalty": 0,
+          "aboveReferenceUsd": 0,
+          "totalCostUsd": 0.0136038,
+          "usdPer1000": 0.566825
+        },
+        "balanced": {
+          "correct": 24,
+          "accuracyPct": 100,
+          "macroF1Pct": 100,
+          "confusion": [
+            [
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              8,
+              0
+            ],
+            [
+              0,
+              0,
+              8
+            ]
+          ],
+          "perClass": [
+            {
+              "tier": "economy",
+              "support": 8,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            },
+            {
+              "tier": "standard",
+              "support": 8,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            },
+            {
+              "tier": "premium",
+              "support": 8,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            }
+          ],
+          "errors": [],
+          "overrouted": 0,
+          "underrouted": 0,
+          "premiumToEconomy": 0,
+          "totalPenalty": 0,
+          "meanPenalty": 0,
+          "aboveReferenceUsd": 0,
+          "totalCostUsd": 0.0136038,
+          "usdPer1000": 0.566825
+        }
+      }
+    },
+    {
+      "group": "V2",
+      "cases": 48,
+      "results": {
+        "semantic": {
+          "correct": 35,
+          "accuracyPct": 72.91666666666667,
+          "macroF1Pct": 72.72897897897899,
+          "confusion": [
+            [
+              13,
+              1,
+              2
+            ],
+            [
+              3,
+              13,
+              0
+            ],
+            [
+              5,
+              2,
+              9
+            ]
+          ],
+          "perClass": [
+            {
+              "tier": "economy",
+              "support": 16,
+              "precisionPct": 61.904761904761905,
+              "recallPct": 81.25,
+              "f1Pct": 70.27027027027027
+            },
+            {
+              "tier": "standard",
+              "support": 16,
+              "precisionPct": 81.25,
+              "recallPct": 81.25,
+              "f1Pct": 81.25
+            },
+            {
+              "tier": "premium",
+              "support": 16,
+              "precisionPct": 81.81818181818181,
+              "recallPct": 56.25,
+              "f1Pct": 66.66666666666667
+            }
+          ],
+          "errors": [
+            {
+              "id": "H03",
+              "prompt": "¿En qué unidades se expresa habitualmente la potencia recibida de un módem LTE?",
+              "expectedTier": "economy",
+              "selectedTier": "premium"
+            },
+            {
+              "id": "H06",
+              "prompt": "En la frase «mañana voy a analizar la situación», ¿cuál es el verbo en infinitivo?",
+              "expectedTier": "economy",
+              "selectedTier": "premium"
+            },
+            {
+              "id": "H12",
+              "prompt": "En la lista rojo, azul, verde, indica el último elemento.",
+              "expectedTier": "economy",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "H18",
+              "prompt": "Pasa esta frase del singular al plural: la estudiante revisó su entrega.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H21",
+              "prompt": "Ordena estos datos en una tabla con dos columnas, sede y estado: Cusco activo, Puno en revisión, Piura activo.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H31",
+              "prompt": "Genera una descripción corta para el campo «código de circuito» del formulario.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H33",
+              "prompt": "Dos sedes tienen igual caudal contratado, pero una solo se degrada cuando llueve. Propón dos causas distinguibles y cómo descartar cada una sin interrumpir el servicio.",
+              "expectedTier": "premium",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "H36",
+              "prompt": "Una tienda observa mayor ingreso y menor margen después de lanzar un descuento. Plantea explicaciones alternativas y los datos que permitirían diferenciarlas.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H37",
+              "prompt": "Necesito enviar 12 GB en 20 minutos. Tenemos 100 Mbps con rendimiento útil del 70 %. ¿Alcanza? Muestra supuestos y margen.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H39",
+              "prompt": "En horas punta aumenta el retardo, pero la interfaz del router sigue por debajo de 50 %. Diseña una prueba que distinga colas, radio y ruta externa.",
+              "expectedTier": "premium",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "H42",
+              "prompt": "Hay presupuesto para una sola capacitación. Recomienda entre dos cursos con distintas tasas de aprobación y distinta dificultad; indica qué información falta.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H47",
+              "prompt": "El proveedor promete recuperar antes que con el enlace actual, sin explicar el trayecto del respaldo. ¿Qué evidencia pedirías para decidir si el cambio reduce la indisponibilidad?",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H48",
+              "prompt": "Alguien afirma que subir el precio causó la caída de pedidos porque ocurrió antes. Esboza una comparación que separe ese efecto de la estacionalidad.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            }
+          ],
+          "overrouted": 3,
+          "underrouted": 10,
+          "premiumToEconomy": 5,
+          "totalPenalty": 42,
+          "meanPenalty": 0.875,
+          "aboveReferenceUsd": 0.00277655,
+          "totalCostUsd": 0.0209055,
+          "usdPer1000": 0.43553125
+        },
+        "balanced": {
+          "correct": 48,
+          "accuracyPct": 100,
+          "macroF1Pct": 100,
+          "confusion": [
+            [
+              16,
+              0,
+              0
+            ],
+            [
+              0,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              16
+            ]
+          ],
+          "perClass": [
+            {
+              "tier": "economy",
+              "support": 16,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            },
+            {
+              "tier": "standard",
+              "support": 16,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            },
+            {
+              "tier": "premium",
+              "support": 16,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            }
+          ],
+          "errors": [],
+          "overrouted": 0,
+          "underrouted": 0,
+          "premiumToEconomy": 0,
+          "totalPenalty": 0,
+          "meanPenalty": 0,
+          "aboveReferenceUsd": 0,
+          "totalCostUsd": 0.027310699999999997,
+          "usdPer1000": 0.5689729166666666
+        }
+      }
+    },
+    {
+      "group": "V3",
+      "cases": 54,
+      "results": {
+        "semantic": {
+          "correct": 40,
+          "accuracyPct": 74.07407407407408,
+          "macroF1Pct": 74.71618357487922,
+          "confusion": [
+            [
+              16,
+              1,
+              1
+            ],
+            [
+              5,
+              13,
+              0
+            ],
+            [
+              7,
+              0,
+              11
+            ]
+          ],
+          "perClass": [
+            {
+              "tier": "economy",
+              "support": 18,
+              "precisionPct": 57.142857142857146,
+              "recallPct": 88.88888888888889,
+              "f1Pct": 69.56521739130434
+            },
+            {
+              "tier": "standard",
+              "support": 18,
+              "precisionPct": 92.85714285714286,
+              "recallPct": 72.22222222222223,
+              "f1Pct": 81.25
+            },
+            {
+              "tier": "premium",
+              "support": 18,
+              "precisionPct": 91.66666666666667,
+              "recallPct": 61.111111111111114,
+              "f1Pct": 73.33333333333333
+            }
+          ],
+          "errors": [
+            {
+              "id": "C12",
+              "prompt": "No redactes una invitación. La reunión va de 09:00 a 09:30. ¿Cuál es la hora de inicio?",
+              "expectedTier": "economy",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "C14",
+              "prompt": "Del catálogo «taza: 12 soles; plato: 18 soles», el precio del plato necesito.",
+              "expectedTier": "economy",
+              "selectedTier": "premium"
+            },
+            {
+              "id": "C19",
+              "prompt": "Para vecinos sin conocimientos de redes, sustituye «reaprovisionamiento del CPE» por una oración sencilla.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C21",
+              "prompt": "De «sede norte: sin voz; sede sur: voz normal» arma dos renglones con sede y síntoma. No investigues las causas.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C25",
+              "prompt": "Ordena alfabéticamente estas sedes y devuelve una viñeta por sede: Tacna, Ica, Callao, Puno.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C28",
+              "prompt": "Para la recepción de expedientes, una respuesta automática breve con saludo, acuse y horario de atención necesito.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C31",
+              "prompt": "Dame tres descripciones de una lámpara de mesa para catálogo, de hasta doce palabras cada una.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C37",
+              "prompt": "Después de mover una antena subió la potencia recibida pero bajó el caudal. ¿Qué mediciones permitirían distinguir interferencia, saturación y alineación?",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C38",
+              "prompt": "Una comunidad puede instalar repetidor solar o ampliar el tramo de fibra. Los accesos se cierran por lluvias. Pesando continuidad, mantenimiento y presupuesto, recomienda.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C39",
+              "prompt": "Tenemos 40 terminales y una salida de 80 Mbps. En hora punta solo la mitad transmite, a 5 Mbps cada una. Calcula el déficit y decide qué dato falta antes de comprar capacidad.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C40",
+              "prompt": "Dos aulas mejoraron sus notas tras un taller; una ya tenía tutorías extra. ¿Con qué comparación separarías los efectos y qué evidencia falta?",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C41",
+              "prompt": "Para atender a 90 estudiantes hay dos salas de 35 y 45 asientos. Plantea turnos factibles y explica qué cambia si nadie puede faltar a la sesión común.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C46",
+              "prompt": "Cuatro áreas deben visar un documento; dos pueden hacerlo a la vez y la última espera a todas. Sin asumir duraciones, explica cómo encontrar el cuello de botella y cómo comprobarlo.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C50",
+              "prompt": "Una tienda pequeña vende más en línea que en mostrador, aunque sus devoluciones también aumentan. Formula un criterio para abrir otro punto físico sin confundir ventas con rentabilidad.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            }
+          ],
+          "overrouted": 2,
+          "underrouted": 12,
+          "premiumToEconomy": 7,
+          "totalPenalty": 49,
+          "meanPenalty": 0.9074074074074074,
+          "aboveReferenceUsd": 0.0015249999999999999,
+          "totalCostUsd": 0.022052,
+          "usdPer1000": 0.4083703703703704
+        },
+        "balanced": {
+          "correct": 52,
+          "accuracyPct": 96.29629629629629,
+          "macroF1Pct": 96.28482972136224,
+          "confusion": [
+            [
+              16,
+              2,
+              0
+            ],
+            [
+              0,
+              18,
+              0
+            ],
+            [
+              0,
+              0,
+              18
+            ]
+          ],
+          "perClass": [
+            {
+              "tier": "economy",
+              "support": 18,
+              "precisionPct": 100,
+              "recallPct": 88.88888888888889,
+              "f1Pct": 94.11764705882354
+            },
+            {
+              "tier": "standard",
+              "support": 18,
+              "precisionPct": 90,
+              "recallPct": 100,
+              "f1Pct": 94.73684210526316
+            },
+            {
+              "tier": "premium",
+              "support": 18,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            }
+          ],
+          "errors": [
+            {
+              "id": "C06",
+              "prompt": "No prepares una rúbrica. ¿Cuántos criterios aparecen aquí: claridad, orden, sustento?",
+              "expectedTier": "economy",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "C17",
+              "prompt": "¿Para qué se utiliza una papelera de reciclaje en el escritorio de una computadora?",
+              "expectedTier": "economy",
+              "selectedTier": "standard"
+            }
+          ],
+          "overrouted": 2,
+          "underrouted": 0,
+          "premiumToEconomy": 0,
+          "totalPenalty": 2,
+          "meanPenalty": 0.037037037037037035,
+          "aboveReferenceUsd": 0.0005462,
+          "totalCostUsd": 0.03138194999999999,
+          "usdPer1000": 0.581147222222222
+        }
+      }
+    },
+    {
+      "group": "Combinado",
+      "cases": 126,
+      "results": {
+        "semantic": {
+          "correct": 99,
+          "accuracyPct": 78.57142857142857,
+          "macroF1Pct": 78.81993450486601,
+          "confusion": [
+            [
+              37,
+              2,
+              3
+            ],
+            [
+              8,
+              34,
+              0
+            ],
+            [
+              12,
+              2,
+              28
+            ]
+          ],
+          "perClass": [
+            {
+              "tier": "economy",
+              "support": 42,
+              "precisionPct": 64.91228070175438,
+              "recallPct": 88.0952380952381,
+              "f1Pct": 74.74747474747475
+            },
+            {
+              "tier": "standard",
+              "support": 42,
+              "precisionPct": 89.47368421052632,
+              "recallPct": 80.95238095238095,
+              "f1Pct": 85
+            },
+            {
+              "tier": "premium",
+              "support": 42,
+              "precisionPct": 90.3225806451613,
+              "recallPct": 66.66666666666667,
+              "f1Pct": 76.71232876712328
+            }
+          ],
+          "errors": [
+            {
+              "id": "H03",
+              "prompt": "¿En qué unidades se expresa habitualmente la potencia recibida de un módem LTE?",
+              "expectedTier": "economy",
+              "selectedTier": "premium"
+            },
+            {
+              "id": "H06",
+              "prompt": "En la frase «mañana voy a analizar la situación», ¿cuál es el verbo en infinitivo?",
+              "expectedTier": "economy",
+              "selectedTier": "premium"
+            },
+            {
+              "id": "H12",
+              "prompt": "En la lista rojo, azul, verde, indica el último elemento.",
+              "expectedTier": "economy",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "H18",
+              "prompt": "Pasa esta frase del singular al plural: la estudiante revisó su entrega.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H21",
+              "prompt": "Ordena estos datos en una tabla con dos columnas, sede y estado: Cusco activo, Puno en revisión, Piura activo.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H31",
+              "prompt": "Genera una descripción corta para el campo «código de circuito» del formulario.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H33",
+              "prompt": "Dos sedes tienen igual caudal contratado, pero una solo se degrada cuando llueve. Propón dos causas distinguibles y cómo descartar cada una sin interrumpir el servicio.",
+              "expectedTier": "premium",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "H36",
+              "prompt": "Una tienda observa mayor ingreso y menor margen después de lanzar un descuento. Plantea explicaciones alternativas y los datos que permitirían diferenciarlas.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H37",
+              "prompt": "Necesito enviar 12 GB en 20 minutos. Tenemos 100 Mbps con rendimiento útil del 70 %. ¿Alcanza? Muestra supuestos y margen.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H39",
+              "prompt": "En horas punta aumenta el retardo, pero la interfaz del router sigue por debajo de 50 %. Diseña una prueba que distinga colas, radio y ruta externa.",
+              "expectedTier": "premium",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "H42",
+              "prompt": "Hay presupuesto para una sola capacitación. Recomienda entre dos cursos con distintas tasas de aprobación y distinta dificultad; indica qué información falta.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H47",
+              "prompt": "El proveedor promete recuperar antes que con el enlace actual, sin explicar el trayecto del respaldo. ¿Qué evidencia pedirías para decidir si el cambio reduce la indisponibilidad?",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "H48",
+              "prompt": "Alguien afirma que subir el precio causó la caída de pedidos porque ocurrió antes. Esboza una comparación que separe ese efecto de la estacionalidad.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C12",
+              "prompt": "No redactes una invitación. La reunión va de 09:00 a 09:30. ¿Cuál es la hora de inicio?",
+              "expectedTier": "economy",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "C14",
+              "prompt": "Del catálogo «taza: 12 soles; plato: 18 soles», el precio del plato necesito.",
+              "expectedTier": "economy",
+              "selectedTier": "premium"
+            },
+            {
+              "id": "C19",
+              "prompt": "Para vecinos sin conocimientos de redes, sustituye «reaprovisionamiento del CPE» por una oración sencilla.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C21",
+              "prompt": "De «sede norte: sin voz; sede sur: voz normal» arma dos renglones con sede y síntoma. No investigues las causas.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C25",
+              "prompt": "Ordena alfabéticamente estas sedes y devuelve una viñeta por sede: Tacna, Ica, Callao, Puno.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C28",
+              "prompt": "Para la recepción de expedientes, una respuesta automática breve con saludo, acuse y horario de atención necesito.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C31",
+              "prompt": "Dame tres descripciones de una lámpara de mesa para catálogo, de hasta doce palabras cada una.",
+              "expectedTier": "standard",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C37",
+              "prompt": "Después de mover una antena subió la potencia recibida pero bajó el caudal. ¿Qué mediciones permitirían distinguir interferencia, saturación y alineación?",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C38",
+              "prompt": "Una comunidad puede instalar repetidor solar o ampliar el tramo de fibra. Los accesos se cierran por lluvias. Pesando continuidad, mantenimiento y presupuesto, recomienda.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C39",
+              "prompt": "Tenemos 40 terminales y una salida de 80 Mbps. En hora punta solo la mitad transmite, a 5 Mbps cada una. Calcula el déficit y decide qué dato falta antes de comprar capacidad.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C40",
+              "prompt": "Dos aulas mejoraron sus notas tras un taller; una ya tenía tutorías extra. ¿Con qué comparación separarías los efectos y qué evidencia falta?",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C41",
+              "prompt": "Para atender a 90 estudiantes hay dos salas de 35 y 45 asientos. Plantea turnos factibles y explica qué cambia si nadie puede faltar a la sesión común.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C46",
+              "prompt": "Cuatro áreas deben visar un documento; dos pueden hacerlo a la vez y la última espera a todas. Sin asumir duraciones, explica cómo encontrar el cuello de botella y cómo comprobarlo.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            },
+            {
+              "id": "C50",
+              "prompt": "Una tienda pequeña vende más en línea que en mostrador, aunque sus devoluciones también aumentan. Formula un criterio para abrir otro punto físico sin confundir ventas con rentabilidad.",
+              "expectedTier": "premium",
+              "selectedTier": "economy"
+            }
+          ],
+          "overrouted": 5,
+          "underrouted": 22,
+          "premiumToEconomy": 12,
+          "totalPenalty": 91,
+          "meanPenalty": 0.7222222222222222,
+          "aboveReferenceUsd": 0.0043015499999999995,
+          "totalCostUsd": 0.05656130000000004,
+          "usdPer1000": 0.44889920634920666
+        },
+        "balanced": {
+          "correct": 124,
+          "accuracyPct": 98.41269841269842,
+          "macroF1Pct": 98.4117980714691,
+          "confusion": [
+            [
+              40,
+              2,
+              0
+            ],
+            [
+              0,
+              42,
+              0
+            ],
+            [
+              0,
+              0,
+              42
+            ]
+          ],
+          "perClass": [
+            {
+              "tier": "economy",
+              "support": 42,
+              "precisionPct": 100,
+              "recallPct": 95.23809523809524,
+              "f1Pct": 97.5609756097561
+            },
+            {
+              "tier": "standard",
+              "support": 42,
+              "precisionPct": 95.45454545454545,
+              "recallPct": 100,
+              "f1Pct": 97.67441860465117
+            },
+            {
+              "tier": "premium",
+              "support": 42,
+              "precisionPct": 100,
+              "recallPct": 100,
+              "f1Pct": 100
+            }
+          ],
+          "errors": [
+            {
+              "id": "C06",
+              "prompt": "No prepares una rúbrica. ¿Cuántos criterios aparecen aquí: claridad, orden, sustento?",
+              "expectedTier": "economy",
+              "selectedTier": "standard"
+            },
+            {
+              "id": "C17",
+              "prompt": "¿Para qué se utiliza una papelera de reciclaje en el escritorio de una computadora?",
+              "expectedTier": "economy",
+              "selectedTier": "standard"
+            }
+          ],
+          "overrouted": 2,
+          "underrouted": 0,
+          "premiumToEconomy": 0,
+          "totalPenalty": 2,
+          "meanPenalty": 0.015873015873015872,
+          "aboveReferenceUsd": 0.0005462,
+          "totalCostUsd": 0.07229645000000004,
+          "usdPer1000": 0.5737813492063495
+        }
+      }
+    }
+  ]
+}

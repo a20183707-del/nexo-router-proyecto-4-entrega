@@ -1,0 +1,511 @@
+{
+  "experiment": "Inferencia real de Nexo Router con Ollama en CPU",
+  "observedAtUtc": "2026-11-25T01:48:37.391586+00:00",
+  "environment": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "ollamaVersion": "0.40.18",
+    "runtime": "Node con API HTTP de Nexo en loopback",
+    "release": "https://github.com/ollama/ollama/releases/download/v0.40.18/ollama-linux-amd64.tar.zst",
+    "binaryArchiveSha256": "sha256:b82649006cb5b54ed1237fa2d1a26a7f939a4fd03150033759acbff7ff315adf",
+    "maxLoadedModels": 1,
+    "parallelRequests": 1,
+    "contextWindow": 2048,
+    "cloudDisabled": true
+  },
+  "method": "Tres solicitudes HTTP secuenciales por la API del sitio, con estrategia adaptativa y clasificador por reglas. Preset de validación distinto del catálogo inicial de Ollama. Manifiestos y capas descargados del registro oficial y verificados por SHA-256.",
+  "statusBefore": {
+    "enabled": true,
+    "reachable": true,
+    "available": true,
+    "reason": "ready",
+    "models": [
+      {
+        "tier": "economy",
+        "id": "smollm2:135m",
+        "name": "smollm2:135m",
+        "installed": true
+      },
+      {
+        "tier": "standard",
+        "id": "qwen2.5:0.5b",
+        "name": "qwen2.5:0.5b",
+        "installed": true
+      },
+      {
+        "tier": "premium",
+        "id": "qwen2.5:1.5b",
+        "name": "qwen2.5:1.5b",
+        "installed": true
+      }
+    ]
+  },
+  "models": [
+    {
+      "name": "smollm2:135m",
+      "digest": "sha256:9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+      "installedBytes": 270898672,
+      "details": {
+        "parent_model": "/Users/administrator/.ollama/models/blobs/sha256-f535f83ec568d040f88ddc04a199fa6da90923bbb41d4dcaed02caa924d6ef57",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "134.52M",
+        "quantization_level": "F16",
+        "context_length": 8192,
+        "embedding_length": 576,
+        "runner": "ggml"
+      }
+    },
+    {
+      "name": "qwen2.5:0.5b",
+      "digest": "sha256:a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "installedBytes": 397821319,
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "494.03M",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 896,
+        "runner": "ggml"
+      }
+    },
+    {
+      "name": "qwen2.5:1.5b",
+      "digest": "sha256:65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "installedBytes": 986061892,
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "1.5B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 1536,
+        "runner": "ggml"
+      }
+    }
+  ],
+  "results": [
+    {
+      "request": {
+        "prompt": "¿Cuál es la capital del Perú? Responde solamente con el nombre de la ciudad.",
+        "mode": "ollama",
+        "strategy": "adaptive",
+        "classifier": "rules"
+      },
+      "response": {
+        "tier": "economy",
+        "model": "smollm2:135m",
+        "queryType": "simple",
+        "score": 12,
+        "reasons": [
+          "La consulta admite una respuesta breve o factual.",
+          "Puntaje 12/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "rules",
+        "mode": "ollama",
+        "provider": "ollama",
+        "modelId": "smollm2:135m",
+        "answer": "Perú es un país que no tiene un nuevo presidente. Esto es el nombre que está presentado por la ciudad, pero ahora no tiene un presidente que trabaja con el país. El capital del Perú es Cádiz.",
+        "inputTokens": 56,
+        "outputTokens": 66,
+        "tokenSource": "provider",
+        "costUsd": null,
+        "baselineUsd": null,
+        "savingsUsd": null,
+        "savingsPct": null,
+        "providerLatencyMs": 1647.509518,
+        "loadDurationMs": 1028.957542,
+        "evalDurationMs": 558.297,
+        "partial": false,
+        "requestId": "b33b93ab-1da5-4703-a6b2-1c1c75b53c96",
+        "latencyMs": 1683.03,
+        "manifestDigest": "sha256:9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+        "clientElapsedMs": 1686.78
+      }
+    },
+    {
+      "request": {
+        "prompt": "Redacta un aviso breve de mantenimiento de la red para mañana de 14:00 a 15:00 en una sola oración.",
+        "mode": "ollama",
+        "strategy": "adaptive",
+        "classifier": "rules"
+      },
+      "response": {
+        "tier": "standard",
+        "model": "qwen2.5:0.5b",
+        "queryType": "generation",
+        "score": 46,
+        "reasons": [
+          "Solicita redactar, transformar o producir contenido.",
+          "Puntaje 46/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "rules",
+        "mode": "ollama",
+        "provider": "ollama",
+        "modelId": "qwen2.5:0.5b",
+        "answer": "¡Nos vemos mañana a las 14:00 en el salón de相见, donde nos hará eco el mantenimiento de la red. ¡Para su conveniencia, nos agrada su atención a nuestra disposición!",
+        "inputTokens": 64,
+        "outputTokens": 50,
+        "tokenSource": "provider",
+        "costUsd": null,
+        "baselineUsd": null,
+        "savingsUsd": null,
+        "savingsPct": null,
+        "providerLatencyMs": 2179.069796,
+        "loadDurationMs": 1068.597158,
+        "evalDurationMs": 855.693,
+        "partial": false,
+        "requestId": "98a3578a-615e-48e4-be1b-af296d109189",
+        "latencyMs": 2252.55,
+        "manifestDigest": "sha256:a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+        "clientElapsedMs": 2260.18
+      }
+    },
+    {
+      "request": {
+        "prompt": "Compara fibra óptica y radioenlace para un centro rural, y justifica en dos frases cuándo elegirías cada opción.",
+        "mode": "ollama",
+        "strategy": "adaptive",
+        "classifier": "rules"
+      },
+      "response": {
+        "tier": "premium",
+        "model": "qwen2.5:1.5b",
+        "queryType": "reasoning",
+        "score": 76,
+        "reasons": [
+          "Solicita análisis, diagnóstico o una decisión justificada.",
+          "Puntaje 76/100. Intermedio desde 35 y premium desde 70."
+        ],
+        "strategy": "adaptive",
+        "classifier": "rules",
+        "mode": "ollama",
+        "provider": "ollama",
+        "modelId": "qwen2.5:1.5b",
+        "answer": "Acompaño la comparación entre fibra óptica y red inalámbrica (enlace) para un centro rural:\n\n1. Fibra óptica:\n   - Fibra óptica es un sistema de comunicación que utiliza fibra óptica como conductor de la señal de datos.\n   - Es ampliamente utilizado en centros urbanos y rurales debido a su alta velocidad y capacidad de transmisión.\n   - En centros rurales con acceso limitado a la tecnología, puede ser la opción más adecuada para mantener una alta velocidad de transmisión y reducir latencias, lo que es crucial para aplicaciones de video y streaming en tiempo real.\n\n2. Red inalámbrica (enlace):\n   - La red inalámbrica, también conocida como red Wi-Fi, se utiliza para conectar dispositivos a Internet a través de emisores Wi-Fi (accesorios).\n   - Es una opción más económica y accesible para centros rurales con un alto consumo de energía.\n   - Sin embargo, la velocidad y la capacidad de transmisión son limitadas en comparación con la fibra óptica, lo que puede resultar en lags y latencias más grandes.\n   - Además, la seguridad y la integridad de la información son un desafío más difícil a la hora de gestionar y mantener.\n\nJustificación:\nPara un centro rural, la elección entre fibra óptica y red inalámbrica depende principalmente de la necesidad de la población de la zona y la capacidad de la red en el área.\n- Si se necesita una alta velocidad de transmisión y una conexión lo más veloz posible, la fibra óptica es la opción ideal.\n- En caso de un alto consumo de energía, la red inalámbrica puede ser la elección más adecuada, ya que es más económica y puede ser un mejor uso de los recursos de energía en la zona rural.\n- A pesar de los desafíos de velocidad, la red inalámbrica sigue siendo una solución útil para muchas áreas rurales, especialmente para tiendas y pequeñas empresas, ya que no requieren una conexión de alta velocidad de transmisión.",
+        "inputTokens": 61,
+        "outputTokens": 469,
+        "tokenSource": "provider",
+        "costUsd": null,
+        "baselineUsd": null,
+        "savingsUsd": null,
+        "savingsPct": null,
+        "providerLatencyMs": 14838.905339,
+        "loadDurationMs": 1811.59175,
+        "evalDurationMs": 12485.678,
+        "partial": false,
+        "requestId": "2e8c5b1c-1b2c-4eb6-8abc-b73e0b8bd15f",
+        "latencyMs": 14919.99,
+        "manifestDigest": "sha256:65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+        "clientElapsedMs": 14924.68
+      }
+    }
+  ],
+  "pairedPremiumComparison": {
+    "observedAtUtc": "2026-11-25T01:50:18.679670+00:00",
+    "caseCount": 3,
+    "calls": 6,
+    "tiers": [
+      "smollm2:135m",
+      "qwen2.5:0.5b",
+      "qwen2.5:1.5b"
+    ],
+    "provider": "ollama",
+    "sampling": "N=3 consultas intencionales; una generación por consulta y estrategia. Sin semilla fija ni réplicas.",
+    "sequence": "Bloque adaptativo completo en orden 1-2-3; proceso Ollama reiniciado; bloque premium completo en el mismo orden. Ejecución secuencial sobre los mismos pesos locales verificados.",
+    "cache": "El bloque adaptativo cambió de modelo en cada consulta con un máximo de uno cargado. En el segundo bloque se consultó /api/ps antes de cada solicitud. Las solicitudes 2 y 3 pueden beneficiarse del modelo ya residente. No se limpió la caché de archivos del sistema operativo.",
+    "interpretation": "Los tiempos incluyen selección, validación, carga y generación. Las longitudes de respuesta, el muestreo y la residencia del modelo influyen en las medidas; no se pueden generalizar con tres casos ni atribuir diferencias exclusivamente al enrutamiento.",
+    "cost": "No se midieron electricidad, amortización ni uso de infraestructura. El costo monetario real y el ahorro monetario quedan sin estimar.",
+    "totals": {
+      "adaptive": {
+        "requests": 3,
+        "inputTokens": 181,
+        "outputTokens": 585,
+        "totalTokens": 766,
+        "sumClientElapsedMs": 18871.64,
+        "meanClientElapsedMs": 6290.55,
+        "sumProviderLatencyMs": 18665.485,
+        "measuredCostUsd": null
+      },
+      "premium": {
+        "requests": 3,
+        "inputTokens": 175,
+        "outputTokens": 555,
+        "totalTokens": 730,
+        "sumClientElapsedMs": 18483.81,
+        "meanClientElapsedMs": 6161.27,
+        "sumProviderLatencyMs": 18379.835,
+        "measuredCostUsd": null
+      }
+    },
+    "pairs": [
+      {
+        "caseNumber": 1,
+        "prompt": "¿Cuál es la capital del Perú? Responde solamente con el nombre de la ciudad.",
+        "adaptive": {
+          "request": {
+            "prompt": "¿Cuál es la capital del Perú? Responde solamente con el nombre de la ciudad.",
+            "mode": "ollama",
+            "strategy": "adaptive",
+            "classifier": "rules"
+          },
+          "response": {
+            "tier": "economy",
+            "model": "smollm2:135m",
+            "queryType": "simple",
+            "score": 12,
+            "reasons": [
+              "La consulta admite una respuesta breve o factual.",
+              "Puntaje 12/100. Intermedio desde 35 y premium desde 70."
+            ],
+            "strategy": "adaptive",
+            "classifier": "rules",
+            "mode": "ollama",
+            "provider": "ollama",
+            "modelId": "smollm2:135m",
+            "answer": "Perú es un país que no tiene un nuevo presidente. Esto es el nombre que está presentado por la ciudad, pero ahora no tiene un presidente que trabaja con el país. El capital del Perú es Cádiz.",
+            "inputTokens": 56,
+            "outputTokens": 66,
+            "tokenSource": "provider",
+            "costUsd": null,
+            "baselineUsd": null,
+            "savingsUsd": null,
+            "savingsPct": null,
+            "providerLatencyMs": 1647.509518,
+            "loadDurationMs": 1028.957542,
+            "evalDurationMs": 558.297,
+            "partial": false,
+            "requestId": "b33b93ab-1da5-4703-a6b2-1c1c75b53c96",
+            "latencyMs": 1683.03,
+            "manifestDigest": "sha256:9077fe9d2ae1a4a41a868836b56b8163731a8fe16621397028c2c76f838c6907",
+            "clientElapsedMs": 1686.78
+          }
+        },
+        "premium": {
+          "request": {
+            "prompt": "¿Cuál es la capital del Perú? Responde solamente con el nombre de la ciudad.",
+            "mode": "ollama",
+            "strategy": "premium",
+            "classifier": "rules"
+          },
+          "response": {
+            "tier": "premium",
+            "model": "qwen2.5:1.5b",
+            "queryType": "simple",
+            "score": 12,
+            "reasons": [
+              "La consulta admite una respuesta breve o factual.",
+              "La estrategia fija dirige la consulta al nivel premium."
+            ],
+            "strategy": "premium",
+            "classifier": "rules",
+            "mode": "ollama",
+            "provider": "ollama",
+            "modelId": "qwen2.5:1.5b",
+            "answer": "Lima",
+            "inputTokens": 50,
+            "outputTokens": 3,
+            "tokenSource": "provider",
+            "costUsd": null,
+            "baselineUsd": null,
+            "savingsUsd": null,
+            "savingsPct": null,
+            "providerLatencyMs": 3691.793483,
+            "loadDurationMs": 3300.54415,
+            "evalDurationMs": 40.733,
+            "partial": false,
+            "requestId": "23e8fe31-1055-4bf1-8a0b-721558f220e9",
+            "latencyMs": 3752.29,
+            "clientElapsedMs": 3755.14,
+            "manifestDigest": "sha256:65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+          }
+        },
+        "premiumModelsLoadedBeforeRequest": []
+      },
+      {
+        "caseNumber": 2,
+        "prompt": "Redacta un aviso breve de mantenimiento de la red para mañana de 14:00 a 15:00 en una sola oración.",
+        "adaptive": {
+          "request": {
+            "prompt": "Redacta un aviso breve de mantenimiento de la red para mañana de 14:00 a 15:00 en una sola oración.",
+            "mode": "ollama",
+            "strategy": "adaptive",
+            "classifier": "rules"
+          },
+          "response": {
+            "tier": "standard",
+            "model": "qwen2.5:0.5b",
+            "queryType": "generation",
+            "score": 46,
+            "reasons": [
+              "Solicita redactar, transformar o producir contenido.",
+              "Puntaje 46/100. Intermedio desde 35 y premium desde 70."
+            ],
+            "strategy": "adaptive",
+            "classifier": "rules",
+            "mode": "ollama",
+            "provider": "ollama",
+            "modelId": "qwen2.5:0.5b",
+            "answer": "¡Nos vemos mañana a las 14:00 en el salón de相见, donde nos hará eco el mantenimiento de la red. ¡Para su conveniencia, nos agrada su atención a nuestra disposición!",
+            "inputTokens": 64,
+            "outputTokens": 50,
+            "tokenSource": "provider",
+            "costUsd": null,
+            "baselineUsd": null,
+            "savingsUsd": null,
+            "savingsPct": null,
+            "providerLatencyMs": 2179.069796,
+            "loadDurationMs": 1068.597158,
+            "evalDurationMs": 855.693,
+            "partial": false,
+            "requestId": "98a3578a-615e-48e4-be1b-af296d109189",
+            "latencyMs": 2252.55,
+            "manifestDigest": "sha256:a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+            "clientElapsedMs": 2260.18
+          }
+        },
+        "premium": {
+          "request": {
+            "prompt": "Redacta un aviso breve de mantenimiento de la red para mañana de 14:00 a 15:00 en una sola oración.",
+            "mode": "ollama",
+            "strategy": "premium",
+            "classifier": "rules"
+          },
+          "response": {
+            "tier": "premium",
+            "model": "qwen2.5:1.5b",
+            "queryType": "generation",
+            "score": 46,
+            "reasons": [
+              "Solicita redactar, transformar o producir contenido.",
+              "La estrategia fija dirige la consulta al nivel premium."
+            ],
+            "strategy": "premium",
+            "classifier": "rules",
+            "mode": "ollama",
+            "provider": "ollama",
+            "modelId": "qwen2.5:1.5b",
+            "answer": "¡Por favor, ten en cuenta que se llevará a cabo un mantenimiento de la red de 14:00 a 15:00. Durante este tiempo, podrías experimentar un período de lentitud o interrupciones temporales. ¡Adelante, si tienes alguna pregunta, contacta a tu administrador de redes!",
+            "inputTokens": 64,
+            "outputTokens": 76,
+            "tokenSource": "provider",
+            "costUsd": null,
+            "baselineUsd": null,
+            "savingsUsd": null,
+            "savingsPct": null,
+            "providerLatencyMs": 1953.338075,
+            "loadDurationMs": 5.935981,
+            "evalDurationMs": 1669.434,
+            "partial": false,
+            "requestId": "c173f90c-0ebf-42ce-a1d9-6d286bf1b8f3",
+            "latencyMs": 1973.85,
+            "clientElapsedMs": 1980.91,
+            "manifestDigest": "sha256:65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+          }
+        },
+        "premiumModelsLoadedBeforeRequest": [
+          "qwen2.5:1.5b"
+        ]
+      },
+      {
+        "caseNumber": 3,
+        "prompt": "Compara fibra óptica y radioenlace para un centro rural, y justifica en dos frases cuándo elegirías cada opción.",
+        "adaptive": {
+          "request": {
+            "prompt": "Compara fibra óptica y radioenlace para un centro rural, y justifica en dos frases cuándo elegirías cada opción.",
+            "mode": "ollama",
+            "strategy": "adaptive",
+            "classifier": "rules"
+          },
+          "response": {
+            "tier": "premium",
+            "model": "qwen2.5:1.5b",
+            "queryType": "reasoning",
+            "score": 76,
+            "reasons": [
+              "Solicita análisis, diagnóstico o una decisión justificada.",
+              "Puntaje 76/100. Intermedio desde 35 y premium desde 70."
+            ],
+            "strategy": "adaptive",
+            "classifier": "rules",
+            "mode": "ollama",
+            "provider": "ollama",
+            "modelId": "qwen2.5:1.5b",
+            "answer": "Acompaño la comparación entre fibra óptica y red inalámbrica (enlace) para un centro rural:\n\n1. Fibra óptica:\n   - Fibra óptica es un sistema de comunicación que utiliza fibra óptica como conductor de la señal de datos.\n   - Es ampliamente utilizado en centros urbanos y rurales debido a su alta velocidad y capacidad de transmisión.\n   - En centros rurales con acceso limitado a la tecnología, puede ser la opción más adecuada para mantener una alta velocidad de transmisión y reducir latencias, lo que es crucial para aplicaciones de video y streaming en tiempo real.\n\n2. Red inalámbrica (enlace):\n   - La red inalámbrica, también conocida como red Wi-Fi, se utiliza para conectar dispositivos a Internet a través de emisores Wi-Fi (accesorios).\n   - Es una opción más económica y accesible para centros rurales con un alto consumo de energía.\n   - Sin embargo, la velocidad y la capacidad de transmisión son limitadas en comparación con la fibra óptica, lo que puede resultar en lags y latencias más grandes.\n   - Además, la seguridad y la integridad de la información son un desafío más difícil a la hora de gestionar y mantener.\n\nJustificación:\nPara un centro rural, la elección entre fibra óptica y red inalámbrica depende principalmente de la necesidad de la población de la zona y la capacidad de la red en el área.\n- Si se necesita una alta velocidad de transmisión y una conexión lo más veloz posible, la fibra óptica es la opción ideal.\n- En caso de un alto consumo de energía, la red inalámbrica puede ser la elección más adecuada, ya que es más económica y puede ser un mejor uso de los recursos de energía en la zona rural.\n- A pesar de los desafíos de velocidad, la red inalámbrica sigue siendo una solución útil para muchas áreas rurales, especialmente para tiendas y pequeñas empresas, ya que no requieren una conexión de alta velocidad de transmisión.",
+            "inputTokens": 61,
+            "outputTokens": 469,
+            "tokenSource": "provider",
+            "costUsd": null,
+            "baselineUsd": null,
+            "savingsUsd": null,
+            "savingsPct": null,
+            "providerLatencyMs": 14838.905339,
+            "loadDurationMs": 1811.59175,
+            "evalDurationMs": 12485.678,
+            "partial": false,
+            "requestId": "2e8c5b1c-1b2c-4eb6-8abc-b73e0b8bd15f",
+            "latencyMs": 14919.99,
+            "manifestDigest": "sha256:65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "clientElapsedMs": 14924.68
+          }
+        },
+        "premium": {
+          "request": {
+            "prompt": "Compara fibra óptica y radioenlace para un centro rural, y justifica en dos frases cuándo elegirías cada opción.",
+            "mode": "ollama",
+            "strategy": "premium",
+            "classifier": "rules"
+          },
+          "response": {
+            "tier": "premium",
+            "model": "qwen2.5:1.5b",
+            "queryType": "reasoning",
+            "score": 76,
+            "reasons": [
+              "Solicita análisis, diagnóstico o una decisión justificada.",
+              "La estrategia fija dirige la consulta al nivel premium."
+            ],
+            "strategy": "premium",
+            "classifier": "rules",
+            "mode": "ollama",
+            "provider": "ollama",
+            "modelId": "qwen2.5:1.5b",
+            "answer": "Comparar fibra óptica y radioéлектrico (Radio-link) para un centro rural puede ser un desafío importante, dependiendo de varios factores como la distancia, la velocidad de la información, el coste y las condiciones geográficas. Sin embargo, aquí hay una comparación sencilla y justificación:\n\n1. Fibra óptica: Esta opción suele ser la más adecuada para un centro rural en términos de velocidad de transmisión y calidad de la conexión. La fibra óptica tiene una capacidad para transmitir grandes cantidades de datos en una sola ronda, lo que significa que el tráfico puede ser mucho más rápido que un radioéлектrico, independientemente de la distancia. Además, gracias a la tecnología de la fibra óptica, las conexiones son más estables y confiables, lo que es especialmente beneficioso en lugares alejados o con cambios de tiempo.\n\n2. Radioéлектrico: En comparación, la radioéлектrico es la opción más común y más costosa en muchas situaciones. Sin embargo, en algunos casos, especialmente en centros rurales con baja densidad de población, es la solución más económica. También tiene la ventaja de ser más flexible, ya que la gente puede simplemente moverse para poder conectarse a internet. Sin embargo, en términos de velocidad de transmisión, el radioéлектrico está lejos de competir con la fibra óptica.\n\nJustificación:\n\n1. Fibra óptica: Para un centro rural, la fibra óptica es la opción más adecuada porque su capacidad de transmisión y velocidad de datos son muy importantes. Además, la fibra óptica es más estable y confiable, lo que es crucial en lugares donde la conectividad a internet puede ser una prioridad.\n\n2. Radioéлектrico: Sin embargo, si estamos hablando de un área rural con una densidad de población más alta o una ubicación más crítica para el acceso a internet, el radioéлектrico puede ser una opción más beneficiosa. También es una buena opción para aquellos en lugares más rurales donde la infraestructura de fibra óptica no puede ser instalada de inmediato.",
+            "inputTokens": 61,
+            "outputTokens": 476,
+            "tokenSource": "provider",
+            "costUsd": null,
+            "baselineUsd": null,
+            "savingsUsd": null,
+            "savingsPct": null,
+            "providerLatencyMs": 12734.703737,
+            "loadDurationMs": 2.278367,
+            "evalDurationMs": 12455.713,
+            "partial": false,
+            "requestId": "11de18d7-6dcc-454f-b7f1-810e77be18eb",
+            "latencyMs": 12745.25,
+            "clientElapsedMs": 12747.76,
+            "manifestDigest": "sha256:65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+          }
+        },
+        "premiumModelsLoadedBeforeRequest": [
+          "qwen2.5:1.5b"
+        ]
+      }
+    ]
+  }
+}

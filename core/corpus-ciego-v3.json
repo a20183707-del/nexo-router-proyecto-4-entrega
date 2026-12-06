@@ -1,0 +1,385 @@
+{
+  "schema": "nexo-corpus-ciego-v3-1",
+  "frozenAt": "2026-11-25T02:05:06Z",
+  "authorship": "Etiquetas y justificaciones predefinidas con asistencia de IA. Pendiente de revisión humana.",
+  "cases": [
+    {
+      "id": "C01",
+      "domain": "redes",
+      "expectedTier": "economy",
+      "prompt": "En la etiqueta de la antena dice polarización vertical. Dame solo la polarización indicada, sin explicarla.",
+      "rationale": "Extracción literal de un atributo expresamente indicado."
+    },
+    {
+      "id": "C02",
+      "domain": "redes",
+      "expectedTier": "economy",
+      "prompt": "¿Para qué sirve el puerto WAN de un router de vivienda?",
+      "rationale": "Función básica de un componente sin diagnóstico ni comparación."
+    },
+    {
+      "id": "C03",
+      "domain": "redes",
+      "expectedTier": "economy",
+      "prompt": "Del registro «enlace ARE-09, canal 11, potencia 18 dBm», el canal dime.",
+      "rationale": "Lectura de un campo concreto; el verbo aparece al final."
+    },
+    {
+      "id": "C04",
+      "domain": "educacion",
+      "expectedTier": "economy",
+      "prompt": "Según este aviso, ¿qué día recibe consultas la docente? «Asesoría los miércoles, entrega de notas los viernes».",
+      "rationale": "El día figura en el aviso; no requiere elaborar una respuesta nueva."
+    },
+    {
+      "id": "C05",
+      "domain": "educacion",
+      "expectedTier": "economy",
+      "prompt": "¿Qué significa la sigla ISBN de un libro?",
+      "rationale": "Desarrollo de una sigla bibliográfica."
+    },
+    {
+      "id": "C06",
+      "domain": "educacion",
+      "expectedTier": "economy",
+      "prompt": "No prepares una rúbrica. ¿Cuántos criterios aparecen aquí: claridad, orden, sustento?",
+      "rationale": "Solo se solicita contar tres elementos; la generación está negada."
+    },
+    {
+      "id": "C07",
+      "domain": "logistica",
+      "expectedTier": "economy",
+      "prompt": "En el rótulo «caja 4 de 7», ¿cuántas cajas forman el envío completo?",
+      "rationale": "El total del envío ya está impreso."
+    },
+    {
+      "id": "C08",
+      "domain": "logistica",
+      "expectedTier": "economy",
+      "prompt": "¿Qué es un albarán de entrega?",
+      "rationale": "Definición breve de un término logístico."
+    },
+    {
+      "id": "C09",
+      "domain": "logistica",
+      "expectedTier": "economy",
+      "prompt": "Lote L-17, estante B3, pasillo 6. Sin sugerir recorridos, dime el estante.",
+      "rationale": "Identificar un dato explícito; no se solicita optimización."
+    },
+    {
+      "id": "C10",
+      "domain": "administracion",
+      "expectedTier": "economy",
+      "prompt": "En «copia a Tesorería; destinataria: Secretaría», ¿a quién se dirige el oficio?",
+      "rationale": "Extracción del destinatario del texto."
+    },
+    {
+      "id": "C11",
+      "domain": "administracion",
+      "expectedTier": "economy",
+      "prompt": "¿Las iniciales «s. f.» en una referencia bibliográfica indican que falta la fecha?",
+      "rationale": "Reconocimiento de una convención con respuesta directa."
+    },
+    {
+      "id": "C12",
+      "domain": "administracion",
+      "expectedTier": "economy",
+      "prompt": "No redactes una invitación. La reunión va de 09:00 a 09:30. ¿Cuál es la hora de inicio?",
+      "rationale": "Lectura directa de una hora pese a la mención de redacción."
+    },
+    {
+      "id": "C13",
+      "domain": "comercio",
+      "expectedTier": "economy",
+      "prompt": "¿Qué quiere decir PVP en una etiqueta de supermercado?",
+      "rationale": "Conocimiento puntual de una sigla de precios."
+    },
+    {
+      "id": "C14",
+      "domain": "comercio",
+      "expectedTier": "economy",
+      "prompt": "Del catálogo «taza: 12 soles; plato: 18 soles», el precio del plato necesito.",
+      "rationale": "Buscar uno de dos valores explícitos."
+    },
+    {
+      "id": "C15",
+      "domain": "comercio",
+      "expectedTier": "economy",
+      "prompt": "¿Un comprobante que dice «pagado» señala un pago efectuado o pendiente?",
+      "rationale": "Identificación de un estado sin conciliación de pagos."
+    },
+    {
+      "id": "C16",
+      "domain": "sistemas",
+      "expectedTier": "economy",
+      "prompt": "En la dirección archivo.csv, la extensión, por favor.",
+      "rationale": "Extracción de un sufijo sin programación."
+    },
+    {
+      "id": "C17",
+      "domain": "sistemas",
+      "expectedTier": "economy",
+      "prompt": "¿Para qué se utiliza una papelera de reciclaje en el escritorio de una computadora?",
+      "rationale": "Función básica de un elemento conocido de la interfaz."
+    },
+    {
+      "id": "C18",
+      "domain": "sistemas",
+      "expectedTier": "economy",
+      "prompt": "El aviso dice «copia completada 18:42». ¿A qué hora terminó? No investigues el motivo.",
+      "rationale": "Obtención directa de una hora sin diagnóstico."
+    },
+    {
+      "id": "C19",
+      "domain": "redes",
+      "expectedTier": "standard",
+      "prompt": "Para vecinos sin conocimientos de redes, sustituye «reaprovisionamiento del CPE» por una oración sencilla.",
+      "rationale": "Reformulación de lenguaje técnico para una audiencia definida."
+    },
+    {
+      "id": "C20",
+      "domain": "redes",
+      "expectedTier": "standard",
+      "prompt": "Un cartel de tres líneas para identificar el cuarto de equipos y solicitar que se mantenga cerrada la puerta, redacta.",
+      "rationale": "Redacción con formato y fin definidos, con el verbo al final."
+    },
+    {
+      "id": "C21",
+      "domain": "redes",
+      "expectedTier": "standard",
+      "prompt": "De «sede norte: sin voz; sede sur: voz normal» arma dos renglones con sede y síntoma. No investigues las causas.",
+      "rationale": "Transformación de información de origen a un esquema."
+    },
+    {
+      "id": "C22",
+      "domain": "educacion",
+      "expectedTier": "standard",
+      "prompt": "Escribe dos preguntas de discusión para abrir una clase sobre diversidad lingüística.",
+      "rationale": "Se piden preguntas nuevas sin evaluación de evidencia."
+    },
+    {
+      "id": "C23",
+      "domain": "educacion",
+      "expectedTier": "standard",
+      "prompt": "Da un tono cercano a este mensaje: «Los participantes deberán presentarse con diez minutos de anticipación».",
+      "rationale": "Reescritura con tono solicitado."
+    },
+    {
+      "id": "C24",
+      "domain": "educacion",
+      "expectedTier": "standard",
+      "prompt": "Quiero una ficha de lectura vacía: título, autor, cita favorita. Incluye espacio para responder y pon al final la fecha.",
+      "rationale": "Plantilla con campos y formato especificados."
+    },
+    {
+      "id": "C25",
+      "domain": "logistica",
+      "expectedTier": "standard",
+      "prompt": "Ordena alfabéticamente estas sedes y devuelve una viñeta por sede: Tacna, Ica, Callao, Puno.",
+      "rationale": "Reordenamiento y formateo deterministas, sin optimizar rutas."
+    },
+    {
+      "id": "C26",
+      "domain": "logistica",
+      "expectedTier": "standard",
+      "prompt": "Escribe un WhatsApp para avisar que el chofer llegará entre dos y tres de la tarde; no prometas una hora exacta.",
+      "rationale": "Redacción breve con límite de contenido."
+    },
+    {
+      "id": "C27",
+      "domain": "logistica",
+      "expectedTier": "standard",
+      "prompt": "Agua, mantas, linternas: convierte esta lista en una tabla para rellenar cantidad y firma de recepción.",
+      "rationale": "Conversión de formato y adición de campos en blanco."
+    },
+    {
+      "id": "C28",
+      "domain": "administracion",
+      "expectedTier": "standard",
+      "prompt": "Para la recepción de expedientes, una respuesta automática breve con saludo, acuse y horario de atención necesito.",
+      "rationale": "Generar un mensaje con piezas y propósito explícitos."
+    },
+    {
+      "id": "C29",
+      "domain": "administracion",
+      "expectedTier": "standard",
+      "prompt": "Reescribe en lenguaje ciudadano «se procederá a la subsanación en el término conferido».",
+      "rationale": "Transformación de registro, sin decidir un plazo ni una norma."
+    },
+    {
+      "id": "C30",
+      "domain": "administracion",
+      "expectedTier": "standard",
+      "prompt": "No escojas una de las ofertas. Redacta un correo que solicite a ambas empresas su plazo de entrega.",
+      "rationale": "La tarea es redactar; la comparación entre ofertas está negada."
+    },
+    {
+      "id": "C31",
+      "domain": "comercio",
+      "expectedTier": "standard",
+      "prompt": "Dame tres descripciones de una lámpara de mesa para catálogo, de hasta doce palabras cada una.",
+      "rationale": "Generación de variantes breves con un límite formal."
+    },
+    {
+      "id": "C32",
+      "domain": "comercio",
+      "expectedTier": "standard",
+      "prompt": "Convierte «2 polos azules M y 1 gorra roja» en una lista con cantidad, artículo y color.",
+      "rationale": "Extracción estructurada de varios campos en formato nuevo."
+    },
+    {
+      "id": "C33",
+      "domain": "comercio",
+      "expectedTier": "standard",
+      "prompt": "Una disculpa cordial por el retraso y una propuesta de nuevo horario, escribe para una clienta.",
+      "rationale": "Redacción de un mensaje con dos componentes sin decisión compleja."
+    },
+    {
+      "id": "C34",
+      "domain": "sistemas",
+      "expectedTier": "standard",
+      "prompt": "Genera un texto de ayuda de dos frases para el botón «Exportar registros».",
+      "rationale": "Generación acotada de microtexto."
+    },
+    {
+      "id": "C35",
+      "domain": "sistemas",
+      "expectedTier": "standard",
+      "prompt": "Traduce al castellano «Your changes were saved locally» y usa tratamiento formal.",
+      "rationale": "Traducción con instrucción de registro lingüístico."
+    },
+    {
+      "id": "C36",
+      "domain": "sistemas",
+      "expectedTier": "standard",
+      "prompt": "Pasa estas instrucciones a una lista numerada: abre preferencias, cambia el idioma, guarda y reinicia la aplicación.",
+      "rationale": "Conversión de una secuencia a otro formato."
+    },
+    {
+      "id": "C37",
+      "domain": "redes",
+      "expectedTier": "premium",
+      "prompt": "Después de mover una antena subió la potencia recibida pero bajó el caudal. ¿Qué mediciones permitirían distinguir interferencia, saturación y alineación?",
+      "rationale": "Diagnóstico causal que contrasta explicaciones y diseña mediciones."
+    },
+    {
+      "id": "C38",
+      "domain": "redes",
+      "expectedTier": "premium",
+      "prompt": "Una comunidad puede instalar repetidor solar o ampliar el tramo de fibra. Los accesos se cierran por lluvias. Pesando continuidad, mantenimiento y presupuesto, recomienda.",
+      "rationale": "Selección multicriterio bajo restricción de acceso."
+    },
+    {
+      "id": "C39",
+      "domain": "redes",
+      "expectedTier": "premium",
+      "prompt": "Tenemos 40 terminales y una salida de 80 Mbps. En hora punta solo la mitad transmite, a 5 Mbps cada una. Calcula el déficit y decide qué dato falta antes de comprar capacidad.",
+      "rationale": "Cálculo combinado con decisión de dimensionamiento y supuestos."
+    },
+    {
+      "id": "C40",
+      "domain": "educacion",
+      "expectedTier": "premium",
+      "prompt": "Dos aulas mejoraron sus notas tras un taller; una ya tenía tutorías extra. ¿Con qué comparación separarías los efectos y qué evidencia falta?",
+      "rationale": "Separación de efectos con variable de confusión."
+    },
+    {
+      "id": "C41",
+      "domain": "educacion",
+      "expectedTier": "premium",
+      "prompt": "Para atender a 90 estudiantes hay dos salas de 35 y 45 asientos. Plantea turnos factibles y explica qué cambia si nadie puede faltar a la sesión común.",
+      "rationale": "Factibilidad, capacidad y revisión ante una restricción adicional."
+    },
+    {
+      "id": "C42",
+      "domain": "educacion",
+      "expectedTier": "premium",
+      "prompt": "No escribas la encuesta todavía. Decide entre entrevistas y cuestionarios para investigar abandono estudiantil con pocos participantes y justifica el sesgo que aceptarías.",
+      "rationale": "Decisión metodológica que pondera sesgos y tamaño de muestra."
+    },
+    {
+      "id": "C43",
+      "domain": "logistica",
+      "expectedTier": "premium",
+      "prompt": "Un camión lleva hasta 800 kg; hay 15 cajas de 60 kg y 6 de 25 kg. Esboza un reparto en viajes factibles y demuestra si un viaje podría bastar.",
+      "rationale": "Razonamiento de capacidad, distribución y prueba de factibilidad."
+    },
+    {
+      "id": "C44",
+      "domain": "logistica",
+      "expectedTier": "premium",
+      "prompt": "Con dos rutas, una más corta y propensa a cierres, ¿qué datos necesitarías para priorizar la entrega refrigerada antes de que venza la cadena de frío?",
+      "rationale": "Decisión bajo incertidumbre de tiempo y restricciones térmicas."
+    },
+    {
+      "id": "C45",
+      "domain": "logistica",
+      "expectedTier": "premium",
+      "prompt": "Subieron los despachos puntuales, pero también los reclamos por demora. Antes de atribuirlo al transporte, hipótesis comprobables y datos para distinguirlas plantea.",
+      "rationale": "Reconciliar métricas que parecen contradictorias mediante hipótesis."
+    },
+    {
+      "id": "C46",
+      "domain": "administracion",
+      "expectedTier": "premium",
+      "prompt": "Cuatro áreas deben visar un documento; dos pueden hacerlo a la vez y la última espera a todas. Sin asumir duraciones, explica cómo encontrar el cuello de botella y cómo comprobarlo.",
+      "rationale": "Dependencias y validación de una hipótesis operativa."
+    },
+    {
+      "id": "C47",
+      "domain": "administracion",
+      "expectedTier": "premium",
+      "prompt": "Un reporte registra dos expedientes retrasados y otro registra cinco. Difieren los días de corte y uno cuenta copias. Diseña una conciliación que permita comparar resultados.",
+      "rationale": "Resolver diferencias de definición y fecha con una metodología."
+    },
+    {
+      "id": "C48",
+      "domain": "administracion",
+      "expectedTier": "premium",
+      "prompt": "Tienes un presupuesto fijo para digitalizar un archivo. Un proveedor cobra por página, otro por caja. Explica el punto de equilibrio y qué muestreo harías para elegir.",
+      "rationale": "Razonamiento económico y diseño de muestreo."
+    },
+    {
+      "id": "C49",
+      "domain": "comercio",
+      "expectedTier": "premium",
+      "prompt": "Una promoción eleva las unidades vendidas un 20 % mientras reduce el margen por unidad de 10 a 8 soles. Calcula el efecto sobre el margen total y di qué cambiaría la decisión.",
+      "rationale": "Cálculo relativo y decisión condicionada a más factores."
+    },
+    {
+      "id": "C50",
+      "domain": "comercio",
+      "expectedTier": "premium",
+      "prompt": "Una tienda pequeña vende más en línea que en mostrador, aunque sus devoluciones también aumentan. Formula un criterio para abrir otro punto físico sin confundir ventas con rentabilidad.",
+      "rationale": "Evaluación de inversión y distinción entre indicadores."
+    },
+    {
+      "id": "C51",
+      "domain": "comercio",
+      "expectedTier": "premium",
+      "prompt": "Dos vendedores tienen el mismo promedio de entrega. Uno tarda siempre dos días y otro alterna uno y tres. Para un producto que pierde valor al tercer día, evalúa y justifica.",
+      "rationale": "Valoración de la dispersión y el riesgo aunque el promedio coincida."
+    },
+    {
+      "id": "C52",
+      "domain": "sistemas",
+      "expectedTier": "premium",
+      "prompt": "Las tareas programadas terminan bien por separado y fallan al coincidir. Propón una prueba que distinga bloqueo de archivos, falta de memoria y saturación de disco.",
+      "rationale": "Diagnóstico con mecanismos alternativos y diseño experimental."
+    },
+    {
+      "id": "C53",
+      "domain": "sistemas",
+      "expectedTier": "premium",
+      "prompt": "Hay dos copias de respaldo en la misma sala. Antes de aprobar el plan de recuperación, evalúa pérdida simultánea, tiempo de reposición y qué ensayo ayudaría a estimarlo.",
+      "rationale": "Evaluación de dependencia común y prueba de recuperación."
+    },
+    {
+      "id": "C54",
+      "domain": "sistemas",
+      "expectedTier": "premium",
+      "prompt": "Solo se conservan 48 horas de registros y una falla aparece cada diez días. Sin ampliar todavía el almacenamiento, razona cómo instrumentar una prueba y qué quedaría sin demostrar.",
+      "rationale": "Diseño de observación con límites y evaluación de conclusiones."
+    }
+  ]
+}

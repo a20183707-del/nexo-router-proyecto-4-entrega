@@ -1,0 +1,35 @@
+{
+  "economy": {
+    "id": "gemini-3.1-flash-lite",
+    "name": "Gemini 3.1 Flash-Lite",
+    "inputRate": 0.25,
+    "outputRate": 1.5,
+    "priceLocation": "global",
+    "priceCheckedOn": "2026-11-24",
+    "priceSource": "https://cloud.google.com/model-garden/pricing?hl=es-419",
+    "modelSource": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-5-flash",
+    "cachedInputRate": 0.025
+  },
+  "standard": {
+    "id": "gemini-3.5-flash",
+    "name": "Gemini 3.5 Flash",
+    "inputRate": 1.5,
+    "outputRate": 9,
+    "priceLocation": "global",
+    "priceCheckedOn": "2026-11-24",
+    "priceSource": "https://cloud.google.com/model-garden/pricing?hl=es-419",
+    "modelSource": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-5-flash",
+    "cachedInputRate": 0.15
+  },
+  "premium": {
+    "id": "gemini-3.1-pro-preview",
+    "name": "Gemini 3.1 Pro Preview",
+    "inputRate": 2,
+    "outputRate": 12,
+    "priceLocation": "global",
+    "priceCheckedOn": "2026-11-24",
+    "priceSource": "https://cloud.google.com/model-garden/pricing?hl=es-419",
+    "modelSource": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-5-flash",
+    "cachedInputRate": 0.2
+  }
+}

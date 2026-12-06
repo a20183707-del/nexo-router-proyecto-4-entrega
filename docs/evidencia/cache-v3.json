@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-11-25T02:05:34.277Z",
+  "provider": "ollama",
+  "model": "qwen2.5:0.5b",
+  "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+  "prompt": "Escribe solamente el resultado en cifras: 7 más 4.",
+  "scope": "Dos sesiones en el mismo proceso. Tres solicitudes HTTP, dos generaciones y una reutilización. El consumo monetario local no se midió.",
+  "rows": [
+    {
+      "requestId": "7456db23-932d-444e-8354-304c1d4ac7f5",
+      "scope": "A",
+      "cacheStatus": "miss",
+      "providerCalls": 1,
+      "inputTokens": 45,
+      "outputTokens": 2,
+      "answer": "9",
+      "clientMs": 2116.35,
+      "costUsd": null
+    },
+    {
+      "requestId": "5d77d4c3-9988-4e3e-ab34-955877b281a0",
+      "scope": "A",
+      "cacheStatus": "hit",
+      "providerCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "originalUsage": {
+        "inputTokens": 45,
+        "outputTokens": 2,
+        "cachedInputTokens": 0,
+        "costUsd": null,
+        "requestId": "7456db23-932d-444e-8354-304c1d4ac7f5"
+      },
+      "answer": "9",
+      "clientMs": 18.11,
+      "costUsd": null
+    },
+    {
+      "requestId": "eab9c548-1c92-48f5-b45e-50486b241ce0",
+      "scope": "B",
+      "cacheStatus": "miss",
+      "providerCalls": 1,
+      "inputTokens": 45,
+      "outputTokens": 3,
+      "answer": "11",
+      "clientMs": 85.22,
+      "costUsd": null
+    }
+  ]
+}

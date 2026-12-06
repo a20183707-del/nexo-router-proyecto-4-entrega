@@ -1,0 +1,22 @@
+# En Logs Explorer selecciona el proyecto, una ventana UTC y modifica SERVICIO y REGION.
+# Base: solicitudes atendidas por la ruta del router en la revisión seleccionada.
+resource.type="cloud_run_revision"
+resource.labels.service_name="SERVICIO"
+resource.labels.location="REGION"
+(jsonPayload.event="route" OR jsonPayload.event="route_error")
+
+# Añade, según el análisis, UNA de estas expresiones a la base.
+# Errores:
+jsonPayload.event="route_error"
+
+# Solicitudes completadas de un ID del catálogo:
+jsonPayload.event="route" AND jsonPayload.modelId="ID_DEL_MODELO"
+
+# Registros evaluables: ambos operandos existen, se aceptan los tres niveles.
+jsonPayload.event="route" AND jsonPayload.expectedTier=~"^(economy|standard|premium)$" AND jsonPayload.tier=~"^(economy|standard|premium)$"
+
+# Costos calculados desde el catálogo y tokens del proveedor:
+jsonPayload.event="route" AND jsonPayload.mode="live" AND jsonPayload.costBasis="catalog-estimate" AND jsonPayload.costUsd:*
+
+# Correlación con el identificador exportado desde el navegador:
+jsonPayload.requestId="UUID_DE_LA_SOLICITUD"

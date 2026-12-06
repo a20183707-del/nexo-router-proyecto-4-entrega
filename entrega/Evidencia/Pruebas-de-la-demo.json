@@ -1,0 +1,79 @@
+{
+  "revisionBackend": "db1991b6b0e9d3898690e95279f2fc63a259af29",
+  "pruebasUsabilidadLocales": {
+    "entorno": "Aplicación construida y ejecutada en Windows, con navegador en loopback",
+    "fechaLima": "2026-12-05",
+    "clicsVerificados": [
+      "Entregables",
+      "Probar la selección de modelo",
+      "Seleccionar nivel de modelo",
+      "Usar esta consulta en el laboratorio",
+      "Ejecutar consulta en modo Demostración"
+    ],
+    "clasificacion": [
+      {
+        "caso": "sencilla",
+        "ruta": "Económico",
+        "puntaje": 17,
+        "llamadasGeneracion": 0
+      },
+      {
+        "caso": "intermedia",
+        "ruta": "Estándar",
+        "puntaje": 52,
+        "llamadasGeneracion": 0
+      },
+      {
+        "caso": "compleja",
+        "ruta": "Premium",
+        "puntaje": 87,
+        "llamadasGeneracion": 0
+      }
+    ],
+    "traspasoDeConsultaAlLaboratorio": true,
+    "modoDemostracionVerificado": true,
+    "loteDeEjemploVerificado": true,
+    "loteCsvDeTresConsultasVerificado": true,
+    "historialDetalleYObservabilidadVerificados": true
+  },
+  "consultasRealesAnteriores": [
+    {
+      "caso": "sencilla",
+      "idSolicitud": "9312a76e-5827-48b0-b8d9-7f1ced66fc1d",
+      "ruta": "Económico",
+      "modelo": "amazon.nova-lite-v1:0",
+      "respuestaVisible": true
+    },
+    {
+      "caso": "intermedia",
+      "idSolicitud": "29b5a842-ce3a-4c3e-974e-8be610b9073f",
+      "ruta": "Estándar",
+      "modelo": "openai.gpt-oss-20b-1:0",
+      "respuestaVisible": true
+    },
+    {
+      "caso": "compleja",
+      "idSolicitud": "15554da7-eb92-49eb-b36e-54e0ea559f0a",
+      "ruta": "Premium",
+      "modelo": "openai.gpt-oss-120b-1:0",
+      "respuestaVisible": true
+    }
+  ],
+  "consultaComplejaPosteriorAlUltimoDespliegue": {
+    "fechaLima": "2026-12-05T19:34:25.954-05:00",
+    "idSolicitud": "8f5072fa-7e44-4819-ae73-8fd5427005d1",
+    "ruta": "Premium",
+    "modelo": "openai.gpt-oss-120b-1:0",
+    "proveedor": "Amazon Bedrock",
+    "respuestaVisible": true,
+    "partial": false,
+    "providerCalls": 1,
+    "cacheStatus": "off",
+    "latenciaMs": 8537.41,
+    "tokensEntrada": 157,
+    "tokensSalida": 1232,
+    "costoInferenciaEstimadoUsd": 0.00076275,
+    "despliegue": "https://github.com/a20183707-del/nexo-router-proyecto-4-entrega/tree/main/entrega/Evidencia"
+  },
+  "pendiente": "Instancia Lambda precalentada. La cuota de Ohio seguía en 10 y la solicitud de aumento continuaba en revisión."
+}
